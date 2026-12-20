@@ -3,12 +3,8 @@ package com.phstudio.freetv.favorite
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -30,7 +26,7 @@ import com.phstudio.freetv.data.Csv
 import com.phstudio.freetv.player.PlaybackMetadata
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
-import com.squareup.picasso.Picasso
+import com.phstudio.freetv.ui.ChannelImages
 import java.io.BufferedReader
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -52,17 +48,15 @@ class FavoriteActivity : AppCompatActivity() {
             this,
             userList,
             R.layout.list_favorite,
-            arrayOf("name", "logo"),
-            intArrayOf(R.id.tvFavorite, R.id.ivFavorite)
+            arrayOf("name"),
+            intArrayOf(R.id.tvFavorite)
         ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent)
                 val imageView = view.findViewById<ImageView>(R.id.ivFavorite)
                 val logoUrl = userList[position]["logo"].toString()
 
-                loadImage(logoUrl, this@FavoriteActivity) { drawable ->
-                    imageView.setImageDrawable(drawable)
-                }
+                ChannelImages.load(imageView, logoUrl)
 
                 return view
             }
@@ -71,7 +65,7 @@ class FavoriteActivity : AppCompatActivity() {
         lv.adapter = adapter
 
         lv.onItemClickListener = OnItemClickListener { _, _, pos, _ ->
-            getPos(pos)
+            userList.getOrNull(pos)?.let { getPos(it) }
         }
 
         lv.onItemLongClickListener =
@@ -103,38 +97,6 @@ class FavoriteActivity : AppCompatActivity() {
             tvFavoriteEmpty.visibility = View.VISIBLE
         } else {
             tvFavoriteEmpty.visibility = View.GONE
-        }
-    }
-
-    @SuppressLint("UseCompatLoadingForDrawables")
-    private fun loadImage(url: String, context: Context, completion: (Drawable?) -> Unit) {
-        try {
-            if (url.isNotEmpty()) {
-                Picasso.get().load(url)
-                    .resize(200, 200)
-                    .centerInside()
-                    .into(object : com.squareup.picasso.Target {
-                        override fun onBitmapLoaded(bitmap: Bitmap?, from: Picasso.LoadedFrom?) {
-                            bitmap?.let {
-                                val drawable = BitmapDrawable(context.resources, it)
-                                completion(drawable)
-                            }
-                        }
-
-                        override fun onBitmapFailed(e: Exception?, errorDrawable: Drawable?) {
-                            completion(errorDrawable)
-                        }
-
-                        override fun onPrepareLoad(placeHolderDrawable: Drawable?) {
-                            completion(placeHolderDrawable)
-                        }
-                    })
-            } else {
-                completion(context.resources.getDrawable(R.drawable.image))
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            completion(null)
         }
     }
 
@@ -244,17 +206,11 @@ class FavoriteActivity : AppCompatActivity() {
         builder.show()
     }
 
-    @SuppressLint("Range")
-    private fun getPos(pos: Int) {
-        val db = Database(this, null)
-        val cursor = db.readFromDb()
-        cursor!!.moveToPosition(pos)
-        val url: String = cursor.getString(cursor.getColumnIndex(Database.COL3))
-        val name: String = cursor.getString(cursor.getColumnIndex(Database.COL1))
-        val headers = PlaybackMetadata.decode(cursor.getString(cursor.getColumnIndexOrThrow("headers")))
-        val mimeType = cursor.getString(cursor.getColumnIndexOrThrow("mime_type"))
-        cursor.close()
-        db.close()
+    private fun getPos(item: Map<String, Any>) {
+        val url = item["url"].toString()
+        val name = item["name"].toString()
+        val headers = PlaybackMetadata.decode(item["headers"] as? String)
+        val mimeType = item["mime_type"] as? String
 
         if (url.contains("youtube") || url.contains("televizeseznam")) {
             val intent = Intent(this@FavoriteActivity, HTMLActivity::class.java)
