@@ -1,0 +1,23 @@
+# Android Studio / IntelliJ local project files
+.idea/
+*.iml
+
+# Gradle and Kotlin caches
+.gradle/
+.kotlin/
+
+# Generated build outputs
+build/
+out/
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+
+# Local Android SDK configuration
+local.properties
+
+# OS metadata
+.DS_Store
+Thumbs.db
