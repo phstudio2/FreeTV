@@ -10,24 +10,25 @@ import android.view.ViewGroup
 import android.widget.Button
 import androidx.recyclerview.widget.RecyclerView
 import com.phstudio.freetv.R
+import com.phstudio.freetv.playlist.ChannelEntry
 import com.squareup.picasso.Picasso
 
 internal class ItemAdapter2(
     private val context: Context,
-    private var itemList: ArrayList<Triple<String, String, String>>,
+    private var itemList: ArrayList<ChannelEntry>,
     private val listener: OnItemClickListener,
     private val longClickListener: OnItemLongClickListener
 ) :
     RecyclerView.Adapter<ItemAdapter2.MyViewHolder>() {
-    private fun splitList(newsList: ArrayList<Triple<String, String, String>>): Triple<ArrayList<String>, ArrayList<String>, ArrayList<String>> {
+    private fun splitList(newsList: ArrayList<ChannelEntry>): Triple<ArrayList<String>, ArrayList<String>, ArrayList<String>> {
         val stringList1 = ArrayList<String>()
         val intList = ArrayList<String>()
         val stringList2 = ArrayList<String>()
 
         for (pair in newsList) {
-            stringList1.add(pair.first)
-            intList.add(pair.second)
-            stringList2.add(pair.third)
+            stringList1.add(pair.name)
+            intList.add(pair.logoUrl)
+            stringList2.add(pair.streamUrl)
         }
         return Triple(stringList1, intList, stringList2)
     }
