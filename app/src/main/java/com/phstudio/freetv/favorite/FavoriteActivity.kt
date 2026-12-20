@@ -26,6 +26,8 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import com.phstudio.freetv.R
+import com.phstudio.freetv.data.Csv
+import com.phstudio.freetv.player.PlaybackMetadata
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
 import com.squareup.picasso.Picasso
@@ -145,11 +147,11 @@ class FavoriteActivity : AppCompatActivity() {
             val inputStream = this@FavoriteActivity.contentResolver.openInputStream(hereUrl)
             val reader = BufferedReader(InputStreamReader(inputStream, Charset.forName("UTF-8")))
             try {
-                reader.readLines().forEach {
-                    val item = it.split(",")
-                    if (item[1] != "name" && item[2] != "logo" && item[3] != "url") {
+                reader.use { Csv.read(it.readText().removePrefix("\uFEFF")) }.forEach { item ->
+                    if (item.size >= 4 && item.take(4) != listOf("id", "name", "logo", "url")) {
                         val db = Database(this, null)
-                        db.writeToDb(item[1], item[2], item[3])
+                        db.writeToDb(item[1], item[2], item[3], PlaybackMetadata.decode(item.getOrNull(4)), item.getOrNull(5))
+                        db.close()
                     }
                 }
             } catch (e: FileNotFoundException) {
@@ -249,6 +251,8 @@ class FavoriteActivity : AppCompatActivity() {
         cursor!!.moveToPosition(pos)
         val url: String = cursor.getString(cursor.getColumnIndex(Database.COL3))
         val name: String = cursor.getString(cursor.getColumnIndex(Database.COL1))
+        val headers = PlaybackMetadata.decode(cursor.getString(cursor.getColumnIndexOrThrow("headers")))
+        val mimeType = cursor.getString(cursor.getColumnIndexOrThrow("mime_type"))
         cursor.close()
         db.close()
 
@@ -260,6 +264,7 @@ class FavoriteActivity : AppCompatActivity() {
             val intent = Intent(this@FavoriteActivity, PlayerActivity::class.java)
             intent.putExtra("Url", url)
             intent.putExtra("Name", name)
+            PlaybackMetadata.put(intent, headers, mimeType)
             startActivity(intent)
         }
     }

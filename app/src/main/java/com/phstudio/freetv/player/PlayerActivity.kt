@@ -36,6 +36,9 @@ import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import com.phstudio.freetv.playlist.M3uParser
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.phstudio.freetv.R
@@ -90,7 +93,13 @@ class PlayerActivity : AppCompatActivity() {
         binding = ActivityPlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        player = ExoPlayer.Builder(this).build()
+        val headers = PlaybackMetadata.decode(intent.getStringExtra(PlaybackMetadata.HEADERS))
+        val httpFactory = DefaultHttpDataSource.Factory()
+            .setAllowCrossProtocolRedirects(true)
+            .setDefaultRequestProperties(headers)
+        player = ExoPlayer.Builder(this)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(httpFactory))
+            .build()
         binding.playerView.player = player
 
         volumeProgressBar = findViewById(id.volume_progress_bar)
@@ -137,6 +146,7 @@ class PlayerActivity : AppCompatActivity() {
 
         player.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
+                android.util.Log.w("Playback", "Playback failed: ${error.errorCodeName}")
                 Toast.makeText(
                     this@PlayerActivity,
                     getString(R.string.NotStream),
@@ -145,7 +155,14 @@ class PlayerActivity : AppCompatActivity() {
                 (this@PlayerActivity as? Activity)?.finish()
             }
         })
-        val mediaItem = MediaItem.fromUri(link!!)
+        val streamUrl = link
+        if (streamUrl.isNullOrBlank()) {
+            finish()
+            return
+        }
+        val mediaItem = MediaItem.Builder().setUri(streamUrl)
+            .setMimeType(M3uParser.mimeType(intent.getStringExtra(PlaybackMetadata.MIME_TYPE)))
+            .build()
         player.setMediaItem(mediaItem)
         player.prepare()
         player.play()

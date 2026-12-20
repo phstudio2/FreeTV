@@ -16,6 +16,7 @@ import com.phstudio.freetv.R
 import com.phstudio.freetv.favorite.Database
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
+import com.phstudio.freetv.player.PlaybackMetadata
 import java.io.IOException
 import java.net.URL
 import java.util.concurrent.Executors
@@ -57,6 +58,7 @@ class LinkActivity : AppCompatActivity() {
                             startActivity(intent)
                         } else {
                             val intent = Intent(this@LinkActivity, PlayerActivity::class.java)
+                            PlaybackMetadata.put(intent, entry.requestHeaders, entry.mimeType)
                             intent.putExtra("Name", name)
                             intent.putExtra("Url", url)
                             startActivity(intent)
@@ -66,7 +68,7 @@ class LinkActivity : AppCompatActivity() {
                 }, object : ItemAdapter2.OnItemLongClickListener {
                     override fun onItemLongClick(position: Int): Boolean {
                         val entry = filteredLinkList[position]
-                        favorite(entry.name, entry.logoUrl, entry.streamUrl)
+                        favorite(entry)
 
                         return true
                     }
@@ -723,9 +725,10 @@ class LinkActivity : AppCompatActivity() {
     private val linkList = ArrayList<ChannelEntry>()
 
     private lateinit var customAdapter: ItemAdapter2
-    private fun favorite(name: String, logo: String, url: String) {
+    private fun favorite(entry: ChannelEntry) {
         val db = Database(this, null)
-        db.writeToDb(name, logo, url)
+        db.writeToDb(entry.name, entry.logoUrl, entry.streamUrl, entry.requestHeaders, entry.mimeType)
+        db.close()
         Toast.makeText(this, getString(R.string.addedToFav), Toast.LENGTH_SHORT).show()
     }
 }

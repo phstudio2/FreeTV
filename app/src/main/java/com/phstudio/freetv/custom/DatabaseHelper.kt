@@ -9,6 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import android.os.Environment
 import android.widget.Toast
 import com.phstudio.freetv.R
+import com.phstudio.freetv.data.DatabaseSchema
 import java.io.File
 import java.io.FileWriter
 import java.io.IOException
@@ -22,13 +23,12 @@ class DatabaseHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, p1: Int, p2: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_NAME")
-        onCreate(db)
+        DatabaseSchema.ensure(db)
     }
 
     companion object {
         private const val DATABASE_NAME = "PH studio"
-        private const val DATABASE_VERSION = 3
+        private const val DATABASE_VERSION = DatabaseSchema.VERSION
         const val TABLE_NAME = "Custom"
         const val ID_COL = "id"
         const val COL1 = "name"
@@ -37,12 +37,7 @@ class DatabaseHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        val query = ("CREATE TABLE if not exists " + TABLE_NAME + " ("
-                + ID_COL + " INTEGER PRIMARY KEY, " +
-                COL1 + " TEXT," +
-                COL2 + " TEXT," +
-                COL3 + " TEXT" + ")")
-        db.execSQL(query)
+        DatabaseSchema.ensure(db)
     }
 
     @SuppressLint("Recycle", "Range", "DiscouragedApi")
