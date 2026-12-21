@@ -27,6 +27,7 @@ import com.phstudio.freetv.player.PlaybackMetadata
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
 import com.phstudio.freetv.ui.ChannelImages
+import com.phstudio.freetv.data.LogoRepository
 import java.io.BufferedReader
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -44,6 +45,7 @@ class FavoriteActivity : AppCompatActivity() {
         val userList: ArrayList<HashMap<String, Any>> = db.getData(this)
         val lv = findViewById<View>(R.id.lvFavorite) as ListView
         db.close()
+        val logoCycle = LogoRepository.newCycle()
         val adapter: SimpleAdapter = object : SimpleAdapter(
             this,
             userList,
@@ -56,7 +58,8 @@ class FavoriteActivity : AppCompatActivity() {
                 val imageView = view.findViewById<ImageView>(R.id.ivFavorite)
                 val logoUrl = userList[position]["logo"].toString()
 
-                ChannelImages.load(imageView, logoUrl)
+                ChannelImages.load(imageView, listOf(userList[position]["name"], userList[position]["url"],
+                    userList[position]["headers"], userList[position]["mime_type"]), (userList[position]["replacement_logo"] as? String).orEmpty().ifBlank { logoUrl }, logoCycle, logoUrl)
 
                 return view
             }
@@ -112,7 +115,8 @@ class FavoriteActivity : AppCompatActivity() {
                 reader.use { Csv.read(it.readText().removePrefix("\uFEFF")) }.forEach { item ->
                     if (item.size >= 4 && item.take(4) != listOf("id", "name", "logo", "url")) {
                         val db = Database(this, null)
-                        db.writeToDb(item[1], item[2], item[3], PlaybackMetadata.decode(item.getOrNull(4)), item.getOrNull(5))
+                        db.writeToDb(item[1], item[2], item[3], PlaybackMetadata.decode(item.getOrNull(4)), item.getOrNull(5),
+                            item.getOrNull(6), item.getOrNull(7), item.getOrNull(8), item.getOrNull(9))
                         db.close()
                     }
                 }
@@ -211,6 +215,7 @@ class FavoriteActivity : AppCompatActivity() {
         val name = item["name"].toString()
         val headers = PlaybackMetadata.decode(item["headers"] as? String)
         val mimeType = item["mime_type"] as? String
+        val provider = item["provider"] as? String
 
         if (url.contains("youtube") || url.contains("televizeseznam")) {
             val intent = Intent(this@FavoriteActivity, HTMLActivity::class.java)
@@ -220,7 +225,7 @@ class FavoriteActivity : AppCompatActivity() {
             val intent = Intent(this@FavoriteActivity, PlayerActivity::class.java)
             intent.putExtra("Url", url)
             intent.putExtra("Name", name)
-            PlaybackMetadata.put(intent, headers, mimeType)
+            PlaybackMetadata.put(intent, provider, headers, mimeType)
             startActivity(intent)
         }
     }

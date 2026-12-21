@@ -57,7 +57,7 @@ object M3uParser {
                                 }
                                 if (header != null) {
                                     headers.remove(header)
-                                    if (value.isNotEmpty() && '\r' !in value && '\n' !in value) headers[header] = value
+                                    if (value.isNotBlank() && '\r' !in value && '\n' !in value) headers[header] = value
                                 }
                             }
                         }

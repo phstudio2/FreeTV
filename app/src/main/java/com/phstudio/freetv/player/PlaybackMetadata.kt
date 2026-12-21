@@ -18,8 +18,15 @@ object PlaybackMetadata {
         }.toMap()
     } catch (_: Exception) { emptyMap() }
 
-    fun put(intent: Intent, headers: Map<String, String>, mimeType: String?) {
-        intent.putExtra(HEADERS, encode(headers))
+    fun playbackHeaders(provider: String?, headers: Map<String, String>): Map<String, String> {
+        if (provider != "iptv-org") return emptyMap()
+        return listOf("User-Agent", "Referer").mapNotNull { name ->
+            headers[name]?.takeIf { it.isNotBlank() && '\r' !in it && '\n' !in it }?.let { name to it }
+        }.toMap()
+    }
+
+    fun put(intent: Intent, provider: String?, headers: Map<String, String>, mimeType: String?) {
+        intent.putExtra(HEADERS, encode(playbackHeaders(provider, headers)))
         intent.putExtra(MIME_TYPE, M3uParser.mimeType(mimeType))
     }
 }

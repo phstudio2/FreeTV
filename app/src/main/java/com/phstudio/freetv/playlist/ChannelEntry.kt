@@ -8,5 +8,9 @@ data class ChannelEntry(
     val requestHeaders: Map<String, String> = emptyMap(),
     val mimeType: String? = null,
     val attributes: Map<String, String> = emptyMap(),
-    val directives: Map<String, String> = emptyMap()
+    val directives: Map<String, String> = emptyMap(),
+    val provider: String? = null,
+    val playlist: String? = null,
+    val catalogIdentity: String? = null,
+    val previousLogoUrl: String = ""
 )

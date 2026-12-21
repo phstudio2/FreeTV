@@ -2,17 +2,18 @@ package com.phstudio.freetv.ui
 
 import android.widget.ImageView
 import com.phstudio.freetv.R
-import com.phstudio.freetv.playlist.M3uParser
-import com.squareup.picasso.Picasso
+import com.phstudio.freetv.data.LogoRepository
+import java.lang.ref.WeakReference
 
 object ChannelImages {
-    fun load(view: ImageView, logoUrl: String) {
-        val picasso = Picasso.get()
-        picasso.cancelRequest(view)
-        view.setImageResource(R.drawable.image)
-        val url = logoUrl.trim()
-        if (!M3uParser.isHttpUrl(url)) return
-        picasso.load(url).resize(200, 200).centerInside()
-            .placeholder(R.drawable.image).error(R.drawable.image).noFade().into(view)
+    fun load(view: ImageView, rowKey: Any, logoUrl: String, cycle: LogoRepository.Cycle, previousUrl: String? = null) {
+        val binding = (view.getTag(R.id.channel_logo_binding) as? ChannelLogoBinding)
+            ?: run {
+                val reference = WeakReference(view)
+                ChannelLogoBinding(view.context, 200) { reference.get()?.setImageDrawable(it) }.also {
+                    view.setTag(R.id.channel_logo_binding, it)
+                }
+            }
+        binding.bind(rowKey, logoUrl, previousUrl, cycle)
     }
 }

@@ -28,6 +28,7 @@ import com.phstudio.freetv.R
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
 import com.phstudio.freetv.ui.ChannelImages
+import com.phstudio.freetv.data.LogoRepository
 import java.io.BufferedReader
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -44,6 +45,7 @@ class CustomActivity : AppCompatActivity() {
         val userList: ArrayList<HashMap<String, Any>> = db.getData(this)
         val lv = findViewById<View>(R.id.lvCustom) as ListView
         db.close()
+        val logoCycle = LogoRepository.newCycle()
         val adapter: SimpleAdapter = object : SimpleAdapter(
             this,
             userList,
@@ -56,7 +58,8 @@ class CustomActivity : AppCompatActivity() {
                 val imageView = view.findViewById<ImageView>(R.id.ivFavorite)
                 val logoUrl = userList[position]["logo"].toString()
 
-                ChannelImages.load(imageView, logoUrl)
+                ChannelImages.load(imageView, listOf(userList[position]["name"], userList[position]["url"],
+                    userList[position]["headers"], userList[position]["mime_type"]), logoUrl, logoCycle)
 
                 return view
             }

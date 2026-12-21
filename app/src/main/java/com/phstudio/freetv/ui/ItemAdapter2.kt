@@ -1,21 +1,15 @@
 package com.phstudio.freetv.ui
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.phstudio.freetv.R
 import com.phstudio.freetv.playlist.ChannelEntry
-import com.phstudio.freetv.playlist.M3uParser
-import com.squareup.picasso.Picasso
-import com.squareup.picasso.Target
+import com.phstudio.freetv.data.LogoRepository
 
 internal class ItemAdapter2(
     private val context: Context,
@@ -23,6 +17,8 @@ internal class ItemAdapter2(
     private val listener: OnItemClickListener,
     private val longClickListener: OnItemLongClickListener
 ) : RecyclerView.Adapter<ItemAdapter2.MyViewHolder>() {
+    private val logoCycle = LogoRepository.newCycle()
+
     interface OnItemClickListener {
         fun onItemClick(position: Int)
     }
@@ -33,10 +29,8 @@ internal class ItemAdapter2(
 
     internal inner class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val btItem: Button = view.findViewById(R.id.btItem)
-        // Picasso holds Targets weakly. Each holder owns its current request until recycled.
-        var imageTarget: Target? = null
-        var bindingGeneration = 0
         val imageSize = (50 * context.resources.displayMetrics.density).toInt()
+        val logoBinding = ChannelLogoBinding(context, imageSize, ::showImage)
 
         init {
             val click = View.OnClickListener {
@@ -58,12 +52,6 @@ internal class ItemAdapter2(
             btItem.setCompoundDrawables(drawable, null, null, null)
         }
 
-        fun resetImage() {
-            bindingGeneration++
-            imageTarget?.let { Picasso.get().cancelRequest(it) }
-            imageTarget = null
-            showImage(ContextCompat.getDrawable(context, R.drawable.image))
-        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder =
@@ -71,33 +59,15 @@ internal class ItemAdapter2(
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val entry = itemList[position]
-        holder.resetImage()
         holder.btItem.text = entry.name
-        val url = entry.logoUrl.trim()
-        if (!M3uParser.isHttpUrl(url)) return
-        val generation = holder.bindingGeneration
-        val target = object : Target {
-            override fun onBitmapLoaded(bitmap: Bitmap, from: Picasso.LoadedFrom) {
-                if (holder.bindingGeneration == generation) {
-                    holder.showImage(BitmapDrawable(context.resources, bitmap).apply { gravity = Gravity.CENTER })
-                }
-            }
-
-            override fun onBitmapFailed(e: Exception?, errorDrawable: Drawable?) {
-                if (holder.bindingGeneration == generation) {
-                    holder.showImage(ContextCompat.getDrawable(context, R.drawable.image))
-                }
-            }
-
-            override fun onPrepareLoad(placeHolderDrawable: Drawable?) = Unit
-        }
-        holder.imageTarget = target
-        Picasso.get().load(url).resize(holder.imageSize, holder.imageSize).centerInside()
-            .noFade().into(target)
+        // The identity excludes the logo: URL changes keep this channel's working image.
+        val rowKey = listOf(entry.provider, entry.playlist, entry.catalogIdentity, entry.name,
+            entry.streamUrl, entry.requestHeaders, entry.mimeType)
+        holder.logoBinding.bind(rowKey, entry.logoUrl, entry.previousLogoUrl, logoCycle)
     }
 
     override fun onViewRecycled(holder: MyViewHolder) {
-        holder.resetImage()
+        holder.logoBinding.clear()
         super.onViewRecycled(holder)
     }
 

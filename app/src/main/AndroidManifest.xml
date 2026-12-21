@@ -11,6 +11,7 @@
         tools:ignore="ScopedStorage" />
 
     <application
+        android:name=".FreeTvApplication"
         android:usesCleartextTraffic="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="true"

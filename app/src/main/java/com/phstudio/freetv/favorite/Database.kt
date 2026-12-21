@@ -48,7 +48,7 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     fun getData(context: Context): ArrayList<HashMap<String, Any>> {
         val db = this.writableDatabase
         val userList: ArrayList<HashMap<String, Any>> = ArrayList()
-        val cursor = db.rawQuery("SELECT name, logo, url, headers, mime_type FROM $TABLE_NAME", null)
+        val cursor = db.rawQuery("SELECT name, logo, url, headers, mime_type, provider, replacement_logo FROM $TABLE_NAME", null)
 
         while (cursor.moveToNext()) {
             val user: HashMap<String, Any> = HashMap()
@@ -57,6 +57,8 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
             user["url"] = cursor.getString(cursor.getColumnIndex(COL3))
             user["headers"] = cursor.getString(cursor.getColumnIndexOrThrow("headers"))
             user["mime_type"] = cursor.getString(cursor.getColumnIndexOrThrow("mime_type"))
+            user["provider"] = cursor.getString(cursor.getColumnIndexOrThrow("provider")).orEmpty()
+            user["replacement_logo"] = cursor.getString(cursor.getColumnIndexOrThrow("replacement_logo")).orEmpty()
             userList.add(user)
         }
         cursor.close()
@@ -70,6 +72,10 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         url: String,
         headers: Map<String, String> = emptyMap(),
         mimeType: String? = null,
+        provider: String? = null,
+        playlist: String? = null,
+        channelIdentity: String? = null,
+        replacementLogo: String? = null,
     ) {
         val values = ContentValues()
         values.put(COL1, name)
@@ -77,6 +83,10 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         values.put(COL3, url)
         values.put("headers", PlaybackMetadata.encode(headers))
         values.put("mime_type", mimeType.orEmpty())
+        values.put("provider", provider?.takeIf { it.isNotBlank() })
+        values.put("playlist", playlist?.takeIf { it.isNotBlank() })
+        values.put("channel_identity", channelIdentity?.takeIf { it.isNotBlank() })
+        values.put("replacement_logo", replacementLogo?.takeIf { it.isNotBlank() })
 
         val db = this.writableDatabase
         db.insert(TABLE_NAME, null, values)
@@ -130,7 +140,7 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
             var url: String
 
             val curCSV: Cursor = db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-            printWriter.println("id,name,logo,url,headers,mime_type")
+            printWriter.println("id,name,logo,url,headers,mime_type,provider,playlist,channel_identity,replacement_logo")
             while (curCSV.moveToNext()) {
                 id = curCSV.getInt(curCSV.getColumnIndex(ID_COL))
                 name = curCSV.getString(curCSV.getColumnIndex("name"))
@@ -139,7 +149,11 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
 
                 val record = Csv.row(listOf(id.toString(), name, logo, url,
                     curCSV.getString(curCSV.getColumnIndexOrThrow("headers")),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("mime_type"))))
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("mime_type")),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("provider")).orEmpty(),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("playlist")).orEmpty(),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("channel_identity")).orEmpty(),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("replacement_logo")).orEmpty()))
 
                 printWriter.println(record)
             }
@@ -175,7 +189,7 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
                 var url: String
 
                 val curCSV: Cursor = db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-                printWriter.println("id,name,logo,url,headers,mime_type")
+                printWriter.println("id,name,logo,url,headers,mime_type,provider,playlist,channel_identity,replacement_logo")
                 while (curCSV.moveToNext()) {
                     id = curCSV.getInt(curCSV.getColumnIndex(ID_COL))
                     name = curCSV.getString(curCSV.getColumnIndex("name"))
@@ -184,7 +198,11 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
 
                     val record = Csv.row(listOf(id.toString(), name, logo, url,
                     curCSV.getString(curCSV.getColumnIndexOrThrow("headers")),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("mime_type"))))
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("mime_type")),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("provider")).orEmpty(),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("playlist")).orEmpty(),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("channel_identity")).orEmpty(),
+                    curCSV.getString(curCSV.getColumnIndexOrThrow("replacement_logo")).orEmpty()))
 
                     printWriter.println(record)
                 }
