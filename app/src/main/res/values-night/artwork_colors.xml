@@ -1,0 +1,7 @@
+<resources>
+    <color name="language_tile">#35416D</color>
+    <color name="language_ink">@color/white</color>
+    <color name="region_land">#485461</color>
+    <color name="region_highlight">@color/white</color>
+    <color name="country_flag_background">#414B6D</color>
+</resources>

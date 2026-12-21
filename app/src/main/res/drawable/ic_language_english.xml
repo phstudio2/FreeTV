@@ -1,0 +1,4 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="50dp" android:height="50dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="?attr/selectionLanguageTile" android:pathData="M20,3 H80 Q97,3 97,20 V80 Q97,97 80,97 H20 Q3,97 3,80 V20 Q3,3 20,3 Z"/>
+    <path android:fillColor="?attr/selectionLanguageInk" android:pathData="M43.44 73.657H17V26.343H43.44V31.578H22.964V46.355H42.247V51.524H22.964V68.422H43.44ZM70.145 37.476Q76.506 37.476 79.753 40.557Q83 43.639 83 50.53V73.657H77.235V50.928Q77.235 42.38 69.283 42.38Q63.386 42.38 61.133 45.693Q58.88 49.006 58.88 55.235V73.657H53.048V38.139H57.753L58.614 42.976H58.946Q60.669 40.193 63.717 38.834Q66.765 37.476 70.145 37.476Z"/>
+</vector>

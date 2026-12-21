@@ -41,7 +41,7 @@ class CategoriesActivity : ListScreenActivity() {
 
                     return true
                 }
-            })
+            }, categoryBackground = true)
 
         val layoutManager = LinearLayoutManager(applicationContext)
         recyclerView.layoutManager = layoutManager
@@ -290,7 +290,7 @@ class CategoriesActivity : ListScreenActivity() {
             "tvPrimary",
             getString(resources.getIdentifier(country, "string", packageName))
         )
-        intent.putExtra("ivDrawable", resources.getIdentifier(country, "drawable", packageName))
+        intent.putExtra("ivDrawable", linkList.firstOrNull { it.third == country }?.second ?: R.drawable.what)
         startActivity(intent)
     }
 }

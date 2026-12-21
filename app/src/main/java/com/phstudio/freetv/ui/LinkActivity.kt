@@ -36,7 +36,11 @@ class LinkActivity : ListScreenActivity() {
 
         val ivDrawable: AppCompatImageView = findViewById(R.id.ivDrawable)
         val image = intent.getIntExtra("ivDrawable", 0)
-        ivDrawable.setImageResource(image)
+        if (image != 0) {
+            ivDrawable.setImageDrawable(SelectionHeaderIcon.create(this, type, image))
+        } else {
+            ivDrawable.setImageResource(0)
+        }
 
 
         val recyclerView: RecyclerView = findViewById(R.id.rvCountry)

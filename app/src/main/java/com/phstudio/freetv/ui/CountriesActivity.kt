@@ -43,7 +43,7 @@ class CountriesActivity : ListScreenActivity() {
 
                     return true
                 }
-            })
+            }, flagBackground = true)
 
         val layoutManager = LinearLayoutManager(applicationContext)
         recyclerView.layoutManager = layoutManager

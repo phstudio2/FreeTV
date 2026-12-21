@@ -84,238 +84,238 @@ class RegionsActivity : ListScreenActivity() {
         linkList.add(
             Triple(
                 getString(R.string.africa),
-                R.drawable.what,
+                SelectionIcons.region("africa"),
                 "africa;afr"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.americas),
-                R.drawable.what,
+                SelectionIcons.region("americas"),
                 "americas;amer"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.arab_world),
-                R.drawable.what,
+                SelectionIcons.region("arab_world"),
                 "arab_world;arab"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.asia),
-                R.drawable.what,
+                SelectionIcons.region("asia"),
                 "asia;asia"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.asia_pacific),
-                R.drawable.what,
+                SelectionIcons.region("asia_pacific"),
                 "asia_pacific;apac"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.asean),
-                R.drawable.what,
+                SelectionIcons.region("asean"),
                 "asean;asean"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.balkan),
-                R.drawable.what,
+                SelectionIcons.region("balkan"),
                 "balkan;balkan"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.benelux),
-                R.drawable.what,
+                SelectionIcons.region("benelux"),
                 "benelux;benelux"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.caribbean),
-                R.drawable.what,
+                SelectionIcons.region("caribbean"),
                 "caribbean;carib"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.central_america),
-                R.drawable.what,
+                SelectionIcons.region("central_america"),
                 "central_america;cenamer"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.central_and_eastern_europe),
-                R.drawable.what,
+                SelectionIcons.region("central_and_eastern_europe"),
                 "central_and_eastern_europe;cee"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.central_asia),
-                R.drawable.what,
+                SelectionIcons.region("central_asia"),
                 "central_asia;cas"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.cis),
-                R.drawable.what,
+                SelectionIcons.region("cis"),
                 "cis;cis"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.europe),
-                R.drawable.what,
+                SelectionIcons.region("europe"),
                 "europe;eur"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.emea),
-                R.drawable.what,
+                SelectionIcons.region("emea"),
                 "emea;emea"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.european_union),
-                R.drawable.what,
+                SelectionIcons.region("european_union"),
                 "european_union;eu"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.hispanic_america),
-                R.drawable.what,
+                SelectionIcons.region("hispanic_america"),
                 "hispanic_america;hispam"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.latin_america),
-                R.drawable.what,
+                SelectionIcons.region("latin_america"),
                 "latin_america;latam"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.lac),
-                R.drawable.what,
+                SelectionIcons.region("lac"),
                 "lac;lac"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.maghreb),
-                R.drawable.what,
+                SelectionIcons.region("maghreb"),
                 "maghreb;maghreb"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.middle_east),
-                R.drawable.what,
+                SelectionIcons.region("middle_east"),
                 "middle_east;mideast"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.mena),
-                R.drawable.what,
+                SelectionIcons.region("mena"),
                 "mena;mena"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.nordics),
-                R.drawable.what,
+                SelectionIcons.region("nordics"),
                 "nordics;nord"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.north_america),
-                R.drawable.what,
+                SelectionIcons.region("north_america"),
                 "north_america;noram"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.northern_america),
-                R.drawable.what,
+                SelectionIcons.region("northern_america"),
                 "northern_america;nam"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.northern_europe),
-                R.drawable.what,
+                SelectionIcons.region("northern_europe"),
                 "northern_europe;neur"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.oceania),
-                R.drawable.what,
+                SelectionIcons.region("oceania"),
                 "oceania;oce"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.south_america),
-                R.drawable.what,
+                SelectionIcons.region("south_america"),
                 "south_america;southam"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.south_asia),
-                R.drawable.what,
+                SelectionIcons.region("south_asia"),
                 "south_asia;sas"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.southeast_asia),
-                R.drawable.what,
+                SelectionIcons.region("southeast_asia"),
                 "southeast_asia;sea"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.southern_europe),
-                R.drawable.what,
+                SelectionIcons.region("southern_europe"),
                 "southern_europe;ser"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.sub_saharan_africa),
-                R.drawable.what,
+                SelectionIcons.region("sub_saharan_africa"),
                 "sub_saharan_africa;ssa"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.west_africa),
-                R.drawable.what,
+                SelectionIcons.region("west_africa"),
                 "west_africa;wafr"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.western_europe),
-                R.drawable.what,
+                SelectionIcons.region("western_europe"),
                 "western_europe;wer"
             )
         )
@@ -333,7 +333,7 @@ class RegionsActivity : ListScreenActivity() {
             "tvPrimary",
             getString(resources.getIdentifier(country, "string", packageName))
         )
-        intent.putExtra("ivDrawable",R.drawable.region)
+        intent.putExtra("ivDrawable", SelectionIcons.region(country))
         startActivity(intent)
     }
 }

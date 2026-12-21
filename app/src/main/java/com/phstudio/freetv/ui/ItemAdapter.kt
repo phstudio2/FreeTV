@@ -10,7 +10,9 @@ import com.phstudio.freetv.R
 internal class ItemAdapter(
     private var itemList: ArrayList<Triple<String, Int, String>>,
     private val listener: OnItemClickListener,
-    private val longClickListener: OnItemLongClickListener
+    private val longClickListener: OnItemLongClickListener,
+    private val flagBackground: Boolean = false,
+    private val categoryBackground: Boolean = false
 ) :
     RecyclerView.Adapter<ItemAdapter.MyViewHolder>() {
     private fun splitList(newsList: ArrayList<Triple<String, Int, String>>): Triple<ArrayList<String>, ArrayList<Int>, ArrayList<String>> {
@@ -73,7 +75,17 @@ internal class ItemAdapter(
         holder.btItem.isFocusable = true
         holder.btItem.isClickable = true
 
-        holder.btItem.setCompoundDrawablesWithIntrinsicBounds(icon, 0, 0, 0)
+        if (categoryBackground) {
+            holder.btItem.setCompoundDrawablesWithIntrinsicBounds(
+                CategoryIconDrawable.create(holder.btItem.context, icon), null, null, null
+            )
+        } else if (flagBackground) {
+            holder.btItem.setCompoundDrawablesWithIntrinsicBounds(
+                CountryFlagDrawable.create(holder.btItem.context, icon), null, null, null
+            )
+        } else {
+            holder.btItem.setCompoundDrawablesWithIntrinsicBounds(icon, 0, 0, 0)
+        }
 
     }
 

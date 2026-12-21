@@ -1,0 +1,14 @@
+<resources>
+    <attr name="selectionLanguageTile" format="color" />
+    <attr name="selectionLanguageInk" format="color" />
+    <attr name="selectionRegionLand" format="color" />
+    <attr name="selectionRegionHighlight" format="color" />
+
+    <!-- The primary-colored channel-list header has its own icon palette in both modes. -->
+    <style name="ThemeOverlay.FreeTV.SelectionHeader" parent="">
+        <item name="selectionLanguageTile">@android:color/transparent</item>
+        <item name="selectionLanguageInk">@color/white</item>
+        <item name="selectionRegionLand">#50CFD3E6</item>
+        <item name="selectionRegionHighlight">@color/white</item>
+    </style>
+</resources>

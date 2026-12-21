@@ -1,0 +1,106 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="50dp" android:height="50dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M49.14,79.55 L47.88,77.97 L46.63,77.77 L47.24,79.21 L46.82,79.67 L49.14,79.55 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M4.27,36.92 L6.15,40.05 L6.59,41.91 L5.78,44.44 L8.33,47.16 L17.31,51.49 L20.57,50.44 L20.35,50.66 L21.41,50.99 L20.80,50.52 L21.36,50.82 L22.82,52.27 L23.61,53.40 L24.66,50.85 L26.54,50.86 L26.62,50.25 L25.36,48.90 L25.95,48.87 L26.34,47.96 L29.26,47.87 L30.63,46.32 L30.78,47.34 L31.36,45.09 L33.04,42.36 L32.81,41.77 L30.87,41.73 L28.27,42.37 L25.55,46.94 L24.37,46.51 L21.38,47.40 L20.21,46.52 L19.09,46.77 L19.45,46.36 L17.86,42.81 L17.49,40.29 L18.44,35.69 L18.86,35.29 L18.05,37.92 L19.61,34.36 L17.25,33.73 L15.10,28.11 L13.63,28.07 L12.05,29.32 L10.86,28.42 L10.65,26.77 L8.81,24.74 L6.32,24.74 L6.31,25.48 L4.00,25.47 L4.27,36.92 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M18.01,38.08 L18.00,38.14 L18.03,37.98 L18.01,38.08 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M25.35,46.52 L25.59,46.39 L25.09,46.59 L25.35,46.52 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M32.77,43.66 L32.96,43.36 L32.51,43.91 L32.77,43.66 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M28.54,51.15 L29.93,49.56 L30.22,46.86 L28.79,48.13 L28.54,51.15 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M81.60,79.46 L84.41,75.64 L84.43,74.90 L83.20,74.08 L82.75,71.13 L82.60,71.51 L82.17,70.37 L82.23,70.95 L81.85,70.17 L79.98,73.91 L75.71,73.44 L75.38,74.48 L73.69,74.29 L71.29,75.53 L70.08,74.66 L69.73,73.52 L70.34,70.98 L69.54,69.98 L69.49,68.84 L68.66,68.90 L68.10,70.10 L65.64,70.92 L65.50,71.63 L62.72,70.45 L63.75,73.45 L64.62,73.60 L61.46,76.51 L61.47,76.09 L60.23,76.22 L59.27,75.61 L59.06,74.46 L58.50,74.14 L58.00,74.64 L55.11,74.76 L55.13,75.82 L56.13,76.25 L54.79,76.98 L55.79,79.67 L81.60,79.46 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M83.09,79.67 L82.92,79.10 L82.35,79.67 L83.09,79.67 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M90.18,79.45 L88.04,78.55 L86.91,78.98 L86.72,79.67 L90.18,79.45 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M90.56,79.59 L90.48,79.67 L90.59,79.67 L90.56,79.59 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M83.82,74.26 L83.70,74.04 L83.70,74.46 L83.82,74.26 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M81.53,79.67 L82.57,78.92 L82.29,78.46 L81.53,79.67 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M82.53,78.15 L82.58,77.83 L82.23,78.40 L82.53,78.15 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M82.49,79.38 L82.48,79.05 L82.24,79.61 L82.49,79.38 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M82.84,79.03 L82.53,79.39 L82.92,79.03 L82.84,79.03 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M82.72,78.29 L82.88,78.15 L82.63,78.49 L82.72,78.29 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M82.60,79.18 L82.96,78.75 L82.92,78.57 L82.60,79.18 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M83.01,78.06 L83.16,77.62 L82.85,77.85 L83.01,78.06 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M83.04,78.43 L83.10,78.22 L82.82,78.55 L83.04,78.43 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M82.95,77.66 L83.23,77.52 L82.94,77.58 L82.95,77.66 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M86.20,79.45 L86.36,77.97 L83.31,78.05 L83.14,79.34 L83.57,79.32 L83.13,79.67 L86.20,79.45 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M83.76,76.97 L83.67,76.64 L83.61,77.30 L83.76,76.97 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M83.87,77.53 L84.64,77.07 L83.69,77.37 L83.87,77.53 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M84.13,76.80 L83.90,76.64 L83.89,77.01 L84.13,76.80 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M84.61,77.58 L85.05,77.77 L85.02,77.55 L84.61,77.58 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M50.72,62.28 L51.28,62.51 L51.62,65.16 L52.33,65.92 L54.88,66.03 L56.32,67.41 L58.74,67.22 L58.19,70.07 L58.88,71.95 L58.07,72.96 L58.93,73.53 L59.85,75.93 L61.46,76.05 L61.46,76.51 L64.66,73.68 L63.76,73.42 L62.72,70.45 L65.56,71.60 L65.79,70.86 L68.22,70.07 L68.83,69.27 L67.79,67.78 L68.10,66.68 L69.34,65.96 L68.91,64.94 L70.14,63.89 L69.76,63.28 L68.05,63.62 L67.51,63.30 L68.06,63.30 L68.81,62.04 L66.88,60.96 L67.08,61.18 L66.79,61.57 L65.72,60.17 L67.38,59.73 L63.83,59.91 L64.67,60.17 L62.87,60.87 L60.71,59.90 L58.26,60.16 L57.79,58.90 L56.18,58.47 L55.73,57.32 L55.29,58.29 L55.94,58.53 L55.40,58.35 L53.22,59.63 L53.83,61.26 L53.63,62.26 L52.96,62.53 L52.40,61.23 L53.10,60.15 L52.84,58.35 L53.69,57.81 L52.82,58.15 L51.63,59.41 L50.72,62.28 Z M66.01,60.94 L65.65,60.80 L66.14,60.75 L66.01,60.94 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M67.94,63.33 L67.69,63.38 L68.10,63.49 L67.94,63.33 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M68.47,63.08 L68.63,62.93 L68.24,63.14 L68.47,63.08 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M68.47,63.27 L68.17,63.33 L68.28,63.45 L68.47,63.27 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M68.55,63.13 L68.27,63.16 L68.41,63.22 L68.55,63.13 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M68.73,62.66 L68.49,62.80 L68.63,62.80 L68.73,62.66 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M68.50,62.60 L68.37,62.79 L68.73,62.51 L68.50,62.60 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M62.42,59.34 L62.28,59.45 L62.42,59.50 L62.42,59.34 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M64.20,59.54 L64.51,59.01 L63.85,59.18 L64.20,59.54 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M55.80,79.59 L54.81,77.58 L54.96,76.60 L56.15,76.36 L55.13,75.82 L55.23,74.68 L58.04,74.63 L58.64,74.06 L59.53,75.50 L59.07,73.66 L58.12,72.94 L58.91,71.98 L58.20,69.83 L58.87,67.60 L58.30,67.16 L55.93,67.32 L55.05,66.06 L52.36,65.92 L51.62,65.04 L51.28,62.53 L50.42,62.33 L51.70,59.39 L54.02,57.45 L53.46,56.94 L50.85,58.72 L49.52,58.84 L49.09,59.61 L48.26,59.24 L47.42,60.17 L47.16,61.83 L45.34,63.22 L45.32,64.32 L44.53,63.16 L44.69,64.34 L43.69,65.44 L44.44,67.84 L44.11,70.87 L44.63,71.15 L43.54,73.23 L42.49,73.54 L42.32,74.63 L41.64,74.91 L44.21,76.98 L45.75,76.92 L47.71,77.87 L49.29,79.67 L55.80,79.59 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M23.90,53.66 L26.63,54.74 L28.06,53.38 L28.24,52.57 L29.73,51.44 L28.30,51.17 L28.84,47.96 L26.40,47.93 L26.03,48.78 L25.38,48.90 L26.65,50.25 L26.57,50.83 L24.54,50.98 L23.90,53.66 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M73.17,71.99 L75.08,74.44 L75.76,73.49 L77.77,73.62 L78.38,71.95 L77.85,69.65 L78.44,67.95 L74.14,67.73 L73.77,69.03 L72.62,69.58 L73.17,71.99 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M36.37,64.01 L37.77,63.94 L38.75,64.87 L39.07,64.45 L39.54,65.60 L40.54,65.16 L39.95,63.95 L41.92,62.61 L42.99,63.72 L43.41,63.36 L43.93,64.08 L43.26,63.77 L42.92,64.17 L43.66,65.56 L44.69,64.35 L44.53,63.16 L43.66,62.33 L41.51,61.63 L38.68,62.99 L36.55,61.71 L36.37,64.01 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M37.85,65.19 L38.14,65.31 L38.04,64.88 L37.85,65.19 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M32.33,60.71 L33.37,61.57 L33.13,60.49 L33.90,61.12 L36.38,64.24 L36.54,61.72 L36.92,61.62 L35.57,59.47 L32.74,58.99 L32.33,60.71 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M26.83,54.93 L29.62,55.71 L30.07,54.73 L27.69,53.61 L26.75,54.40 L26.83,54.93 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M67.90,68.01 L69.72,69.18 L69.55,70.03 L70.31,70.94 L69.67,73.39 L70.63,75.17 L71.54,75.53 L73.74,74.30 L74.79,74.36 L72.63,70.98 L72.84,69.28 L73.81,68.99 L73.77,67.22 L72.38,66.22 L71.73,66.98 L72.02,65.23 L69.93,63.40 L70.01,63.95 L68.88,64.99 L69.38,65.90 L68.14,66.56 L67.90,68.01 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M28.09,53.75 L28.98,54.53 L30.09,54.63 L29.88,55.30 L30.88,55.99 L31.61,54.72 L32.98,54.60 L34.23,53.10 L36.98,52.66 L34.57,51.06 L30.30,51.18 L28.18,52.64 L28.09,53.75 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M32.41,50.39 L32.69,50.27 L32.15,50.53 L32.41,50.39 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M30.11,56.16 L32.45,58.99 L32.86,58.94 L32.57,57.47 L33.90,58.75 L33.80,59.19 L32.82,58.98 L35.43,59.69 L35.63,56.76 L35.97,56.29 L36.02,56.84 L36.98,52.66 L34.32,52.97 L32.98,54.60 L31.47,54.72 L31.02,55.94 L30.11,56.16 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M46.88,79.48 L47.16,78.60 L46.63,77.77 L47.13,77.79 L45.91,76.97 L44.32,77.00 L41.97,75.20 L40.11,76.27 L39.81,78.63 L38.92,79.33 L46.88,79.48 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M23.39,77.72 L23.87,78.63 L23.44,78.90 L23.87,79.30 L24.38,78.90 L23.39,77.72 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M24.64,78.21 L24.37,77.87 L24.35,78.04 L24.64,78.21 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M25.04,78.88 L24.98,78.42 L24.76,78.67 L25.04,78.88 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M26.48,79.01 L26.53,78.73 L26.21,79.18 L26.48,79.01 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M4.23,25.47 L6.34,25.48 L6.38,24.74 L9.19,24.89 L10.59,26.58 L10.83,28.34 L12.06,29.31 L13.71,28.06 L15.17,28.12 L16.88,31.84 L17.11,33.62 L19.22,34.57 L19.73,32.24 L19.32,31.96 L19.87,31.98 L19.86,31.29 L21.75,29.81 L22.33,29.96 L21.97,30.22 L23.29,29.58 L24.61,28.06 L24.46,28.49 L24.89,28.44 L24.37,28.77 L26.47,28.11 L26.74,27.56 L26.60,28.02 L27.54,28.41 L28.73,27.99 L29.66,29.08 L30.68,29.21 L31.24,28.55 L31.78,29.49 L32.39,29.06 L31.71,28.48 L32.22,27.97 L31.64,27.76 L31.96,27.47 L30.98,27.55 L31.32,27.07 L34.08,27.06 L34.51,26.49 L34.40,27.27 L36.74,26.85 L37.78,27.23 L37.85,28.23 L39.88,27.55 L41.26,29.38 L40.71,31.21 L41.25,31.15 L40.74,31.88 L40.99,32.74 L41.49,32.75 L41.40,33.45 L41.78,33.18 L41.39,33.50 L42.25,35.73 L42.79,35.75 L43.60,35.13 L44.26,32.84 L43.67,28.23 L43.98,25.45 L45.40,23.59 L46.71,23.28 L50.86,20.33 L4.00,20.33 L4.23,25.47 Z M25.81,27.93 L26.05,27.72 L25.82,28.10 L25.81,27.93 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M19.85,32.22 L20.40,31.37 L19.94,31.90 L19.85,32.22 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M21.04,30.72 L21.33,30.63 L21.61,30.42 L21.04,30.72 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M24.21,28.88 L23.82,29.19 L24.37,28.81 L24.21,28.88 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M28.57,28.33 L28.34,28.42 L28.77,28.44 L28.57,28.33 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M38.47,28.32 L38.73,28.15 L38.17,28.33 L38.47,28.32 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M43.91,30.64 L43.96,30.08 L43.87,30.35 L43.91,30.64 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M44.07,31.30 L44.14,31.97 L44.20,32.30 L44.07,31.30 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M43.20,35.72 L42.98,36.05 L43.49,35.48 L43.20,35.72 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M41.63,33.31 L41.78,33.18 L41.49,33.45 L41.63,33.31 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M77.54,73.72 L80.22,73.74 L81.87,70.66 L80.17,68.58 L78.91,68.07 L77.84,69.47 L78.43,71.70 L77.54,73.72 Z"/>
+    <path android:fillColor="?attr/selectionRegionLand" android:pathData="M58.28,57.33 L58.03,57.13 L58.21,57.60 L58.28,57.33 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M53.82,46.66 L54.47,48.32 L55.71,46.94 L56.09,47.33 L59.08,46.78 L58.52,46.02 L57.47,45.83 L58.06,45.50 L54.65,44.51 L53.82,46.66 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M36.29,41.20 L40.33,39.86 L40.35,40.60 L44.81,41.68 L45.37,43.00 L46.68,43.27 L45.82,44.61 L50.96,44.05 L43.53,39.52 L41.64,39.02 L37.67,39.71 L36.29,41.20 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M39.05,41.87 L39.19,41.38 L38.72,41.16 L38.37,41.69 L39.05,41.87 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M42.93,39.33 L42.77,39.39 L42.93,39.42 L42.93,39.33 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M45.39,40.32 L45.40,40.11 L45.11,40.20 L45.39,40.32 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M45.81,40.34 L45.58,40.32 L45.93,40.57 L45.81,40.34 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M50.28,46.76 L50.93,47.53 L54.03,47.60 L53.81,46.66 L54.43,45.08 L52.47,44.47 L52.02,44.89 L52.78,45.12 L53.31,46.64 L50.28,46.76 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M52.48,46.18 L52.08,46.08 L52.64,46.50 L52.48,46.18 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M53.20,44.33 L52.87,44.29 L53.01,44.33 L53.20,44.33 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M68.55,50.55 L68.20,50.88 L68.42,50.94 L68.55,50.55 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M68.55,50.52 L69.06,50.55 L68.74,50.16 L68.55,50.52 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M69.28,53.64 L69.14,53.01 L68.85,52.96 L69.28,53.64 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M46.62,35.77 L45.91,36.68 L46.57,37.06 L46.92,36.64 L46.62,35.77 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M45.83,33.31 L47.15,33.24 L47.30,33.07 L45.83,33.31 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M46.65,38.11 L46.78,37.61 L46.92,37.19 L46.51,37.51 L46.65,38.11 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M48.12,34.24 L48.29,33.36 L47.70,32.83 L47.31,32.88 L48.24,33.57 L48.12,34.24 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M48.78,35.34 L49.29,35.86 L48.58,35.15 L48.78,35.34 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M49.16,36.23 L49.18,36.56 L49.29,35.90 L49.16,36.23 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M49.28,38.43 L49.50,38.56 L49.14,38.22 L49.28,38.43 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M50.05,37.49 L50.05,36.87 L49.88,36.57 L50.05,37.49 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M50.16,38.23 L50.19,39.02 L50.59,39.51 L50.16,38.23 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M51.35,40.67 L51.96,40.25 L52.00,39.93 L51.35,40.67 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M51.31,37.78 L51.52,37.53 L51.36,37.55 L51.31,37.78 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M51.58,39.73 L51.39,39.62 L51.67,39.92 L51.58,39.73 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M51.97,42.51 L52.70,42.66 L52.93,42.13 L51.97,42.51 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M53.29,40.34 L52.98,40.29 L53.45,40.54 L53.29,40.34 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M44.76,47.36 L46.19,48.14 L47.60,47.81 L45.82,46.85 L44.76,47.36 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M62.76,47.50 L62.72,46.96 L60.62,47.03 L60.93,47.72 L62.76,47.50 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M67.55,60.84 L68.42,60.80 L68.70,59.73 L67.72,59.83 L67.55,60.84 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M69.21,58.95 L69.34,58.75 L68.99,59.07 L69.21,58.95 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M64.15,48.15 L64.37,48.06 L63.91,48.19 L64.15,48.15 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M57.49,57.57 L57.12,57.15 L56.93,57.03 L57.49,57.57 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M66.57,47.59 L66.63,47.61 L66.68,47.57 L66.57,47.59 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M68.85,51.95 L68.56,51.61 L68.66,52.32 L68.85,51.95 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M71.14,55.66 L70.90,55.47 L71.05,55.89 L71.14,55.66 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M54.30,41.32 L54.01,41.30 L54.08,41.44 L54.30,41.32 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M68.74,55.55 L68.69,55.33 L68.64,55.76 L68.74,55.55 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M69.18,54.51 L69.06,54.25 L69.06,54.79 L69.18,54.51 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M67.91,57.46 L67.90,57.24 L67.77,57.63 L67.91,57.46 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M40.39,45.45 L40.61,45.52 L40.81,45.41 L40.39,45.45 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M67.66,49.88 L67.61,49.80 L67.60,49.88 L67.66,49.88 Z"/>
+    <path android:fillColor="?attr/selectionRegionHighlight" android:pathData="M55.89,56.95 L55.65,56.69 L55.72,56.83 L55.89,56.95 Z"/>
+</vector>

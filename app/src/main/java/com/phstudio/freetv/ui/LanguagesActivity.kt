@@ -84,670 +84,670 @@ class LanguagesActivity : ListScreenActivity() {
         linkList.add(
             Triple(
                 getString(R.string.afghan_persian),
-                R.drawable.what,
+                SelectionIcons.language("afghan_persian"),
                 "afghan_persian;prs"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.afrikaans),
-                R.drawable.what,
+                SelectionIcons.language("afrikaans"),
                 "afrikaans;afr"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.albanian),
-                R.drawable.what,
+                SelectionIcons.language("albanian"),
                 "albanian;sqi"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.amharic),
-                R.drawable.what,
+                SelectionIcons.language("amharic"),
                 "amharic;amh"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.arabic),
-                R.drawable.what,
+                SelectionIcons.language("arabic"),
                 "arabic;ara"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.armenian),
-                R.drawable.what,
+                SelectionIcons.language("armenian"),
                 "armenian;hye"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.assamese),
-                R.drawable.what,
+                SelectionIcons.language("assamese"),
                 "assamese;asm"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.assyrian_neo_aramaic),
-                R.drawable.what,
+                SelectionIcons.language("assyrian_neo_aramaic"),
                 "assyrian_neo_aramaic;aii"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.aymara),
-                R.drawable.what,
+                SelectionIcons.language("aymara"),
                 "aymara;aym"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.azerbaijani),
-                R.drawable.what,
+                SelectionIcons.language("azerbaijani"),
                 "azerbaijani;aze"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.bashkir),
-                R.drawable.what,
+                SelectionIcons.language("bashkir"),
                 "bashkir;bak"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.basque),
-                R.drawable.what,
+                SelectionIcons.language("basque"),
                 "basque;eus"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.belarusian),
-                R.drawable.what,
+                SelectionIcons.language("belarusian"),
                 "belarusian;bel"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.bengali),
-                R.drawable.what,
+                SelectionIcons.language("bengali"),
                 "bengali;ben"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.bhojpuri),
-                R.drawable.what,
+                SelectionIcons.language("bhojpuri"),
                 "bhojpuri;bho"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.bosnian),
-                R.drawable.what,
+                SelectionIcons.language("bosnian"),
                 "bosnian;bos"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.bulgarian),
-                R.drawable.what,
+                SelectionIcons.language("bulgarian"),
                 "bulgarian;bul"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.burmese),
-                R.drawable.what,
+                SelectionIcons.language("burmese"),
                 "burmese;mya"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.catalan),
-                R.drawable.what,
+                SelectionIcons.language("catalan"),
                 "catalan;cat"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.central_kurdish),
-                R.drawable.what,
+                SelectionIcons.language("central_kurdish"),
                 "central_kurdish;ckb"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.chhattisgarhi),
-                R.drawable.what,
+                SelectionIcons.language("chhattisgarhi"),
                 "chhattisgarhi;hne"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.chinese),
-                R.drawable.what,
+                SelectionIcons.language("chinese"),
                 "chinese;zho"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.croatian),
-                R.drawable.what,
+                SelectionIcons.language("croatian"),
                 "croatian;hrv"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.czech),
-                R.drawable.what,
+                SelectionIcons.language("czech"),
                 "czech;ces"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.danish),
-                R.drawable.what,
+                SelectionIcons.language("danish"),
                 "danish;dan"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.dhanwar_nepal),
-                R.drawable.what,
+                SelectionIcons.language("dhanwar_nepal"),
                 "dhanwar_nepal;dhw"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.dhivehi),
-                R.drawable.what,
+                SelectionIcons.language("dhivehi"),
                 "dhivehi;div"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.dholuo),
-                R.drawable.what,
+                SelectionIcons.language("dholuo"),
                 "dholuo;luo"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.dimili),
-                R.drawable.what,
+                SelectionIcons.language("dimili"),
                 "dimili;zza"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.dutch),
-                R.drawable.what,
+                SelectionIcons.language("dutch"),
                 "dutch;nld"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.english),
-                R.drawable.what,
+                SelectionIcons.language("english"),
                 "english;eng"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.estonian),
-                R.drawable.what,
+                SelectionIcons.language("estonian"),
                 "estonian;est"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.ewe),
-                R.drawable.what,
+                SelectionIcons.language("ewe"),
                 "ewe;ewe"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.faroese),
-                R.drawable.what,
+                SelectionIcons.language("faroese"),
                 "faroese;fao"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.fataleka),
-                R.drawable.what,
+                SelectionIcons.language("fataleka"),
                 "fataleka;far"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.filipino),
-                R.drawable.what,
+                SelectionIcons.language("filipino"),
                 "filipino;fil"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.finnish),
-                R.drawable.what,
+                SelectionIcons.language("finnish"),
                 "finnish;fin"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.french),
-                R.drawable.what,
+                SelectionIcons.language("french"),
                 "french;fra"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.galician),
-                R.drawable.what,
+                SelectionIcons.language("galician"),
                 "galician;glg"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.galolen),
-                R.drawable.what,
+                SelectionIcons.language("galolen"),
                 "galolen;gal"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.ganda),
-                R.drawable.what,
+                SelectionIcons.language("ganda"),
                 "ganda;lug"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.georgian),
-                R.drawable.what,
+                SelectionIcons.language("georgian"),
                 "georgian;kat"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.german),
-                R.drawable.what,
+                SelectionIcons.language("german"),
                 "german;deu"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.gikuyu),
-                R.drawable.what,
+                SelectionIcons.language("gikuyu"),
                 "gikuyu;gik"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.goan_konkani),
-                R.drawable.what,
+                SelectionIcons.language("goan_konkani"),
                 "goan_konkani;kok"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.greek),
-                R.drawable.what,
+                SelectionIcons.language("greek"),
                 "greek;gre"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.greenlandic),
-                R.drawable.what,
+                SelectionIcons.language("greenlandic"),
                 "greenlandic;kal"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.gujarati),
-                R.drawable.what,
+                SelectionIcons.language("gujarati"),
                 "gujarati;guj"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.haitian),
-                R.drawable.what,
+                SelectionIcons.language("haitian"),
                 "haitian;hat"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.hausa),
-                R.drawable.what,
+                SelectionIcons.language("hausa"),
                 "hausa;hau"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.hebrew),
-                R.drawable.what,
+                SelectionIcons.language("hebrew"),
                 "hebrew;heb"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.hindi),
-                R.drawable.what,
+                SelectionIcons.language("hindi"),
                 "hindi;hin"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.hungarian),
-                R.drawable.what,
+                SelectionIcons.language("hungarian"),
                 "hungarian;hun"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.icelandic),
-                R.drawable.what,
+                SelectionIcons.language("icelandic"),
                 "icelandic;isl"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.indonesian),
-                R.drawable.what,
+                SelectionIcons.language("indonesian"),
                 "indonesian;ind"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.inuktitut),
-                R.drawable.what,
+                SelectionIcons.language("inuktitut"),
                 "inuktitut;iku"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.iranian_persian),
-                R.drawable.what,
+                SelectionIcons.language("iranian_persian"),
                 "iranian_persian;fas"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.irish),
-                R.drawable.what,
+                SelectionIcons.language("irish"),
                 "irish;gle"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.isekiri),
-                R.drawable.what,
+                SelectionIcons.language("isekiri"),
                 "isekiri;isek"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.italian),
-                R.drawable.what,
+                SelectionIcons.language("italian"),
                 "italian;ita"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.japanese),
-                R.drawable.what,
+                SelectionIcons.language("japanese"),
                 "japanese;jpn"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.javanese),
-                R.drawable.what,
+                SelectionIcons.language("javanese"),
                 "javanese;jav"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.kannada),
-                R.drawable.what,
+                SelectionIcons.language("kannada"),
                 "kannada;kan"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.kapampangan),
-                R.drawable.what,
+                SelectionIcons.language("kapampangan"),
                 "kapampangan;kpm"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.kazakh),
-                R.drawable.what,
+                SelectionIcons.language("kazakh"),
                 "kazakh;kaz"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.khmer),
-                R.drawable.what,
+                SelectionIcons.language("khmer"),
                 "khmer;khm"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.kinyarwanda),
-                R.drawable.what,
+                SelectionIcons.language("kinyarwanda"),
                 "kinyarwanda;kin"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.kirghiz),
-                R.drawable.what,
+                SelectionIcons.language("kirghiz"),
                 "kirghiz;kir"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.konkani_macrolanguage),
-                R.drawable.what,
+                SelectionIcons.language("konkani_macrolanguage"),
                 "konkani_macrolanguage;kon"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.korean),
-                R.drawable.what,
+                SelectionIcons.language("korean"),
                 "korean;kor"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.kurdish),
-                R.drawable.what,
+                SelectionIcons.language("kurdish"),
                 "kurdish;kur"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.lahnda),
-                R.drawable.what,
+                SelectionIcons.language("lahnda"),
                 "lahnda;lhn"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.lao),
-                R.drawable.what,
+                SelectionIcons.language("lao"),
                 "lao;lao"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.latin),
-                R.drawable.what,
+                SelectionIcons.language("latin"),
                 "latin;lat"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.latvian),
-                R.drawable.what,
+                SelectionIcons.language("latvian"),
                 "latvian;lav"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.letzeburgesch),
-                R.drawable.what,
+                SelectionIcons.language("letzeburgesch"),
                 "letzeburgesch;lux"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.lingala),
-                R.drawable.what,
+                SelectionIcons.language("lingala"),
                 "lingala;lin"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.lithuanian),
-                R.drawable.what,
+                SelectionIcons.language("lithuanian"),
                 "lithuanian;lit"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.macedonian),
-                R.drawable.what,
+                SelectionIcons.language("macedonian"),
                 "macedonian;mkd"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.malay),
-                R.drawable.what,
+                SelectionIcons.language("malay"),
                 "malay;may"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.malayalam),
-                R.drawable.what,
+                SelectionIcons.language("malayalam"),
                 "malayalam;mal"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.maltese),
-                R.drawable.what,
+                SelectionIcons.language("maltese"),
                 "maltese;mla"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.mandarin_chinese),
-                R.drawable.what,
+                SelectionIcons.language("mandarin_chinese"),
                 "mandarin_chinese;cmn"
             )
         )
-        linkList.add(Triple(getString(R.string.marathi), R.drawable.what, "marathi;mar"))
+        linkList.add(Triple(getString(R.string.marathi), SelectionIcons.language("marathi"), "marathi;mar"))
         linkList.add(
             Triple(
                 getString(R.string.min_nan_chinese),
-                R.drawable.what,
+                SelectionIcons.language("min_nan_chinese"),
                 "min_nan_chinese;nan"
             )
         )
-        linkList.add(Triple(getString(R.string.mongolian), R.drawable.what, "mongolian;mon"))
-        linkList.add(Triple(getString(R.string.montenegrin), R.drawable.what, "montenegrin;cnr"))
+        linkList.add(Triple(getString(R.string.mongolian), SelectionIcons.language("mongolian"), "mongolian;mon"))
+        linkList.add(Triple(getString(R.string.montenegrin), SelectionIcons.language("montenegrin"), "montenegrin;cnr"))
         linkList.add(
             Triple(
                 getString(R.string.mycenaean_greek),
-                R.drawable.what,
+                SelectionIcons.language("mycenaean_greek"),
                 "mycenaean_greek;gmy"
             )
         )
-        linkList.add(Triple(getString(R.string.nepali), R.drawable.what, "nepali;nep"))
+        linkList.add(Triple(getString(R.string.nepali), SelectionIcons.language("nepali"), "nepali;nep"))
         linkList.add(
             Triple(
                 getString(R.string.northern_kurdish),
-                R.drawable.what,
+                SelectionIcons.language("northern_kurdish"),
                 "northern_kurdish;kmr"
             )
         )
-        linkList.add(Triple(getString(R.string.norwegian), R.drawable.what, "norwegian;nor"))
+        linkList.add(Triple(getString(R.string.norwegian), SelectionIcons.language("norwegian"), "norwegian;nor"))
         linkList.add(
             Triple(
                 getString(R.string.norwegian_bokmaal),
-                R.drawable.what,
+                SelectionIcons.language("norwegian_bokmaal"),
                 "norwegian_bokmaal;nob"
             )
         )
         linkList.add(
             Triple(
                 getString(R.string.oriya_macrolanguage),
-                R.drawable.what,
+                SelectionIcons.language("oriya_macrolanguage"),
                 "oriya_macrolanguage;ori"
             )
         )
-        linkList.add(Triple(getString(R.string.panjabi), R.drawable.what, "panjabi;pan"))
-        linkList.add(Triple(getString(R.string.papiamento), R.drawable.what, "papiamento;pap"))
-        linkList.add(Triple(getString(R.string.parsi_dari), R.drawable.what, "parsi_dari;prd"))
-        linkList.add(Triple(getString(R.string.pashto), R.drawable.what, "pashto;pus"))
-        linkList.add(Triple(getString(R.string.persian), R.drawable.what, "persian;fas"))
-        linkList.add(Triple(getString(R.string.polish), R.drawable.what, "polish;pol"))
-        linkList.add(Triple(getString(R.string.portuguese), R.drawable.what, "portuguese;por"))
-        linkList.add(Triple(getString(R.string.quechua), R.drawable.what, "quechua;que"))
-        linkList.add(Triple(getString(R.string.romanian), R.drawable.what, "romanian;ron"))
-        linkList.add(Triple(getString(R.string.romany), R.drawable.what, "romany;rom"))
-        linkList.add(Triple(getString(R.string.russian), R.drawable.what, "russian;rus"))
-        linkList.add(Triple(getString(R.string.saint_lucian_creole_french), R.drawable.what, "saint_lucian_creole_french;acf"))
-        linkList.add(Triple(getString(R.string.samoan), R.drawable.what, "samoan;smo"))
-        linkList.add(Triple(getString(R.string.santali), R.drawable.what, "santali;sat"))
-        linkList.add(Triple(getString(R.string.serbian), R.drawable.what, "serbian;srp"))
-        linkList.add(Triple(getString(R.string.serbo_croatian), R.drawable.what, "serbo_croatian;hbs"))
-        linkList.add(Triple(getString(R.string.sindhi), R.drawable.what, "sindhi;snd"))
-        linkList.add(Triple(getString(R.string.sinhala), R.drawable.what, "sinhala;sin"))
-        linkList.add(Triple(getString(R.string.slovak), R.drawable.what, "slovak;slk"))
-        linkList.add(Triple(getString(R.string.slovenian), R.drawable.what, "slovenian;slv"))
-        linkList.add(Triple(getString(R.string.somali), R.drawable.what, "somali;som"))
-        linkList.add(Triple(getString(R.string.southern_kurdish), R.drawable.what, "southern_kurdish;sdh"))
-        linkList.add(Triple(getString(R.string.spanish), R.drawable.what, "spanish;spa"))
-        linkList.add(Triple(getString(R.string.swahili), R.drawable.what, "swahili;swa"))
-        linkList.add(Triple(getString(R.string.swedish), R.drawable.what, "swedish;swe"))
-        linkList.add(Triple(getString(R.string.tagalog), R.drawable.what, "tagalog;tgl"))
-        linkList.add(Triple(getString(R.string.tajik), R.drawable.what, "tajik;tgk"))
-        linkList.add(Triple(getString(R.string.tamil), R.drawable.what, "tamil;tam"))
-        linkList.add(Triple(getString(R.string.tatar), R.drawable.what, "tatar;tat"))
-        linkList.add(Triple(getString(R.string.telugu), R.drawable.what, "telugu;tel"))
-        linkList.add(Triple(getString(R.string.tetum), R.drawable.what, "tetum;tet"))
-        linkList.add(Triple(getString(R.string.thai), R.drawable.what, "thai;tha"))
-        linkList.add(Triple(getString(R.string.tibetan), R.drawable.what, "tibetan;bod"))
-        linkList.add(Triple(getString(R.string.tigrinya), R.drawable.what, "tigrinya;tir"))
-        linkList.add(Triple(getString(R.string.turkish), R.drawable.what, "turkish;tur"))
-        linkList.add(Triple(getString(R.string.turkmen), R.drawable.what, "turkmen;tuk"))
-        linkList.add(Triple(getString(R.string.ukrainian), R.drawable.what, "ukrainian;ukr"))
-        linkList.add(Triple(getString(R.string.urdu), R.drawable.what, "urdu;urd"))
-        linkList.add(Triple(getString(R.string.uzbek), R.drawable.what, "uzbek;uzb"))
-        linkList.add(Triple(getString(R.string.vietnamese), R.drawable.what, "vietnamese;vie"))
-        linkList.add(Triple(getString(R.string.welsh), R.drawable.what, "welsh;cym"))
-        linkList.add(Triple(getString(R.string.western_frisian), R.drawable.what, "western_frisian;fry"))
-        linkList.add(Triple(getString(R.string.wolof), R.drawable.what, "wolof;wol"))
-        linkList.add(Triple(getString(R.string.yucatec_maya), R.drawable.what, "yucatec_maya;yua"))
-        linkList.add(Triple(getString(R.string.yue_chinese), R.drawable.what, "yue_chinese;yue"))
-        linkList.add(Triple(getString(R.string.undefined), R.drawable.what, "undefined;undefined"))
+        linkList.add(Triple(getString(R.string.panjabi), SelectionIcons.language("panjabi"), "panjabi;pan"))
+        linkList.add(Triple(getString(R.string.papiamento), SelectionIcons.language("papiamento"), "papiamento;pap"))
+        linkList.add(Triple(getString(R.string.parsi_dari), SelectionIcons.language("parsi_dari"), "parsi_dari;prd"))
+        linkList.add(Triple(getString(R.string.pashto), SelectionIcons.language("pashto"), "pashto;pus"))
+        linkList.add(Triple(getString(R.string.persian), SelectionIcons.language("persian"), "persian;fas"))
+        linkList.add(Triple(getString(R.string.polish), SelectionIcons.language("polish"), "polish;pol"))
+        linkList.add(Triple(getString(R.string.portuguese), SelectionIcons.language("portuguese"), "portuguese;por"))
+        linkList.add(Triple(getString(R.string.quechua), SelectionIcons.language("quechua"), "quechua;que"))
+        linkList.add(Triple(getString(R.string.romanian), SelectionIcons.language("romanian"), "romanian;ron"))
+        linkList.add(Triple(getString(R.string.romany), SelectionIcons.language("romany"), "romany;rom"))
+        linkList.add(Triple(getString(R.string.russian), SelectionIcons.language("russian"), "russian;rus"))
+        linkList.add(Triple(getString(R.string.saint_lucian_creole_french), SelectionIcons.language("saint_lucian_creole_french"), "saint_lucian_creole_french;acf"))
+        linkList.add(Triple(getString(R.string.samoan), SelectionIcons.language("samoan"), "samoan;smo"))
+        linkList.add(Triple(getString(R.string.santali), SelectionIcons.language("santali"), "santali;sat"))
+        linkList.add(Triple(getString(R.string.serbian), SelectionIcons.language("serbian"), "serbian;srp"))
+        linkList.add(Triple(getString(R.string.serbo_croatian), SelectionIcons.language("serbo_croatian"), "serbo_croatian;hbs"))
+        linkList.add(Triple(getString(R.string.sindhi), SelectionIcons.language("sindhi"), "sindhi;snd"))
+        linkList.add(Triple(getString(R.string.sinhala), SelectionIcons.language("sinhala"), "sinhala;sin"))
+        linkList.add(Triple(getString(R.string.slovak), SelectionIcons.language("slovak"), "slovak;slk"))
+        linkList.add(Triple(getString(R.string.slovenian), SelectionIcons.language("slovenian"), "slovenian;slv"))
+        linkList.add(Triple(getString(R.string.somali), SelectionIcons.language("somali"), "somali;som"))
+        linkList.add(Triple(getString(R.string.southern_kurdish), SelectionIcons.language("southern_kurdish"), "southern_kurdish;sdh"))
+        linkList.add(Triple(getString(R.string.spanish), SelectionIcons.language("spanish"), "spanish;spa"))
+        linkList.add(Triple(getString(R.string.swahili), SelectionIcons.language("swahili"), "swahili;swa"))
+        linkList.add(Triple(getString(R.string.swedish), SelectionIcons.language("swedish"), "swedish;swe"))
+        linkList.add(Triple(getString(R.string.tagalog), SelectionIcons.language("tagalog"), "tagalog;tgl"))
+        linkList.add(Triple(getString(R.string.tajik), SelectionIcons.language("tajik"), "tajik;tgk"))
+        linkList.add(Triple(getString(R.string.tamil), SelectionIcons.language("tamil"), "tamil;tam"))
+        linkList.add(Triple(getString(R.string.tatar), SelectionIcons.language("tatar"), "tatar;tat"))
+        linkList.add(Triple(getString(R.string.telugu), SelectionIcons.language("telugu"), "telugu;tel"))
+        linkList.add(Triple(getString(R.string.tetum), SelectionIcons.language("tetum"), "tetum;tet"))
+        linkList.add(Triple(getString(R.string.thai), SelectionIcons.language("thai"), "thai;tha"))
+        linkList.add(Triple(getString(R.string.tibetan), SelectionIcons.language("tibetan"), "tibetan;bod"))
+        linkList.add(Triple(getString(R.string.tigrinya), SelectionIcons.language("tigrinya"), "tigrinya;tir"))
+        linkList.add(Triple(getString(R.string.turkish), SelectionIcons.language("turkish"), "turkish;tur"))
+        linkList.add(Triple(getString(R.string.turkmen), SelectionIcons.language("turkmen"), "turkmen;tuk"))
+        linkList.add(Triple(getString(R.string.ukrainian), SelectionIcons.language("ukrainian"), "ukrainian;ukr"))
+        linkList.add(Triple(getString(R.string.urdu), SelectionIcons.language("urdu"), "urdu;urd"))
+        linkList.add(Triple(getString(R.string.uzbek), SelectionIcons.language("uzbek"), "uzbek;uzb"))
+        linkList.add(Triple(getString(R.string.vietnamese), SelectionIcons.language("vietnamese"), "vietnamese;vie"))
+        linkList.add(Triple(getString(R.string.welsh), SelectionIcons.language("welsh"), "welsh;cym"))
+        linkList.add(Triple(getString(R.string.western_frisian), SelectionIcons.language("western_frisian"), "western_frisian;fry"))
+        linkList.add(Triple(getString(R.string.wolof), SelectionIcons.language("wolof"), "wolof;wol"))
+        linkList.add(Triple(getString(R.string.yucatec_maya), SelectionIcons.language("yucatec_maya"), "yucatec_maya;yua"))
+        linkList.add(Triple(getString(R.string.yue_chinese), SelectionIcons.language("yue_chinese"), "yue_chinese;yue"))
+        linkList.add(Triple(getString(R.string.undefined), SelectionIcons.language("undefined"), "undefined;undefined"))
 
         filteredLinkList.addAll(linkList)
         customAdapter.notifyDataSetChanged()
@@ -762,7 +762,7 @@ class LanguagesActivity : ListScreenActivity() {
             "tvPrimary",
             getString(resources.getIdentifier(country, "string", packageName))
         )
-        intent.putExtra("ivDrawable",R.drawable.language)
+        intent.putExtra("ivDrawable", SelectionIcons.language(country))
         startActivity(intent)
     }
 }
