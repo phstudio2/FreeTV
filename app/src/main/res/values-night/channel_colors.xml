@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<resources>
+    <color name="channel_neutral">#35416A</color>
+    <color name="channel_purple">#D7AEFF</color>
+    <color name="channel_blue">#9DCBFF</color>
+    <color name="channel_green">#99D9A9</color>
+    <color name="channel_red">#FFADB4</color>
+    <color name="channel_amber">#FFD17A</color>
+</resources>

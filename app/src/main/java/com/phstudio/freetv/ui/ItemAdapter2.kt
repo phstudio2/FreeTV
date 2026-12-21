@@ -1,66 +1,106 @@
 package com.phstudio.freetv.ui
 
 import android.content.Context
-import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.ChipGroup
 import com.phstudio.freetv.R
-import com.phstudio.freetv.playlist.ChannelEntry
 import com.phstudio.freetv.data.LogoRepository
 
 internal class ItemAdapter2(
     private val context: Context,
-    private val itemList: ArrayList<ChannelEntry>,
+    private val itemList: ArrayList<ChannelRow>,
     private val listener: OnItemClickListener,
     private val longClickListener: OnItemLongClickListener
 ) : RecyclerView.Adapter<ItemAdapter2.MyViewHolder>() {
     private val logoCycle = LogoRepository.newCycle()
+    private fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
+    private fun color(id: Int) = ContextCompat.getColor(context, id)
 
-    interface OnItemClickListener {
-        fun onItemClick(position: Int)
-    }
-
-    interface OnItemLongClickListener {
-        fun onItemLongClick(position: Int): Boolean
-    }
+    interface OnItemClickListener { fun onItemClick(position: Int) }
+    interface OnItemLongClickListener { fun onItemLongClick(position: Int): Boolean }
 
     internal inner class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val btItem: Button = view.findViewById(R.id.btItem)
-        val imageSize = (50 * context.resources.displayMetrics.density).toInt()
-        val logoBinding = ChannelLogoBinding(context, imageSize, ::showImage)
-
+        val name: TextView = view.findViewById(R.id.channelName)
+        val categories: ChipGroup = view.findViewById(R.id.channelCategories)
+        val badges: LinearLayout = view.findViewById(R.id.channelBadges)
+        private val logo: ImageView = view.findViewById(R.id.channelLogo)
+        val logoBinding = ChannelLogoBinding(context, dp(48), showFailureIcon = false) { logo.setImageDrawable(it) }
         init {
-            val click = View.OnClickListener {
+            ViewCompat.setScreenReaderFocusable(view, true)
+            view.setOnClickListener {
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION) listener.onItemClick(position)
             }
-            val longClick = View.OnLongClickListener {
+            view.setOnLongClickListener {
                 val position = bindingAdapterPosition
                 position != RecyclerView.NO_POSITION && longClickListener.onItemLongClick(position)
             }
-            btItem.setOnClickListener(click)
-            itemView.setOnClickListener(click)
-            btItem.setOnLongClickListener(longClick)
-            itemView.setOnLongClickListener(longClick)
         }
-
-        fun showImage(drawable: Drawable?) {
-            drawable?.setBounds(0, 0, imageSize, imageSize)
-            btItem.setCompoundDrawables(drawable, null, null, null)
-        }
-
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder =
-        MyViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.item_button2, parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        MyViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.item_channel, parent, false))
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-        val entry = itemList[position]
-        holder.btItem.text = entry.name
-        // The identity excludes the logo: URL changes keep this channel's working image.
+        val row = itemList[position]
+        val entry = row.entry
+        holder.name.text = row.displayName
+        holder.categories.removeAllViews()
+        holder.categories.visibility = if (row.categoryIds.isEmpty()) View.GONE else View.VISIBLE
+        row.categoryIds.forEach { id ->
+            val tint = ChannelCategoryStyle.color(context, id)
+            // Plain labels avoid Chip's reserved icon space and minimum touch-target insets.
+            holder.categories.addView(TextView(context).apply {
+                text = ChannelRow.label(id)
+                textSize = 11f
+                gravity = Gravity.CENTER
+                includeFontPadding = false
+                setPadding(dp(8), dp(3), dp(8), dp(3))
+                minHeight = dp(22)
+                isClickable = false
+                isFocusable = false
+                setTextColor(tint)
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(12).toFloat()
+                    setColor(ChannelCategoryStyle.background(tint))
+                }
+            })
+        }
+
+        holder.badges.removeAllViews()
+        fun badge(label: String, colorId: Int, icon: Int? = null) {
+            val tint = color(colorId)
+            holder.badges.addView(TextView(context).apply {
+                text = label
+                textSize = 11f
+                setTextColor(tint)
+                setPadding(dp(5), dp(3), dp(5), dp(3))
+                background = GradientDrawable().apply { cornerRadius = dp(5).toFloat(); setStroke(dp(1), tint) }
+                icon?.let {
+                    val drawable = DrawableCompat.wrap(ContextCompat.getDrawable(context, it)!!.mutate())
+                    DrawableCompat.setTint(drawable, tint)
+                    drawable.setBounds(0, 0, dp(14), dp(14))
+                    setCompoundDrawablesRelative(drawable, null, null, null)
+                    compoundDrawablePadding = dp(3)
+                }
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(3) }
+            })
+        }
+        row.resolution?.let { badge(it, R.color.channel_blue) }
+        if (row.geoBlocked) badge("Geo-blocked", R.color.channel_red, R.drawable.ic_list_location)
+        if (row.notAlwaysOn) badge("Not 24/7", R.color.channel_amber, R.drawable.ic_list_clock)
+        holder.badges.visibility = if (holder.badges.childCount == 0) View.GONE else View.VISIBLE
         val rowKey = listOf(entry.provider, entry.playlist, entry.catalogIdentity, entry.name,
             entry.streamUrl, entry.requestHeaders, entry.mimeType)
         holder.logoBinding.bind(rowKey, entry.logoUrl, entry.previousLogoUrl, logoCycle)
@@ -70,6 +110,5 @@ internal class ItemAdapter2(
         holder.logoBinding.clear()
         super.onViewRecycled(holder)
     }
-
-    override fun getItemCount(): Int = itemList.size
+    override fun getItemCount() = itemList.size
 }

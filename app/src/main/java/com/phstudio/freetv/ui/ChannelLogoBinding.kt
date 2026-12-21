@@ -20,6 +20,7 @@ import java.io.File
 internal class ChannelLogoBinding(
     context: Context,
     private val imageSize: Int,
+    private val showFailureIcon: Boolean = true,
     private val show: (Drawable?) -> Unit
 ) {
     companion object {
@@ -82,7 +83,7 @@ internal class ChannelLogoBinding(
                         display(file, imageUrl, currentGeneration)
                     }
                 } else if (file == null && displayedUrl == null) {
-                    show(ContextCompat.getDrawable(context, R.drawable.image))
+                    showFailure()
                 }
             }
         }
@@ -105,7 +106,7 @@ internal class ChannelLogoBinding(
             override fun onBitmapFailed(e: Exception?, errorDrawable: Drawable?) {
                 if (generation == currentGeneration && pendingFile == file) {
                     pendingFile = null
-                    if (displayedUrl == null) show(ContextCompat.getDrawable(context, R.drawable.image))
+                    if (displayedUrl == null) showFailure()
                 }
             }
 
@@ -113,6 +114,11 @@ internal class ChannelLogoBinding(
         }
         target = nextTarget // Picasso only holds Targets weakly.
         Picasso.get().load(file).resize(imageSize, imageSize).centerInside().noFade().into(nextTarget)
+    }
+
+    private fun showFailure() {
+        show(if (showFailureIcon) ContextCompat.getDrawable(context, R.drawable.image)
+            else ColorDrawable(Color.TRANSPARENT))
     }
 
     private fun showBitmap(bitmap: Bitmap) {

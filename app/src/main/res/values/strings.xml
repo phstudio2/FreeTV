@@ -100,6 +100,17 @@
     <!--Channels-->
     <string name="channel1">Czech Republic</string>
 
+    <!--Channel list-->
+    <string name="list_search">Search</string>
+    <string name="list_filter">Category filters</string>
+    <string name="list_no_categories">No categories are available for this list.</string>
+    <string name="list_no_results">No channels match your search and filters.</string>
+    <string name="list_reset">Reset</string>
+    <string name="list_active">Active</string>
+    <string name="list_inactive">Inactive</string>
+    <string name="list_expanded">Expanded</string>
+    <string name="list_collapsed">Collapsed</string>
+
     <!--AboutActivity-->
     <string name="about" translatable="false">https://phstudio2.github.io/</string>
     <string name="github" translatable="false">https://github.com/phstudio2</string>

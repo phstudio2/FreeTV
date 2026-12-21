@@ -3,13 +3,9 @@ package com.phstudio.freetv.ui
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
-import androidx.appcompat.widget.SearchView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,7 +14,6 @@ import com.phstudio.freetv.favorite.Database
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
 import com.phstudio.freetv.player.PlaybackMetadata
-import java.io.IOException
 import java.net.URL
 import java.util.concurrent.Executors
 import java.net.HttpURLConnection
@@ -26,7 +21,7 @@ import com.phstudio.freetv.playlist.ChannelEntry
 import com.phstudio.freetv.data.CatalogStore
 import com.phstudio.freetv.playlist.M3uParser
 
-class LinkActivity : AppCompatActivity() {
+class LinkActivity : ListScreenActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,7 +46,7 @@ class LinkActivity : AppCompatActivity() {
                 filteredLinkList,
                 object : ItemAdapter2.OnItemClickListener {
                     override fun onItemClick(position: Int) {
-                        val entry = filteredLinkList[position]
+                        val entry = filteredLinkList[position].entry
                         val name = entry.name
                         val url = entry.streamUrl
                         if (url.contains("https://www.youtube.com")) {
@@ -69,7 +64,7 @@ class LinkActivity : AppCompatActivity() {
                     }
                 }, object : ItemAdapter2.OnItemLongClickListener {
                     override fun onItemLongClick(position: Int): Boolean {
-                        val entry = filteredLinkList[position]
+                        val entry = filteredLinkList[position].entry
                         favorite(entry)
 
                         return true
@@ -82,25 +77,7 @@ class LinkActivity : AppCompatActivity() {
         // Rows arrive from several playlists; do not fade existing rows on updates.
         recyclerView.itemAnimator = null
 
-        val searchView: SearchView = findViewById(R.id.svCountry)
-
-        val searchEditText =
-            searchView.findViewById<EditText>(androidx.appcompat.R.id.search_src_text)
-        searchEditText.setTextColor(ContextCompat.getColor(this, R.color.primary_text))
-        searchView.setIconifiedByDefault(false)
-        searchEditText.setHintTextColor(ContextCompat.getColor(this, R.color.primary_text))
-        searchView.setQueryHint(getString(R.string.search_channel))
-
-        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                return false
-            }
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                filterList(newText)
-                return true
-            }
-        })
+        setupListControls(R.string.search_channel, true) { filterList(it) }
 
         when (type) {
             "countries" -> {
@@ -131,14 +108,14 @@ class LinkActivity : AppCompatActivity() {
         }
     }
 
-    private val filteredLinkList = ArrayList<ChannelEntry>()
+    private val filteredLinkList = ArrayList<ChannelRow>()
 
     private fun filterList(query: String?) {
         currentQuery = query
         val old = filteredLinkList.toList()
-        val next = if (query.isNullOrBlank()) linkList.toList() else {
-            val search = query.lowercase()
-            linkList.filter { it.name.lowercase().contains(search) }
+        val next = linkList.filter { row ->
+            matchesSearch(row.entry.name, query) &&
+                (selectedCategories.isEmpty() || row.categoryIds.any { it in selectedCategories })
         }
         val changes = DiffUtil.calculateDiff(object : DiffUtil.Callback() {
             override fun getOldListSize() = old.size
@@ -151,6 +128,7 @@ class LinkActivity : AppCompatActivity() {
         filteredLinkList.clear()
         filteredLinkList.addAll(next)
         changes.dispatchUpdatesTo(customAdapter)
+        showEmptyResults(next.isEmpty())
     }
 
     private val loader = Executors.newSingleThreadExecutor()
@@ -170,7 +148,7 @@ class LinkActivity : AppCompatActivity() {
                 val entries = CatalogStore.get(applicationContext).synchronize(streamURL, parsed)
                 runOnUiThread {
                     if (!destroyed) {
-                        linkList.addAll(entries)
+                        appendEntries(entries)
                         filterList(currentQuery)
                     }
                 }
@@ -353,7 +331,7 @@ class LinkActivity : AppCompatActivity() {
             )
         )
 
-        linkList.addAll(CatalogStore.get(this).synchronize("internal:news", manualEntries))
+        appendEntries(CatalogStore.get(this).synchronize("internal:news", manualEntries))
         filterList(currentQuery)
     }
 
@@ -732,11 +710,17 @@ class LinkActivity : AppCompatActivity() {
             )
         )
 
-        linkList.addAll(CatalogStore.get(this).synchronize("internal:music", manualEntries))
+        appendEntries(CatalogStore.get(this).synchronize("internal:music", manualEntries))
         filterList(currentQuery)
     }
 
-    private val linkList = ArrayList<ChannelEntry>()
+    private val linkList = ArrayList<ChannelRow>()
+
+    private fun appendEntries(entries: List<ChannelEntry>) {
+        val fallback = intent.getStringExtra("country").takeIf { intent.getStringExtra("type") == "categories" }
+        linkList.addAll(entries.map { ChannelRow.from(it, fallback) })
+        updateCategories(linkList.flatMap { it.categoryIds }.distinct())
+    }
 
     private lateinit var customAdapter: ItemAdapter2
     private fun favorite(entry: ChannelEntry) {

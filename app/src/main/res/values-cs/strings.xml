@@ -93,6 +93,17 @@
     <!--Channels-->
     <string name="czech_republic">Česká Republika</string>
 
+    <!--Channel list-->
+    <string name="list_search">Hledat</string>
+    <string name="list_filter">Filtry kategorií</string>
+    <string name="list_no_categories">Pro tento seznam nejsou k dispozici žádné kategorie.</string>
+    <string name="list_no_results">Hledání a filtrům neodpovídají žádné kanály.</string>
+    <string name="list_reset">Obnovit</string>
+    <string name="list_active">Aktivní</string>
+    <string name="list_inactive">Neaktivní</string>
+    <string name="list_expanded">Rozbaleno</string>
+    <string name="list_collapsed">Sbaleno</string>
+
     <!--AboutActivity-->
     <string name="license">Licence</string>
 

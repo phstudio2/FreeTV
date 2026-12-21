@@ -3,17 +3,13 @@ package com.phstudio.freetv.ui
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.widget.EditText
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
-import androidx.appcompat.widget.SearchView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.phstudio.freetv.R
 
-class RegionsActivity : AppCompatActivity() {
+class RegionsActivity : ListScreenActivity() {
 
     private val linkList = ArrayList<Triple<String, Int, String>>()
     private lateinit var customAdapter: ItemAdapter
@@ -54,25 +50,7 @@ class RegionsActivity : AppCompatActivity() {
         recyclerView.adapter = customAdapter
         prepareItems()
 
-        val searchView: SearchView = findViewById(R.id.svCountry)
-
-        val searchEditText =
-            searchView.findViewById<EditText>(androidx.appcompat.R.id.search_src_text)
-        searchEditText.setTextColor(ContextCompat.getColor(this, R.color.primary_text))
-        searchView.setIconifiedByDefault(false)
-        searchEditText.setHintTextColor(ContextCompat.getColor(this, R.color.primary_text))
-        searchView.setQueryHint(getString(R.string.search_region))
-
-        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                return false
-            }
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                filterList(newText)
-                return true
-            }
-        })
+        setupListControls(R.string.search_region, false) { filterList(it) }
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -81,9 +59,8 @@ class RegionsActivity : AppCompatActivity() {
         if (query.isNullOrBlank()) {
             filteredLinkList.addAll(linkList)
         } else {
-            val lowerCaseQuery = query.lowercase()
             filteredLinkList.addAll(linkList.filter {
-                it.first.lowercase().contains(lowerCaseQuery)
+                matchesSearch(it.first, query)
             })
         }
         customAdapter.notifyDataSetChanged()
