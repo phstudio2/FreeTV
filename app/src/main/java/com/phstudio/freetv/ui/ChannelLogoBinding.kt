@@ -21,13 +21,17 @@ internal class ChannelLogoBinding(
     context: Context,
     private val imageSize: Int,
     private val showFailureIcon: Boolean = true,
+    private val appearance: (LogoAppearance) -> Unit = {},
     private val show: (Drawable?) -> Unit
 ) {
     companion object {
         // Decoded images only; persistent files still have no eviction or storage limit.
         // Main-thread access lets a newly created row reuse a logo without a placeholder frame.
-        private val bitmaps = object : LruCache<Pair<String, Int>, Bitmap>(4 * 1024 * 1024) {
-            override fun sizeOf(key: Pair<String, Int>, value: Bitmap) = value.byteCount
+        private data class Decoded(val bitmap: Bitmap, val appearance: LogoAppearance)
+        private val analysis = java.util.concurrent.Executors.newFixedThreadPool(2)
+        private val main = android.os.Handler(android.os.Looper.getMainLooper())
+        private val bitmaps = object : LruCache<Pair<String, Int>, Decoded>(4 * 1024 * 1024) {
+            override fun sizeOf(key: Pair<String, Int>, value: Decoded) = value.bitmap.byteCount
         }
     }
 
@@ -64,6 +68,7 @@ internal class ChannelLogoBinding(
                 showBitmap(previousBitmap)
             } else {
                 // Keep the logo slot's dimensions without flashing a broken-image icon.
+                appearance(LogoAppearance.NEUTRAL)
                 show(ColorDrawable(Color.TRANSPARENT))
             }
         }
@@ -95,11 +100,18 @@ internal class ChannelLogoBinding(
         val nextTarget = object : Target {
             override fun onBitmapLoaded(bitmap: Bitmap, from: Picasso.LoadedFrom) {
                 if (generation != currentGeneration || pendingFile != file) return
-                displayedFile = file
-                displayedUrl = imageUrl
-                pendingFile = null
-                bitmaps.put(imageUrl to imageSize, bitmap)
-                showBitmap(bitmap)
+                analysis.execute {
+                    val decoded = Decoded(bitmap, LogoAppearance.classify(bitmap))
+                    main.post {
+                        if (generation == currentGeneration && pendingFile == file) {
+                            displayedFile = file
+                            displayedUrl = imageUrl
+                            pendingFile = null
+                            bitmaps.put(imageUrl to imageSize, decoded)
+                            showBitmap(decoded)
+                        }
+                    }
+                }
             }
 
             // Keep the last successfully displayed image (or initial placeholder) on failure.
@@ -117,12 +129,14 @@ internal class ChannelLogoBinding(
     }
 
     private fun showFailure() {
+        appearance(LogoAppearance.NEUTRAL)
         show(if (showFailureIcon) ContextCompat.getDrawable(context, R.drawable.image)
             else ColorDrawable(Color.TRANSPARENT))
     }
 
-    private fun showBitmap(bitmap: Bitmap) {
-        show(BitmapDrawable(context.resources, bitmap).apply { gravity = Gravity.CENTER })
+    private fun showBitmap(decoded: Decoded) {
+        appearance(decoded.appearance)
+        show(BitmapDrawable(context.resources, decoded.bitmap).apply { gravity = Gravity.CENTER })
     }
 
     private fun cancelRequests() {
@@ -142,6 +156,7 @@ internal class ChannelLogoBinding(
         cycle = null
         displayedFile = null
         displayedUrl = null
+        appearance(LogoAppearance.NEUTRAL)
         show(ColorDrawable(Color.TRANSPARENT))
     }
 }

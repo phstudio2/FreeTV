@@ -46,6 +46,7 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation 'com.intuit.sdp:sdp-android:1.1.0'
     implementation 'com.intuit.ssp:ssp-android:1.1.0'
+    implementation 'com.caverock:androidsvg-aar:1.4'
     //network images
     implementation 'com.squareup.picasso:picasso:2.71828'
     //player

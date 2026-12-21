@@ -185,7 +185,8 @@ class LogoRepository private constructor(context: Context) {
                 }
                 if (body.contentLength() >= 0 && bytes != body.contentLength()) throw IOException("Incomplete image")
             }
-            if (!valid(temp)) throw IOException("Unsupported or invalid raster image")
+            if (!valid(temp)) SvgLogoRenderer.convert(temp)
+            if (!valid(temp)) throw IOException("Unsupported or invalid image")
             if (!temp.renameTo(destination)) throw IOException("Cannot commit logo file")
             store.logoReady(url, destination.name, destination.length())
             return destination

@@ -35,7 +35,13 @@ internal class ItemAdapter2(
         val categories: ChipGroup = view.findViewById(R.id.channelCategories)
         val badges: LinearLayout = view.findViewById(R.id.channelBadges)
         private val logo: ImageView = view.findViewById(R.id.channelLogo)
-        val logoBinding = ChannelLogoBinding(context, dp(48), showFailureIcon = false) { logo.setImageDrawable(it) }
+        val logoBinding = ChannelLogoBinding(context, dp(48), showFailureIcon = false, appearance = { appearance ->
+            (logo.parent as com.google.android.material.card.MaterialCardView).setCardBackgroundColor(color(when (appearance) {
+                LogoAppearance.LIGHT_LOGO -> R.color.logo_dark_background
+                LogoAppearance.DARK_LOGO -> R.color.logo_light_background
+                LogoAppearance.NEUTRAL -> R.color.channel_neutral
+            }))
+        }) { logo.setImageDrawable(it) }
         init {
             ViewCompat.setScreenReaderFocusable(view, true)
             view.setOnClickListener {
