@@ -113,6 +113,7 @@
     <string name="website">Webové stránky</string>
     <string name="github_text">GitHub</string>
     <string name="about2">Nahlásit chybu</string>
+    <string name="report_channel">Nahlásit nefunkční kanál</string>
     <string name="about4">Telegram</string>
 
     <!--Another strings-->

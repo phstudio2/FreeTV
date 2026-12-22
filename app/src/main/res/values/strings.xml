@@ -114,7 +114,8 @@
     <!--AboutActivity-->
     <string name="about" translatable="false">https://phstudio2.github.io/</string>
     <string name="github" translatable="false">https://github.com/phstudio2</string>
-    <string name="report" translatable="false">https://github.com/phstudio2/FreeTV/issues/new/choose</string>
+    <string name="report" translatable="false">https://github.com/phstudio2/FreeTV/issues/new</string>
+    <string name="report_channel_url" translatable="false">https://github.com/iptv-org/iptv/issues/new</string>
     <string name="telegram" translatable="false">https://t.me/s/phstudio2</string>
     <string name="privacy" translatable="false">https://github.com/phstudio2/FreeTV/blob/master/LICENSE</string>
 
@@ -124,6 +125,7 @@
     <string name="website">Website</string>
     <string name="github_text">GitHub</string>
     <string name="about2">Report bug</string>
+    <string name="report_channel">Report a broken channel</string>
     <string name="about4">Telegram</string>
     <string name="license">License</string>
 

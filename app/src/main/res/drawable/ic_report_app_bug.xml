@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="50dp"
+    android:height="50dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Portrait phone: no browser chrome or broken glass. -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M13,2 H30 Q35,2 35,7 V41 Q35,46 30,46 H13 Q8,46 8,41 V7 Q8,2 13,2 Z" />
+    <path
+        android:fillColor="#F0F6FF"
+        android:pathData="M13,8 H30 Q32,8 32,10 V38 Q32,40 30,40 H13 Q11,40 11,38 V10 Q11,8 13,8 Z" />
+    <path
+        android:fillColor="#E5F4FF"
+        android:pathData="M18,4 H25 Q26,4 26,5 Q26,6 25,6 H18 Q17,6 17,5 Q17,4 18,4 Z M19,42 H24 Q25,42 25,43 Q25,44 24,44 H19 Q18,44 18,43 Q18,42 19,42 Z" />
+    <!-- Recognizable app UI: title bar, content rows, and an error-marked field. -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M14,11 H29 V16 H14 Z" />
+    <path
+        android:fillColor="#B5C4E8"
+        android:pathData="M14,19 H19 V24 H14 Z M21,19 H29 V21 H21 Z M21,23 H27 V25 H21 Z" />
+    <path
+        android:fillColor="#FFE4E4"
+        android:strokeColor="#D94A59"
+        android:strokeWidth="1.5"
+        android:pathData="M15,29 H28 Q29,29 29,30 V35 Q29,36 28,36 H15 Q14,36 14,35 V30 Q14,29 15,29 Z" />
+    <!-- Prominent warning identifies a software/UI problem at small sizes. -->
+    <path
+        android:fillColor="#FDBF44"
+        android:pathData="M36,26 Q37,24 38,26 L47,41 Q48,43 45.5,43 H28.5 Q26,43 27,41 Z" />
+    <path
+        android:fillColor="#493B22"
+        android:pathData="M35.5,30 H38.5 L38,37 H36 Z M38.5,40 A1.5,1.5 0,1 1,35.5,40 A1.5,1.5 0,1 1,38.5,40" />
+</vector>

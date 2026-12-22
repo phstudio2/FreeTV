@@ -26,6 +26,7 @@ class AboutActivity : AppCompatActivity() {
             findViewById<Button>(R.id.btTelegram),
             findViewById<Button>(R.id.btLicense),
             findViewById<Button>(R.id.btReportBug),
+            findViewById<Button>(R.id.btReportChannel),
         )
 
         items.forEach { item ->
@@ -50,6 +51,7 @@ class AboutActivity : AppCompatActivity() {
                     R.id.btTelegram -> sendActivity(getString(R.string.telegram))
                     R.id.btLicense -> sendActivity(getString(R.string.privacy))
                     R.id.btReportBug -> sendActivity(getString(R.string.report))
+                    R.id.btReportChannel -> sendActivity(getString(R.string.report_channel_url))
                 }
             }
         }

@@ -196,9 +196,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/card_background"
-                android:drawableLeft="@drawable/about2"
+                android:drawableLeft="@drawable/ic_report_app_bug"
                 android:gravity="center"
                 android:text="@string/about2"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_12ssp"
+                tools:ignore="RtlHardcoded" />
+
+            <Button
+                android:id="@+id/btReportChannel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/card_background"
+                android:drawableLeft="@drawable/ic_report_channel"
+                android:gravity="center"
+                android:text="@string/report_channel"
                 android:textAllCaps="false"
                 android:textColor="@color/primary_text"
                 android:textSize="@dimen/_12ssp"

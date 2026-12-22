@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="50dp"
+    android:height="50dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Television aerial and stand. -->
+    <path
+        android:fillColor="#4858B8"
+        android:pathData="M13,4 L15,2 L23,10 L31,2 L33,4 L25,12 H21 Z M18,36 H27 V42 H32 V45 H13 V42 H18 Z" />
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M7,10 H38 Q43,10 43,15 V33 Q43,38 38,38 H7 Q2,38 2,33 V15 Q2,10 7,10 Z" />
+    <path
+        android:fillColor="#E5F4FF"
+        android:pathData="M8,14 H30 Q33,14 33,17 V30 Q33,33 30,33 H8 Q6,33 6,30 V17 Q6,14 8,14 Z" />
+    <!-- Interrupted signal. -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#65B9E8"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10,24 H14 L17,19 L20,28 L23,23 H28" />
+    <path
+        android:fillColor="#E5F4FF"
+        android:pathData="M39,18 A1.5,1.5 0,1 1,36,18 A1.5,1.5 0,1 1,39,18 M39,24 A1.5,1.5 0,1 1,36,24 A1.5,1.5 0,1 1,39,24" />
+    <!-- Distinct warning badge, legible at the button's icon size. -->
+    <path
+        android:fillColor="#FDBF44"
+        android:pathData="M46,35 A10,10 0,1 1,26,35 A10,10 0,1 1,46,35" />
+    <path
+        android:fillColor="#493B22"
+        android:pathData="M34.5,28.5 H37.5 L37,36.5 H35 Z M37.5,40 A1.5,1.5 0,1 1,34.5,40 A1.5,1.5 0,1 1,37.5,40" />
+</vector>
