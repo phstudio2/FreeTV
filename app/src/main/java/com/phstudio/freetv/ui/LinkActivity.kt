@@ -87,10 +87,12 @@ class LinkActivity : ListScreenActivity() {
             "countries" -> {
                 val code = intent.getStringExtra("code")
                 getPublic("https://iptv-org.github.io/iptv/countries/$code.m3u")
-                getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_$country.m3u8")
+                if (!intent.getBooleanExtra("iptvOnly", false)) {
+                    val freeTvCountry = if (country == "south_korea") "korea" else country
+                    getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_$freeTvCountry.m3u8")
+                }
                 if (country == "germany") {
-                    getPublic("https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/kodi/kodi_tv_main.m3u")
-                    getPublic("https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/kodi/kodi_tv_regional.m3u")
+                    getPublic("https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/kodi/kodi_tv.m3u")
                 }
             }
             "categories" -> {
@@ -99,11 +101,18 @@ class LinkActivity : ListScreenActivity() {
                     "news" -> {
                         prepareItemsNews()
                         getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_news_en.m3u8")
+                        getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_news_ar.m3u8")
+                        getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_news_es.m3u8")
                     }
                     "music" -> {
                         prepareItemsMusic()
-                        getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_music.m3u8")
+                        getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_music_en.m3u8")
                     }
+                    "documentary" -> {
+                        getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_documentaries_ar.m3u8")
+                        getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_documentaries_en.m3u8")
+                    }
+                    "entertainment" -> getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_vod_it.m3u8")
                     "movies" -> getPublic("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_zz_movies.m3u8")
                 }
             }

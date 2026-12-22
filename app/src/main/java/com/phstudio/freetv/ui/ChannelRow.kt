@@ -13,7 +13,7 @@ internal data class ChannelRow(
     val notAlwaysOn: Boolean
 ) {
     companion object {
-        val categories = "animation auto business classic comedy cooking culture documentary education entertainment family general kids legislative lifestyle movies music news outdoor relax religious science series shop sports travel weather".split(" ")
+        val categories = "animation auto business classic comedy cooking culture documentary education entertainment family general interactive kids legislative lifestyle movies music news outdoor public relax religious science series shop sports travel weather".split(" ")
         private val quality = Regex("\\((\\d{3,4}[pi]|[248]K)\\)", RegexOption.IGNORE_CASE)
         private val geo = Regex("\\[Geo-blocked]", RegexOption.IGNORE_CASE)
         private val hours = Regex("\\[Not 24/7]", RegexOption.IGNORE_CASE)

@@ -165,6 +165,13 @@ class CategoriesActivity : ListScreenActivity() {
         )
         linkList.add(
             Triple(
+                getString(R.string.interactive),
+                R.drawable.interactive,
+                "interactive"
+            )
+        )
+        linkList.add(
+            Triple(
                 getString(R.string.kids),
                 R.drawable.kids,
                 "kids"
@@ -212,6 +219,7 @@ class CategoriesActivity : ListScreenActivity() {
                 "outdoor"
             )
         )
+        linkList.add(Triple(getString(R.string.category_public), R.drawable.category_public, "public"))
         linkList.add(
             Triple(
                 getString(R.string.relax),
@@ -283,13 +291,15 @@ class CategoriesActivity : ListScreenActivity() {
 
     @SuppressLint("DiscouragedApi")
     private fun sendActivity(country: String) {
+        val title = if (country == "public") {
+            getString(R.string.category_public)
+        } else {
+            getString(resources.getIdentifier(country, "string", packageName))
+        }
         val intent = Intent(this, LinkActivity::class.java)
         intent.putExtra("type", "categories")
         intent.putExtra("country", country)
-        intent.putExtra(
-            "tvPrimary",
-            getString(resources.getIdentifier(country, "string", packageName))
-        )
+        intent.putExtra("tvPrimary", title)
         intent.putExtra("ivDrawable", linkList.firstOrNull { it.third == country }?.second ?: R.drawable.what)
         startActivity(intent)
     }

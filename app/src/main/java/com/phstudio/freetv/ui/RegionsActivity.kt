@@ -165,6 +165,7 @@ class RegionsActivity : ListScreenActivity() {
                 "central_asia;cas"
             )
         )
+        linkList.add(Triple(getString(R.string.central_europe), SelectionIcons.region("central_europe"), "central_europe;ceu"))
         linkList.add(
             Triple(
                 getString(R.string.cis),
@@ -172,6 +173,8 @@ class RegionsActivity : ListScreenActivity() {
                 "cis;cis"
             )
         )
+        linkList.add(Triple(getString(R.string.east_africa), SelectionIcons.region("east_africa"), "east_africa;eaf"))
+        linkList.add(Triple(getString(R.string.east_asia), SelectionIcons.region("east_asia"), "east_asia;eas"))
         linkList.add(
             Triple(
                 getString(R.string.europe),
@@ -193,6 +196,7 @@ class RegionsActivity : ListScreenActivity() {
                 "european_union;eu"
             )
         )
+        linkList.add(Triple(getString(R.string.gulf_cooperation_council), SelectionIcons.region("gulf_cooperation_council"), "gulf_cooperation_council;gcc"))
         linkList.add(
             Triple(
                 getString(R.string.hispanic_america),
@@ -260,7 +264,7 @@ class RegionsActivity : ListScreenActivity() {
             Triple(
                 getString(R.string.northern_europe),
                 SelectionIcons.region("northern_europe"),
-                "northern_europe;neur"
+                "northern_europe;neu"
             )
         )
         linkList.add(
@@ -291,6 +295,7 @@ class RegionsActivity : ListScreenActivity() {
                 "southeast_asia;sea"
             )
         )
+        linkList.add(Triple(getString(R.string.southern_africa), SelectionIcons.region("southern_africa"), "southern_africa;saf"))
         linkList.add(
             Triple(
                 getString(R.string.southern_europe),
@@ -305,13 +310,15 @@ class RegionsActivity : ListScreenActivity() {
                 "sub_saharan_africa;ssa"
             )
         )
+        linkList.add(Triple(getString(R.string.united_nations), SelectionIcons.region("united_nations"), "united_nations;un"))
         linkList.add(
             Triple(
                 getString(R.string.west_africa),
                 SelectionIcons.region("west_africa"),
-                "west_africa;wafr"
+                "west_africa;waf"
             )
         )
+        linkList.add(Triple(getString(R.string.west_asia), SelectionIcons.region("west_asia"), "west_asia;was"))
         linkList.add(
             Triple(
                 getString(R.string.western_europe),
@@ -320,6 +327,7 @@ class RegionsActivity : ListScreenActivity() {
             )
         )
 
+        linkList.add(Triple(getString(R.string.worldwide), SelectionIcons.region("worldwide"), "worldwide;ww"))
         filteredLinkList.addAll(linkList)
         customAdapter.notifyDataSetChanged()
     }
