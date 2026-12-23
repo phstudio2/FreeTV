@@ -104,6 +104,7 @@
     <string name="list_filter">Category filters</string>
     <string name="list_no_categories">No categories are available for this list.</string>
     <string name="list_no_results">No channels match your search and filters.</string>
+    <string name="list_loading">Loading channels…</string>
     <string name="list_reset">Reset</string>
     <string name="list_active">Active</string>
     <string name="list_inactive">Inactive</string>
@@ -186,6 +187,10 @@
     <string name="regions">Regions</string>
     <string name="languages">Languages</string>
     <string name="custom">Custom</string>
+    <string name="list_no_channels">No channels found</string>
+    <string name="list_no_channels_message">There are currently no channels available in this playlist.</string>
+    <string name="list_no_internet">No internet connection</string>
+    <string name="list_no_internet_message">Check your connection and try opening the list again.</string>
 
     <!-- Categories -->
     <string name="animation">Animation</string>

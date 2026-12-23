@@ -6,6 +6,8 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
@@ -90,7 +92,27 @@ open class ListScreenActivity : AppCompatActivity() {
     }
 
     protected fun showEmptyResults(empty: Boolean) {
-        findViewById<View>(R.id.listEmpty).visibility = if (empty && (query.isNotBlank() || selectedCategories.isNotEmpty())) View.VISIBLE else View.GONE
+        val filtered = query.isNotBlank() || selectedCategories.isNotEmpty()
+        if (empty && filtered) {
+            showListMessage(R.drawable.ic_empty_channels, R.string.list_no_results, showReset = true)
+        } else {
+            hideListMessage()
+        }
+    }
+
+    protected fun showListMessage(icon: Int, title: Int, message: Int = 0, showReset: Boolean = false) {
+        findViewById<ImageView>(R.id.listEmptyIcon).setImageResource(icon)
+        findViewById<TextView>(R.id.listEmptyTitle).setText(title)
+        findViewById<TextView>(R.id.listEmptyMessage).apply {
+            visibility = if (message == 0) View.GONE else View.VISIBLE
+            if (message != 0) setText(message)
+        }
+        findViewById<View>(R.id.resetFilters).visibility = if (showReset) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.listEmpty).visibility = View.VISIBLE
+    }
+
+    protected fun hideListMessage() {
+        findViewById<View>(R.id.listEmpty).visibility = View.GONE
     }
 
     private fun rebuildChips() {

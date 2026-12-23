@@ -2,7 +2,12 @@ package com.phstudio.freetv.ui
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
@@ -119,6 +124,8 @@ class LinkActivity : ListScreenActivity() {
             "regions" -> getPublic("https://iptv-org.github.io/iptv/regions/$country.m3u")
             "languages" -> getPublic("https://iptv-org.github.io/iptv/languages/$country.m3u")
         }
+        sourcesScheduled = true
+        filterList(currentQuery)
     }
 
     private val filteredLinkList = ArrayList<ChannelRow>()
@@ -141,16 +148,20 @@ class LinkActivity : ListScreenActivity() {
         filteredLinkList.clear()
         filteredLinkList.addAll(next)
         changes.dispatchUpdatesTo(customAdapter)
-        showEmptyResults(next.isEmpty())
+        updateListState(next.isEmpty())
     }
 
     private val loader = Executors.newSingleThreadExecutor()
     private var currentQuery: String? = null
+    private var pendingRequests = 0
+    private var sourcesScheduled = false
     @Volatile private var destroyed = false
 
     private fun getPublic(streamURL: String) {
+        pendingRequests++
         loader.execute {
             var connection: HttpURLConnection? = null
+            var entries: List<ChannelEntry>? = null
             try {
                 connection = URL(streamURL).openConnection() as HttpURLConnection
                 connection.connectTimeout = 15000
@@ -158,19 +169,56 @@ class LinkActivity : ListScreenActivity() {
                 val parsed = connection.inputStream.bufferedReader(Charsets.UTF_8).use {
                     M3uParser.parse(it.readText())
                 }
-                val entries = CatalogStore.get(applicationContext).synchronize(streamURL, parsed)
-                runOnUiThread {
-                    if (!destroyed) {
-                        appendEntries(entries)
-                        filterList(currentQuery)
-                    }
-                }
+                entries = CatalogStore.get(applicationContext).synchronize(streamURL, parsed)
             } catch (_: Exception) {
                 android.util.Log.w("Playlist", "Playlist download failed")
             } finally {
                 connection?.disconnect()
+                runOnUiThread {
+                    if (!destroyed) {
+                        entries?.let(::appendEntries)
+                        pendingRequests--
+                        filterList(currentQuery)
+                    }
+                }
             }
         }
+    }
+
+    private fun updateListState(filteredEmpty: Boolean) {
+        val hasFilters = !currentQuery.isNullOrBlank() || selectedCategories.isNotEmpty()
+        val offline = sourcesScheduled && !isOnline()
+        val noChannels = sourcesScheduled && pendingRequests == 0 && linkList.isEmpty()
+        val loading = sourcesScheduled && pendingRequests > 0 && linkList.isEmpty() && !offline
+        findViewById<View>(R.id.rvCountry).visibility = if (offline || noChannels || loading) View.INVISIBLE else View.VISIBLE
+        findViewById<View>(R.id.listLoading).visibility = if (loading) View.VISIBLE else View.GONE
+        when {
+            loading -> hideListMessage()
+            offline -> showListMessage(
+                R.drawable.ic_empty_offline,
+                R.string.list_no_internet,
+                R.string.list_no_internet_message
+            )
+            noChannels -> showListMessage(
+                R.drawable.ic_empty_channels,
+                R.string.list_no_channels,
+                R.string.list_no_channels_message
+            )
+            filteredEmpty && hasFilters -> showEmptyResults(true)
+            else -> hideListMessage()
+        }
+    }
+
+    private fun isOnline(): Boolean {
+        val manager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            @Suppress("DEPRECATION")
+            return manager.activeNetworkInfo?.isConnected == true
+        }
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     override fun onDestroy() {

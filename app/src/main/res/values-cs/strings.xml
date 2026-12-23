@@ -97,6 +97,7 @@
     <string name="list_filter">Filtry kategorií</string>
     <string name="list_no_categories">Pro tento seznam nejsou k dispozici žádné kategorie.</string>
     <string name="list_no_results">Hledání a filtrům neodpovídají žádné kanály.</string>
+    <string name="list_loading">Načítání kanálů…</string>
     <string name="list_reset">Obnovit</string>
     <string name="list_active">Aktivní</string>
     <string name="list_inactive">Neaktivní</string>
@@ -173,6 +174,10 @@
     <string name="regions">Regiony</string>
     <string name="languages">Jazyky</string>
     <string name="custom">Vlastní</string>
+    <string name="list_no_channels">Nebyly nalezeny žádné kanály</string>
+    <string name="list_no_channels_message">V tomto playlistu momentálně nejsou dostupné žádné kanály.</string>
+    <string name="list_no_internet">Bez připojení k internetu</string>
+    <string name="list_no_internet_message">Zkontrolujte připojení a zkuste seznam otevřít znovu.</string>
 
     <!-- Categories -->
     <string name="animation">Animované</string>

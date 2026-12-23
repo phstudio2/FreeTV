@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:fillColor="@color/language_tile"
+        android:pathData="M64,6A58,58 0,1 1,64 122A58,58 0,1 1,64 6" />
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M34,31Q26,31 26,39L26,80Q26,88 34,88L54,88L51,99L47,99Q43,99 43,103Q43,107 47,107L81,107Q85,107 85,103Q85,99 81,99L77,99L74,88L94,88Q102,88 102,80L102,39Q102,31 94,31Z" />
+    <path
+        android:fillColor="@color/card_background"
+        android:pathData="M35,39Q35,36 38,36L90,36Q93,36 93,39L93,77Q93,80 90,80L38,80Q35,80 35,77Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M53,46L70,46L77,53L77,70Q77,73 74,73L53,73Q50,73 50,70L50,49Q50,46 53,46ZM70,46L70,53L77,53"
+        android:strokeColor="@color/secondary_text"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M58,62L69,62"
+        android:strokeColor="@color/primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+</vector>

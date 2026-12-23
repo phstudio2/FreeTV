@@ -14,8 +14,14 @@
         </LinearLayout>
     </ScrollView>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCountry" android:layout_width="0dp" android:layout_height="0dp" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:clipToPadding="false" app:layout_constraintTop_toBottomOf="@id/filterPanel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <LinearLayout android:id="@+id/listLoading" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="24dp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/filterPanel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <ProgressBar android:layout_width="48dp" android:layout_height="48dp" android:indeterminate="true" android:indeterminateTint="?android:attr/colorAccent"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/list_loading" android:textColor="@color/primary_text" android:textSize="16sp"/>
+    </LinearLayout>
     <LinearLayout android:id="@+id/listEmpty" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="24dp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/filterPanel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/list_no_results" android:textColor="@color/primary_text"/>
-        <Button android:id="@+id/resetFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/list_reset"/>
+        <androidx.appcompat.widget.AppCompatImageView android:id="@+id/listEmptyIcon" android:layout_width="128dp" android:layout_height="128dp" android:layout_marginBottom="16dp" android:importantForAccessibility="no" android:src="@drawable/ic_empty_channels"/>
+        <TextView android:id="@+id/listEmptyTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="@string/list_no_results" android:textColor="@color/primary_text" android:textSize="20sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/listEmptyMessage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:maxWidth="320dp" android:textColor="@color/secondary_text" android:textSize="15sp" android:visibility="gone"/>
+        <Button android:id="@+id/resetFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/list_reset"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
