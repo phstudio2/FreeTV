@@ -27,7 +27,7 @@ open class ListScreenActivity : AppCompatActivity() {
     protected val selectedCategories = linkedSetOf<String>()
     private var panel = ""
     private var query = ""
-    private var available = emptyList<String>()
+    private var available = emptyList<ChannelCategory>()
     private lateinit var search: SearchView
     private lateinit var changed: (String?) -> Unit
     private var filters = false
@@ -86,8 +86,11 @@ open class ListScreenActivity : AppCompatActivity() {
         changed(query)
     }
 
-    protected fun updateCategories(ids: List<String>) {
-        val next = ChannelRow.categories.filter { it in ids }
+    internal fun updateCategories(categories: List<ChannelCategory>) {
+        val distinct = categories.distinctBy { it.id }
+        val byId = distinct.associateBy { it.id }
+        val next = ChannelRow.knownCategoryIds.mapNotNull(byId::get) +
+            distinct.filter { it.id !in ChannelRow.knownCategoryIds }
         if (next != available) { available = next; rebuildChips() }
     }
 
@@ -120,9 +123,10 @@ open class ListScreenActivity : AppCompatActivity() {
         val group = findViewById<ChipGroup>(R.id.categoryFilters)
         group.removeAllViews()
         findViewById<View>(R.id.noCategories).visibility = if (available.isEmpty()) View.VISIBLE else View.GONE
-        (listOf("") + available).forEach { id ->
+        (listOf(ChannelCategory("", "All")) + available).forEach { category ->
+            val id = category.id
             group.addView(Chip(this).apply {
-                text = if (id.isEmpty()) "All" else ChannelRow.label(id)
+                text = category.name
                 isCheckable = true
                 ChannelCategoryStyle.applyToFilter(this, id)
                 isChecked = if (id.isEmpty()) selectedCategories.isEmpty() else id in selectedCategories
@@ -131,7 +135,7 @@ open class ListScreenActivity : AppCompatActivity() {
                     else if (isChecked) selectedCategories.add(id) else selectedCategories.remove(id)
                     // Keep the focused chip attached during keyboard/D-pad interaction.
                     for (i in 0 until group.childCount) {
-                        (group.getChildAt(i) as Chip).isChecked = if (i == 0) selectedCategories.isEmpty() else available[i - 1] in selectedCategories
+                        (group.getChildAt(i) as Chip).isChecked = if (i == 0) selectedCategories.isEmpty() else available[i - 1].id in selectedCategories
                     }
                     updateActions()
                     changed(query)

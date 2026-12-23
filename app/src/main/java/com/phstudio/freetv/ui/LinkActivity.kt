@@ -780,7 +780,14 @@ class LinkActivity : ListScreenActivity() {
     private fun appendEntries(entries: List<ChannelEntry>) {
         val fallback = intent.getStringExtra("country").takeIf { intent.getStringExtra("type") == "categories" }
         linkList.addAll(entries.map { ChannelRow.from(it, fallback) })
-        updateCategories(linkList.flatMap { it.categoryIds }.distinct())
+        linkList.sortBy { row ->
+            when (row.entry.provider) {
+                "iptv-org" -> 0
+                "free-tv" -> 1
+                else -> 2
+            }
+        }
+        updateCategories(linkList.flatMap { it.categoryTags })
     }
 
     private lateinit var customAdapter: ItemAdapter2

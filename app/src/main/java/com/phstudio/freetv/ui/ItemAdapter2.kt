@@ -63,12 +63,12 @@ internal class ItemAdapter2(
         val entry = row.entry
         holder.name.text = row.displayName
         holder.categories.removeAllViews()
-        holder.categories.visibility = if (row.categoryIds.isEmpty()) View.GONE else View.VISIBLE
-        row.categoryIds.forEach { id ->
-            val tint = ChannelCategoryStyle.color(context, id)
+        holder.categories.visibility = if (row.categoryTags.isEmpty()) View.GONE else View.VISIBLE
+        row.categoryTags.forEach { category ->
+            val tint = ChannelCategoryStyle.color(context, category.id)
             // Plain labels avoid Chip's reserved icon space and minimum touch-target insets.
             holder.categories.addView(TextView(context).apply {
-                text = ChannelRow.label(id)
+                text = category.name
                 textSize = 11f
                 gravity = Gravity.CENTER
                 includeFontPadding = false
@@ -103,6 +103,7 @@ internal class ItemAdapter2(
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(3) }
             })
         }
+        if (row.unverified) badge(context.getString(R.string.channel_unverified), R.color.channel_purple)
         row.resolution?.let { badge(it, R.color.channel_blue) }
         if (row.geoBlocked) badge("Geo-blocked", R.color.channel_red, R.drawable.ic_list_location)
         if (row.notAlwaysOn) badge("Not 24/7", R.color.channel_amber, R.drawable.ic_list_clock)

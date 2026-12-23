@@ -98,6 +98,7 @@
 
     <!--Channels-->
     <string name="channel1">Czech Republic</string>
+    <string name="channel_unverified">Unverified</string>
 
     <!--Channel list-->
     <string name="list_search">Search</string>

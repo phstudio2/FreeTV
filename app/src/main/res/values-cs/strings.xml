@@ -91,6 +91,7 @@
 
     <!--Channels-->
     <string name="czech_republic">Česká Republika</string>
+    <string name="channel_unverified">Neověřeno</string>
 
     <!--Channel list-->
     <string name="list_search">Hledat</string>

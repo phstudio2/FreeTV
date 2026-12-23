@@ -34,10 +34,10 @@ object M3uParser {
                         c == ',' && quote == null
                     }
                     val metadata = if (separator >= 0) info.substring(0, separator) else info
-                    name = if (separator >= 0) info.substring(separator + 1).trim() else ""
+                    name = if (separator >= 0) info.substring(separator + 1) else ""
                     attributes = Regex("""([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+))""")
                         .findAll(metadata).associate { match ->
-                            match.groupValues[1].lowercase() to (match.groups[2]?.value ?: match.groups[3]?.value ?: match.groupValues[4])
+                            match.groupValues[1] to (match.groups[2]?.value ?: match.groups[3]?.value ?: match.groupValues[4])
                         }
                 }
                 line.startsWith("#EXTVLCOPT:", true) || line.startsWith("#KODIPROP:", true) -> {
@@ -47,10 +47,12 @@ object M3uParser {
                 line.isEmpty() || line.startsWith('#') -> Unit
                 else -> {
                     if (isHttpUrl(line)) {
+                        fun attribute(key: String) = attributes.entries
+                            .firstOrNull { it.key.equals(key, true) }?.value.orEmpty()
                         val headers = linkedMapOf<String, String>()
                         fun apply(values: Map<String, String>) {
                             values.forEach { (key, value) ->
-                                val header = when (key) {
+                                val header = when (key.lowercase()) {
                                     "http-user-agent" -> "User-Agent"
                                     "http-referrer", "http-referer" -> "Referer"
                                     else -> null
@@ -64,9 +66,19 @@ object M3uParser {
                         apply(attributes)
                         apply(directives)
                         val mime = (attributes.entries + directives.entries).mapNotNull { (key, value) ->
-                            if (key in setOf("http-content-type", "content-type", "mime-type", "mimetype", "inputstream.adaptive.manifest_type", "inputstream.adaptive.mime_type")) mimeType(value) else null
+                            if (key.lowercase() in setOf("http-content-type", "content-type", "mime-type", "mimetype", "inputstream.adaptive.manifest_type", "inputstream.adaptive.mime_type")) mimeType(value) else null
                         }.lastOrNull()
-                        entries.add(ChannelEntry(name.ifBlank { attributes["tvg-name"].orEmpty().ifBlank { line } }, attributes["tvg-logo"].orEmpty(), line, attributes["tvg-id"].orEmpty(), headers, mime, attributes, directives.toMap()))
+                        entries.add(ChannelEntry(
+                            name = name.ifBlank { attribute("tvg-name").ifBlank { line } },
+                            logoUrl = attribute("tvg-logo"),
+                            streamUrl = line,
+                            channelId = attribute("tvg-id"),
+                            requestHeaders = headers,
+                            mimeType = mime,
+                            attributes = attributes,
+                            groupTitles = attribute("group-title").split(';').map { it.trim() }.filter { it.isNotEmpty() },
+                            directives = directives.toMap()
+                        ))
                     }
                     reset()
                 }
