@@ -1,17 +1,16 @@
 package com.phstudio.freetv.ui
 
 import android.os.Bundle
-import android.content.Context
 import android.view.View
-import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.phstudio.freetv.R
@@ -19,7 +18,7 @@ import java.text.Normalizer
 import java.util.Locale
 
 /** Shared transient controls; each new activity starts unrestricted. */
-open class ListScreenActivity : AppCompatActivity() {
+open class ListScreenActivity : EdgeToEdgeActivity() {
     companion object {
         private val DIACRITICS = Regex("\\p{M}+")
     }
@@ -152,13 +151,13 @@ open class ListScreenActivity : AppCompatActivity() {
     private fun renderPanel(userAction: Boolean) {
         search.visibility = if (panel == "search") View.VISIBLE else View.GONE
         findViewById<View>(R.id.filterPanel).visibility = if (filters && panel == "filters") View.VISIBLE else View.GONE
-        val keyboard = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        val controller = WindowCompat.getInsetsController(window, search)
         if (panel == "search" && userAction) {
             search.requestFocus()
-            search.post { keyboard.showSoftInput(search.findViewById<EditText>(androidx.appcompat.R.id.search_src_text), InputMethodManager.SHOW_IMPLICIT) }
+            controller.show(WindowInsetsCompat.Type.ime())
         } else if (panel != "search") {
             search.clearFocus()
-            keyboard.hideSoftInputFromWindow(search.windowToken, 0)
+            controller.hide(WindowInsetsCompat.Type.ime())
         }
         updateActions()
     }

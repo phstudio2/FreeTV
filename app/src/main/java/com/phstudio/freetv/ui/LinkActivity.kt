@@ -13,14 +13,14 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.phstudio.freetv.R
+import com.phstudio.freetv.data.CatalogStore
 import com.phstudio.freetv.favorite.Database
 import com.phstudio.freetv.player.openChannel
-import java.net.URL
-import java.util.concurrent.Executors
-import java.net.HttpURLConnection
 import com.phstudio.freetv.playlist.ChannelEntry
-import com.phstudio.freetv.data.CatalogStore
 import com.phstudio.freetv.playlist.M3uParser
+import java.net.HttpURLConnection
+import java.net.URI
+import java.util.concurrent.Executors
 
 class LinkActivity : ListScreenActivity() {
 
@@ -144,7 +144,7 @@ class LinkActivity : ListScreenActivity() {
             var connection: HttpURLConnection? = null
             var entries: List<ChannelEntry>? = null
             try {
-                connection = URL(streamURL).openConnection() as HttpURLConnection
+                connection = URI(streamURL).toURL().openConnection() as HttpURLConnection
                 connection.connectTimeout = 15000
                 connection.readTimeout = 15000
                 val parsed = connection.inputStream.bufferedReader(Charsets.UTF_8).use {
@@ -225,10 +225,13 @@ class LinkActivity : ListScreenActivity() {
 
     private lateinit var customAdapter: ItemAdapter2
     private fun favorite(entry: ChannelEntry) {
-        val db = Database(this, null)
-        db.writeToDb(entry.name, entry.previousLogoUrl.ifBlank { entry.logoUrl }, entry.streamUrl,
-            entry.requestHeaders, entry.mimeType, entry.provider, entry.playlist, entry.catalogIdentity, entry.logoUrl)
-        db.close()
-        Toast.makeText(this, getString(R.string.addedToFav), Toast.LENGTH_SHORT).show()
+        runStorageAction({
+            Database(applicationContext, null).use { db ->
+                db.writeToDb(entry.name, entry.previousLogoUrl.ifBlank { entry.logoUrl }, entry.streamUrl,
+                    entry.requestHeaders, entry.mimeType, entry.provider, entry.playlist, entry.catalogIdentity, entry.logoUrl)
+            }
+        }) {
+            Toast.makeText(this, getString(R.string.addedToFav), Toast.LENGTH_SHORT).show()
+        }
     }
 }

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<lint>
-    <!-- Picasso bundles notification RemoteViews support, which this app never calls. -->
-    <issue id="NotificationPermission">
-        <ignore regexp=".*com\.squareup\.picasso\.RemoteViewsAction.*" />
-    </issue>
-</lint>

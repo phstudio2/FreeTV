@@ -1,9 +1,18 @@
+buildscript {
+    dependencies {
+        classpath(libs.kotlin.gradle.plugin)
+    }
+}
+
 plugins {
-    id 'com.android.application' version '8.5.1' apply false
-    id 'com.android.library' version '8.5.1' apply false
-    id 'org.jetbrains.kotlin.android' version '2.0.0' apply false
+    alias(libs.plugins.android.application) apply false
+}
+
+// Use an installed JDK without generating platform-specific download URLs.
+tasks.named('updateDaemonJvm') {
+    toolchainPlatforms = []
 }
 
 tasks.register('clean', Delete) {
-    delete rootProject.buildDir
+    delete(rootProject.layout.buildDirectory)
 }

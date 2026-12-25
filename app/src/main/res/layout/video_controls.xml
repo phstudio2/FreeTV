@@ -14,7 +14,6 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fitsSystemWindows="true"
             android:orientation="vertical">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -147,7 +146,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:background="@drawable/transparent_circle_background"
-                    android:contentDescription="@string/lock_controls"
+                    android:contentDescription="@string/screen_rotation"
                     android:padding="12dp"
                     android:src="@drawable/ic_screen_rotation"
                     app:layout_constraintBottom_toTopOf="@id/exo_progress"
@@ -200,7 +199,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/transparent_circle_background"
-                        android:contentDescription="@string/screen_rotation"
+                        android:contentDescription="@string/picture_in_picture"
                         android:padding="12dp"
                         android:src="@drawable/ic_pip"
                         app:tint="@android:color/white" />
@@ -260,7 +259,6 @@
         android:id="@+id/player_lock_controls"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
         android:visibility="invisible"
         tools:visibility="visible">
 

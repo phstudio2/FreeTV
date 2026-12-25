@@ -1,16 +1,15 @@
 package com.phstudio.freetv.ui
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import com.phstudio.freetv.R
 
-class AboutActivity : AppCompatActivity() {
+class AboutActivity : EdgeToEdgeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,7 +59,7 @@ class AboutActivity : AppCompatActivity() {
     private fun sendActivity(url: String) {
         val browserIntent = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse(url)
+            url.toUri()
         )
         startActivity(browserIntent)
     }

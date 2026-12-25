@@ -1,7 +1,6 @@
 <resources>
     <style name="Theme.FreeTV" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
-        <item name="android:statusBarColor">@color/primary</item>
         <item name="selectionLanguageTile">@color/language_tile</item>
         <item name="selectionLanguageInk">@color/language_ink</item>
         <item name="selectionRegionLand">@color/region_land</item>

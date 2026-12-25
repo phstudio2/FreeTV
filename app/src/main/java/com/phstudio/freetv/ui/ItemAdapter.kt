@@ -8,26 +8,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.phstudio.freetv.R
 
 internal class ItemAdapter(
-    private var itemList: ArrayList<Triple<String, Int, String>>,
+    private val itemList: List<Triple<String, Int, String>>,
     private val listener: OnItemClickListener,
     private val longClickListener: OnItemLongClickListener,
     private val flagBackground: Boolean = false,
     private val categoryBackground: Boolean = false
 ) :
     RecyclerView.Adapter<ItemAdapter.MyViewHolder>() {
-    private fun splitList(newsList: ArrayList<Triple<String, Int, String>>): Triple<ArrayList<String>, ArrayList<Int>, ArrayList<String>> {
-        val stringList1 = ArrayList<String>()
-        val intList = ArrayList<Int>()
-        val stringList2 = ArrayList<String>()
-
-        for (pair in newsList) {
-            stringList1.add(pair.first)
-            intList.add(pair.second)
-            stringList2.add(pair.third)
-        }
-        return Triple(stringList1, intList, stringList2)
-    }
-
     interface OnItemClickListener {
         fun onItemClick(position: Int)
     }
@@ -37,18 +24,16 @@ internal class ItemAdapter(
     }
 
     internal inner class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        var btItem: Button = view.findViewById(R.id.btItem)
+        val btItem: Button = view.findViewById(R.id.btItem)
 
         init {
             btItem.setOnClickListener {
-                listener.onItemClick(adapterPosition)
+                val index = bindingAdapterPosition
+                if (index != RecyclerView.NO_POSITION) listener.onItemClick(index)
             }
-        }
-
-        init {
             btItem.setOnLongClickListener {
-                longClickListener.onItemLongClick(position)
-                true
+                val index = bindingAdapterPosition
+                index != RecyclerView.NO_POSITION && longClickListener.onItemLongClick(index)
             }
         }
     }
@@ -60,17 +45,7 @@ internal class ItemAdapter(
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-        holder.itemView.setOnClickListener {
-            listener.onItemClick(position)
-        }
-
-        holder.itemView.setOnLongClickListener {
-            longClickListener.onItemLongClick(position)
-        }
-        val (stringList1, intList, _) = splitList(itemList)
-
-        val text = stringList1[position]
-        val icon = intList[position]
+        val (text, icon) = itemList[position]
         holder.btItem.text = text
         holder.btItem.isFocusable = true
         holder.btItem.isClickable = true

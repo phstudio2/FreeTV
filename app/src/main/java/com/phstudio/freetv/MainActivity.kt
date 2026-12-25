@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.phstudio.freetv.R.id
@@ -16,11 +15,13 @@ import com.phstudio.freetv.favorite.FavoriteActivity
 import com.phstudio.freetv.ui.AboutActivity
 import com.phstudio.freetv.ui.CategoriesActivity
 import com.phstudio.freetv.ui.CountriesActivity
+import com.phstudio.freetv.ui.EdgeToEdgeActivity
 import com.phstudio.freetv.ui.LanguagesActivity
 import com.phstudio.freetv.ui.RegionsActivity
+import com.phstudio.freetv.ui.runStorageAction
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : EdgeToEdgeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,38 +38,38 @@ class MainActivity : AppCompatActivity() {
         val llFavorites = findViewById<LinearLayout>(id.llFavorites)
 
         llCountries.setOnClickListener {
-            sendActivity(CountriesActivity())
+            startActivity(Intent(this, CountriesActivity::class.java))
         }
 
         llStreams.setOnClickListener {
-            sendActivity(CustomActivity())
+            startActivity(Intent(this, CustomActivity::class.java))
         }
 
         llFavorites.setOnClickListener {
-            sendActivity(FavoriteActivity())
+            startActivity(Intent(this, FavoriteActivity::class.java))
         }
 
         ivAbout.setOnClickListener {
-            sendActivity(AboutActivity())
+            startActivity(Intent(this, AboutActivity::class.java))
         }
 
         clCountries.setOnClickListener {
-            sendActivity(CountriesActivity())
+            startActivity(Intent(this, CountriesActivity::class.java))
         }
 
         clCategories.setOnClickListener {
-            sendActivity(CategoriesActivity())
+            startActivity(Intent(this, CategoriesActivity::class.java))
         }
 
         clRegions.setOnClickListener {
-            sendActivity(RegionsActivity())
+            startActivity(Intent(this, RegionsActivity::class.java))
         }
         clLanguages.setOnClickListener {
-            sendActivity(LanguagesActivity())
+            startActivity(Intent(this, LanguagesActivity::class.java))
         }
 
         clCustom.setOnClickListener {
-            sendActivity(CustomActivity())
+            startActivity(Intent(this, CustomActivity::class.java))
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -90,16 +91,11 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    private fun sendActivity(where: AppCompatActivity) {
-        val intent = Intent(this, where::class.java)
-        startActivity(intent)
-    }
-
     override fun onResume() {
         super.onResume()
         val tvFavoriteSum = findViewById<TextView>(id.tvFavoriteSum)
-        val db = Database(this, null)
-        val sum = db.getSum()
-        tvFavoriteSum.text = sum.toString()
+        runStorageAction({ Database(applicationContext, null).use { it.getSum() } }) { count ->
+            tvFavoriteSum.text = String.format(java.util.Locale.getDefault(), "%d", count)
+        }
     }
 }

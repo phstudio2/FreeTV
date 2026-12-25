@@ -1,15 +1,17 @@
 package com.phstudio.freetv.favorite
 
-import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
-import android.database.Cursor
+import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
+import com.phstudio.freetv.data.Csv
 import com.phstudio.freetv.data.CsvBackup
 import com.phstudio.freetv.data.DatabaseSchema
 import com.phstudio.freetv.player.PlaybackMetadata
 import java.io.BufferedWriter
+import java.io.Reader
 
 class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     SQLiteOpenHelper(context, DATABASE_NAME, factory, DATABASE_VERSION) {
@@ -36,26 +38,17 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         DatabaseSchema.ensure(db)
     }
 
-    @SuppressLint("Recycle", "Range", "DiscouragedApi")
-    fun getData(context: Context): ArrayList<HashMap<String, Any>> {
-        val db = this.writableDatabase
-        val userList: ArrayList<HashMap<String, Any>> = ArrayList()
-        val cursor = db.rawQuery("SELECT name, logo, url, headers, mime_type, provider, replacement_logo FROM $TABLE_NAME", null)
-
-        while (cursor.moveToNext()) {
-            val user: HashMap<String, Any> = HashMap()
-            user["name"] = cursor.getString(cursor.getColumnIndex(COL1))
-            user["logo"] = cursor.getString(cursor.getColumnIndex(COL2))
-            user["url"] = cursor.getString(cursor.getColumnIndex(COL3))
-            user["headers"] = cursor.getString(cursor.getColumnIndexOrThrow("headers"))
-            user["mime_type"] = cursor.getString(cursor.getColumnIndexOrThrow("mime_type"))
-            user["provider"] = cursor.getString(cursor.getColumnIndexOrThrow("provider")).orEmpty()
-            user["replacement_logo"] = cursor.getString(cursor.getColumnIndexOrThrow("replacement_logo")).orEmpty()
-            userList.add(user)
+    fun getData(): List<Map<String, String>> {
+        val columns = arrayOf("id", "name", "logo", "url", "headers", "mime_type", "provider", "replacement_logo")
+        return readableDatabase.query(TABLE_NAME, columns, null, null, null, null, ID_COL).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    add(buildMap {
+                        columns.forEachIndexed { index, key -> put(key, cursor.getString(index).orEmpty()) }
+                    })
+                }
+            }
         }
-        cursor.close()
-        db.close()
-        return userList
     }
 
     fun writeToDb(
@@ -81,23 +74,20 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         values.put("replacement_logo", replacementLogo?.takeIf { it.isNotBlank() })
 
         val db = this.writableDatabase
-        db.insert(TABLE_NAME, null, values)
-        db.close()
+        db.insertOrThrow(TABLE_NAME, null, values)
     }
 
-    fun readFromDb(): Cursor? {
-        val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-    }
+    fun getSum(): Long = DatabaseUtils.queryNumEntries(readableDatabase, TABLE_NAME)
 
-    fun getSum(): Int {
-        val countQuery = "SELECT  * FROM $TABLE_NAME"
-        val db = this.readableDatabase
-        val cursor = db.rawQuery(countQuery, null)
-        val count = cursor.count
-        cursor.close()
-        db.close()
-        return count
+    fun importCsv(reader: Reader) {
+        writableDatabase.transaction {
+            Csv.readRows(reader) { fields ->
+                if (fields.size >= 4 && fields.take(4) != listOf("id", "name", "logo", "url")) {
+                    writeToDb(fields[1], fields[2], fields[3], PlaybackMetadata.decode(fields.getOrNull(4)),
+                        fields.getOrNull(5), fields.getOrNull(6), fields.getOrNull(7), fields.getOrNull(8), fields.getOrNull(9))
+                }
+            }
+        }
     }
 
     fun deleteRec(id: String): Int {
@@ -108,7 +98,6 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     fun deleteAllRec() {
         val db = this.writableDatabase
         db.delete(TABLE_NAME, null, null)
-        db.close()
     }
 
     fun exportDb(writer: BufferedWriter) = CsvBackup.export(

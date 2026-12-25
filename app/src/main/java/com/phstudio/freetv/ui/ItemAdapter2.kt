@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.isEmpty
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.ChipGroup
 import com.phstudio.freetv.R
@@ -107,7 +108,7 @@ internal class ItemAdapter2(
         row.resolution?.let { badge(it, R.color.channel_blue) }
         if (row.geoBlocked) badge("Geo-blocked", R.color.channel_red, R.drawable.ic_list_location)
         if (row.notAlwaysOn) badge("Not 24/7", R.color.channel_amber, R.drawable.ic_list_clock)
-        holder.badges.visibility = if (holder.badges.childCount == 0) View.GONE else View.VISIBLE
+        holder.badges.visibility = if (holder.badges.isEmpty()) View.GONE else View.VISIBLE
         val rowKey = listOf(entry.provider, entry.playlist, entry.catalogIdentity, entry.name,
             entry.streamUrl, entry.requestHeaders, entry.mimeType)
         holder.logoBinding.bind(rowKey, entry.logoUrl, entry.previousLogoUrl, logoCycle)

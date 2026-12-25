@@ -1,103 +1,107 @@
 package com.phstudio.freetv.player
 
 import android.annotation.SuppressLint
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.FrameLayout
-import androidx.appcompat.app.AppCompatActivity
-import com.phstudio.freetv.R
+import androidx.activity.OnBackPressedCallback
+import com.phstudio.freetv.databinding.ActivityHtmlBinding
+import com.phstudio.freetv.ui.EdgeToEdgeActivity
 
-class HTMLActivity : AppCompatActivity() {
-
-    private var wvHtml: WebView? = null
-    private var link: String? = null
+class HTMLActivity : EdgeToEdgeActivity() {
+    override val videoScreen = true
+    private lateinit var binding: ActivityHtmlBinding
+    private val webView get() = binding.wvHtml
+    private val chrome = VideoChromeClient()
+    private var fullscreenView: View? = null
+    private val navigateBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            if (fullscreenView != null) chrome.onHideCustomView()
+            else webView.goBack()
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_html)
+        binding = ActivityHtmlBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        onBackPressedDispatcher.addCallback(this, navigateBack)
+        webView.webViewClient = object : WebViewClient() {
+            override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
+                updateBackNavigation()
+            }
 
-        val name = intent.getStringExtra("Url")
-
-        link = name
-
-        wvHtml = findViewById<View>(R.id.wvHtml) as WebView
-        wvHtml!!.webViewClient = WebViewClient()
-        wvHtml!!.webChromeClient = MyChrome()
-        val webSettings = wvHtml!!.settings
-        webSettings.javaScriptEnabled = true
-        webSettings.cacheMode
-        //webSettings.setAppCacheEnabled(true)
-        if (savedInstanceState == null) {
-            wvHtml!!.loadUrl(link.toString())
+            override fun onPageFinished(view: WebView, url: String?) {
+                updateBackNavigation()
+            }
         }
+        webView.webChromeClient = chrome
+        webView.settings.javaScriptEnabled = true
+        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+            val url = intent.getStringExtra("Url")
+            if (url.isNullOrBlank()) finish() else webView.loadUrl(url)
+        }
+        updateBackNavigation()
     }
 
-    private inner class MyChrome : WebChromeClient() {
-        private var customView: View? = null
-        private var customViewCallback: CustomViewCallback? = null
-        private var originalOrientation = 0
-        private var originalSystemUiVisibility = 0
-        override fun getDefaultVideoPoster(): Bitmap? {
-            return if (customView == null) {
-                null
-            } else BitmapFactory.decodeResource(applicationContext.resources, 2130837573)
+    private fun updateBackNavigation() {
+        navigateBack.isEnabled = fullscreenView != null || webView.canGoBack()
+    }
+
+    private inner class VideoChromeClient : WebChromeClient() {
+        private var callback: CustomViewCallback? = null
+
+        override fun onShowCustomView(view: View, customViewCallback: CustomViewCallback) {
+            if (fullscreenView != null) {
+                customViewCallback.onCustomViewHidden()
+                return
+            }
+            fullscreenView = view
+            callback = customViewCallback
+            binding.root.addView(view, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            webView.visibility = View.INVISIBLE
+            setFullscreen(true)
+            updateBackNavigation()
         }
 
         override fun onHideCustomView() {
-            (window.decorView as FrameLayout).removeView(customView)
-            customView = null
-            window.decorView.systemUiVisibility = originalSystemUiVisibility
-            requestedOrientation = originalOrientation
-            customViewCallback!!.onCustomViewHidden()
-            customViewCallback = null
-        }
-
-        override fun onShowCustomView(
-            paramView: View,
-            paramCustomViewCallback: CustomViewCallback
-        ) {
-            if (customView != null) {
-                onHideCustomView()
-                return
-            }
-            customView = paramView
-            originalSystemUiVisibility = window.decorView.systemUiVisibility
-            originalOrientation = requestedOrientation
-            customViewCallback = paramCustomViewCallback
-            (window.decorView as FrameLayout).addView(customView, FrameLayout.LayoutParams(-1, -1))
-            window.decorView.systemUiVisibility = 3846 or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            val view = fullscreenView ?: return
+            fullscreenView = null
+            binding.root.removeView(view)
+            webView.visibility = View.VISIBLE
+            setFullscreen(false)
+            updateBackNavigation()
+            val hidden = callback
+            callback = null
+            hidden?.onCustomViewHidden()
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        webView.saveState(outState)
         super.onSaveInstanceState(outState)
-        wvHtml!!.saveState(outState)
     }
 
-    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
-        super.onRestoreInstanceState(savedInstanceState)
-        wvHtml!!.restoreState(savedInstanceState)
+    override fun onResume() {
+        super.onResume()
+        webView.onResume()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        if (wvHtml!!.canGoBack()) {
-            wvHtml!!.goBack()
-        } else {
-            super.onBackPressed()
-        }
+    override fun onPause() {
+        webView.onPause()
+        super.onPause()
     }
 
     override fun onDestroy() {
+        chrome.onHideCustomView()
+        binding.root.removeView(webView)
+        webView.stopLoading()
+        webView.webChromeClient = null
+        webView.destroy()
         super.onDestroy()
-        wvHtml!!.stopLoading()
-        wvHtml!!.destroy()
-
     }
 }

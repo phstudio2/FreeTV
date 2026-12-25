@@ -4,13 +4,14 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
 import com.phstudio.freetv.playlist.ChannelEntry
 import com.phstudio.freetv.player.PlaybackMetadata
 import org.json.JSONArray
 import java.security.MessageDigest
 
 internal fun digest(value: String): String = MessageDigest.getInstance("SHA-256")
-    .digest(value.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    .digest(value.toByteArray(Charsets.UTF_8)).toHexString()
 
 internal data class FavoriteStreamMetadata(val streamUrl: String, val headers: String)
 
@@ -48,8 +49,7 @@ class CatalogStore private constructor(context: Context) :
         val provider = provider(source)
         val db = writableDatabase
         val result = ArrayList<ChannelEntry>()
-        db.beginTransaction()
-        try {
+        db.transaction {
             val previous = mutableMapOf<String, String>()
             db.rawQuery("SELECT variant, occurrence, previous_logo, logo_url FROM PlaylistEntry WHERE provider=? AND playlist=?", arrayOf(provider, source)).use { c ->
                 while (c.moveToNext()) {
@@ -82,8 +82,7 @@ class CatalogStore private constructor(context: Context) :
             }
             linkLegacyFavorites(db)
             updateFavorites(db, provider, source)
-            db.setTransactionSuccessful()
-        } finally { db.endTransaction() }
+        }
         return result
     }
 
@@ -132,14 +131,12 @@ class CatalogStore private constructor(context: Context) :
 
     fun logoReady(url: String, filename: String, bytes: Long) {
         val db = writableDatabase
-        db.beginTransaction()
-        try {
+        db.transaction {
             db.execSQL("UPDATE LogoAsset SET filename=?, status='READY', byte_size=?, last_result=?, error=NULL WHERE url=?",
-                arrayOf(filename, bytes, System.currentTimeMillis(), url))
+                arrayOf<Any>(filename, bytes, System.currentTimeMillis(), url))
             db.execSQL("UPDATE PlaylistEntry SET previous_logo=? WHERE logo_url=?", arrayOf(url, url))
             // The predicate protects favorites whose requested replacement changed during the download.
             db.execSQL("UPDATE Favorite SET logo=? WHERE replacement_logo=?", arrayOf(url, url))
-            db.setTransactionSuccessful()
-        } finally { db.endTransaction() }
+        }
     }
 }

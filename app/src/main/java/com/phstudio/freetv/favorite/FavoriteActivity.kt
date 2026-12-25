@@ -1,9 +1,6 @@
 package com.phstudio.freetv.favorite
 
-import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -15,31 +12,34 @@ import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.result.contract.ActivityResultContracts.GetContent
 import com.phstudio.freetv.R
-import com.phstudio.freetv.data.Csv
 import com.phstudio.freetv.data.LogoRepository
 import com.phstudio.freetv.player.PlaybackMetadata
 import com.phstudio.freetv.player.openChannel
 import com.phstudio.freetv.ui.ChannelImages
+import com.phstudio.freetv.ui.EdgeToEdgeActivity
 import com.phstudio.freetv.ui.registerBackupExport
-import java.io.BufferedReader
-import java.io.FileNotFoundException
+import com.phstudio.freetv.ui.runStorageAction
 import java.io.IOException
 import java.io.InputStreamReader
-import java.nio.charset.Charset
 
 
-class FavoriteActivity : AppCompatActivity() {
+class FavoriteActivity : EdgeToEdgeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.layout_favorite)
 
-        val db = Database(this, null)
-        val userList: ArrayList<HashMap<String, Any>> = db.getData(this)
+        loadChannels()
+    }
+
+    private fun loadChannels() {
+        runStorageAction({ Database(applicationContext, null).use { it.getData() } }, ::showChannels)
+    }
+
+    private fun showChannels(userList: List<Map<String, String>>) {
         val lv = findViewById<View>(R.id.lvFavorite) as ListView
-        db.close()
         val logoCycle = LogoRepository.newCycle()
         val adapter: SimpleAdapter = object : SimpleAdapter(
             this,
@@ -54,7 +54,7 @@ class FavoriteActivity : AppCompatActivity() {
                 val logoUrl = userList[position]["logo"].toString()
 
                 ChannelImages.load(imageView, listOf(userList[position]["name"], userList[position]["url"],
-                    userList[position]["headers"], userList[position]["mime_type"]), (userList[position]["replacement_logo"] as? String).orEmpty().ifBlank { logoUrl }, logoCycle, logoUrl)
+                    userList[position]["headers"], userList[position]["mime_type"]), (userList[position]["replacement_logo"]).orEmpty().ifBlank { logoUrl }, logoCycle, logoUrl)
 
                 return view
             }
@@ -63,12 +63,12 @@ class FavoriteActivity : AppCompatActivity() {
         lv.adapter = adapter
 
         lv.onItemClickListener = OnItemClickListener { _, _, pos, _ ->
-            userList.getOrNull(pos)?.let { getPos(it) }
+            userList.getOrNull(pos)?.let { playChannel(it) }
         }
 
         lv.onItemLongClickListener =
             OnItemLongClickListener { _, _, pos, _ ->
-                dialogDeleteRec(pos)
+                dialogDeleteRec(userList[pos].getValue("id"))
                 true
             }
         findViewById<Button>(R.id.btExport).setOnClickListener { exportBackup() }
@@ -91,39 +91,20 @@ class FavoriteActivity : AppCompatActivity() {
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+    private val exportBackup = registerBackupExport(Database.TABLE_NAME) { writer ->
+        Database(applicationContext, null).use { it.exportDb(writer) }
+    }
 
-        if (requestCode == 1 && resultCode == RESULT_OK) {
-            val hereUrl: Uri = data!!.data!!
-            val inputStream = this@FavoriteActivity.contentResolver.openInputStream(hereUrl)
-            val reader = BufferedReader(InputStreamReader(inputStream, Charset.forName("UTF-8")))
-            try {
-                reader.use { Csv.read(it.readText().removePrefix("\uFEFF")) }.forEach { item ->
-                    if (item.size >= 4 && item.take(4) != listOf("id", "name", "logo", "url")) {
-                        val db = Database(this, null)
-                        db.writeToDb(item[1], item[2], item[3], PlaybackMetadata.decode(item.getOrNull(4)), item.getOrNull(5),
-                            item.getOrNull(6), item.getOrNull(7), item.getOrNull(8), item.getOrNull(9))
-                        db.close()
-                    }
-                }
-            } catch (e: FileNotFoundException) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.error) + " " + e.toString(),
-                    Toast.LENGTH_SHORT
-                ).show()
-            } catch (e: IOException) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.error) + " " + e.toString(),
-                    Toast.LENGTH_SHORT
-                ).show()
+    private val importBackup = registerForActivityResult(GetContent()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        runStorageAction({
+            val stream = contentResolver.openInputStream(uri) ?: throw IOException("Missing backup")
+            InputStreamReader(stream, Charsets.UTF_8.newDecoder()).use { reader ->
+                Database(applicationContext, null).use { it.importCsv(reader) }
             }
-
-            Toast.makeText(this, getString(R.string.okay), Toast.LENGTH_SHORT).show()
-            restart()
+        }) {
+            Toast.makeText(this, R.string.okay, Toast.LENGTH_SHORT).show()
+            loadChannels()
         }
     }
 
@@ -132,10 +113,8 @@ class FavoriteActivity : AppCompatActivity() {
         builder.setTitle(getString(R.string.importText))
         builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            val fileIntent = Intent(Intent.ACTION_GET_CONTENT)
-            fileIntent.type = "*/*"
             try {
-                startActivityForResult(fileIntent, 1)
+                importBackup.launch("*/*")
             } catch (e: ActivityNotFoundException) {
                 Toast.makeText(
                     this,
@@ -150,19 +129,14 @@ class FavoriteActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private val exportBackup = registerBackupExport(Database.TABLE_NAME) { writer ->
-        Database(applicationContext, null).use { it.exportDb(writer) }
-    }
-
     private fun dialogDeleteDb() {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.deleteText))
         builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            val db = Database(this, null)
-            db.deleteAllRec()
-            db.close()
-            restart()
+            runStorageAction({
+                Database(applicationContext, null).use { it.deleteAllRec() }
+            }) { loadChannels() }
         }
         builder.setNegativeButton(
             getString(R.string.no)
@@ -170,12 +144,17 @@ class FavoriteActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun dialogDeleteRec(pos: Int) {
+    private fun dialogDeleteRec(id: String) {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.deleteRec))
         builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            getPos2(pos)
+            runStorageAction({
+                Database(applicationContext, null).use { it.deleteRec(id) }
+            }) {
+                Toast.makeText(this, getString(R.string.record) + id + getString(R.string.wasDeleted), Toast.LENGTH_SHORT).show()
+                loadChannels()
+            }
         }
         builder.setNegativeButton(
             getString(R.string.no)
@@ -183,36 +162,13 @@ class FavoriteActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun getPos(item: Map<String, Any>) {
+    private fun playChannel(item: Map<String, String>) {
         val url = item["url"].toString()
         val name = item["name"].toString()
-        val headers = PlaybackMetadata.decode(item["headers"] as? String)
-        val mimeType = item["mime_type"] as? String
-        val provider = item["provider"] as? String
+        val headers = PlaybackMetadata.decode(item["headers"])
+        val mimeType = item["mime_type"]
+        val provider = item["provider"]
 
         openChannel(name, url, provider, headers, mimeType)
-    }
-
-    @SuppressLint("Range")
-    private fun getPos2(pos: Int) {
-        val db = Database(this, null)
-        val cursor = db.readFromDb()
-        cursor!!.moveToPosition(pos)
-        val id: String = cursor.getString(cursor.getColumnIndex(Database.ID_COL))
-        cursor.close()
-        db.deleteRec(id)
-        Toast.makeText(
-            this,
-            getString(R.string.record) + id + getString(R.string.wasDeleted),
-            Toast.LENGTH_SHORT
-        ).show()
-        db.close()
-        restart()
-    }
-
-    private fun restart() {
-        val intent = intent
-        finish()
-        startActivity(intent)
     }
 }

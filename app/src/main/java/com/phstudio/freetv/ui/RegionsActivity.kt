@@ -29,15 +29,13 @@ class RegionsActivity : ListScreenActivity() {
         customAdapter =
             ItemAdapter(filteredLinkList, object : ItemAdapter.OnItemClickListener {
                 override fun onItemClick(position: Int) {
-                    val (_, _, stringList2) = splitList(filteredLinkList)
-                    val text = stringList2[position]
+                    val text = filteredLinkList[position].third
                     val parts = text.split(";")
                     sendActivity(parts[0], parts[1])
                 }
             }, object : ItemAdapter.OnItemLongClickListener {
                 override fun onItemLongClick(position: Int): Boolean {
-                    val (_, _, stringList2) = splitList(filteredLinkList)
-                    val text = stringList2[position]
+                    val text = filteredLinkList[position].third
                     val parts = text.split(";")
                     sendActivity(parts[0], parts[1])
 
@@ -64,19 +62,6 @@ class RegionsActivity : ListScreenActivity() {
             })
         }
         customAdapter.notifyDataSetChanged()
-    }
-
-    private fun splitList(newsList: ArrayList<Triple<String, Int, String>>): Triple<ArrayList<String>, ArrayList<Int>, ArrayList<String>> {
-        val stringList1 = ArrayList<String>()
-        val intList = ArrayList<Int>()
-        val stringList2 = ArrayList<String>()
-
-        for (pair in newsList) {
-            stringList1.add(pair.first)
-            intList.add(pair.second)
-            stringList2.add(pair.third)
-        }
-        return Triple(stringList1, intList, stringList2)
     }
 
     @SuppressLint("NotifyDataSetChanged")

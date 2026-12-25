@@ -30,7 +30,7 @@ object Csv {
         require(count > 0) { "No channels in backup" }
     }
 
-    private fun readRows(reader: Reader, strict: Boolean = false, consume: (List<String>) -> Unit) {
+    internal fun readRows(reader: Reader, strict: Boolean = false, consume: (List<String>) -> Unit) {
         val input = reader.buffered()
         val row = mutableListOf<String>()
         val field = StringBuilder()

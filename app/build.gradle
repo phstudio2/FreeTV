@@ -1,57 +1,55 @@
 plugins {
-    id 'com.android.application'
-    id 'kotlin-android'
+    alias(libs.plugins.android.application)
 }
 
 android {
-    namespace 'com.phstudio.freetv'
-    compileSdk 34
+    namespace = 'com.phstudio.freetv'
+    buildToolsVersion = "37.0.0"
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
-        applicationId "com.phstudio.freetv"
-        minSdk 21
-        targetSdk 34
-        versionCode 6
-        versionName "1.5"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        applicationId = 'com.phstudio.freetv'
+        minSdk = 21
+        targetSdk = 37
+        versionCode = 6
+        versionName = '1.5'
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            minifyEnabled = false
+            proguardFiles(getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro')
         }
     }
     compileOptions {
-        sourceCompatibility "1.8"
-        targetCompatibility "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = '1.8'
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
     }
-    viewBinding {
-        enabled = true
-    }
-
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.13.1'
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'com.google.android.material:material:1.12.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
-    implementation 'com.intuit.sdp:sdp-android:1.1.0'
-    implementation 'com.intuit.ssp:ssp-android:1.1.0'
-    implementation 'com.caverock:androidsvg-aar:1.4'
-    //network images
-    implementation 'com.squareup.picasso:picasso:2.71828'
-    //player
-    implementation 'androidx.media3:media3-ui:1.4.0'
-    implementation 'androidx.media3:media3-exoplayer:1.4.0'
-    implementation 'androidx.media3:media3-exoplayer-hls:1.4.0'
-    implementation 'androidx.media3:media3-exoplayer-dash:1.4.0'
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.fragment)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.exifinterface)
+    implementation(libs.material)
+    implementation(libs.sdp)
+    implementation(libs.ssp)
+    implementation(libs.androidsvg)
+    implementation(libs.okhttp)
+    implementation(libs.media3.ui)
+    implementation(libs.media3.player)
+    implementation(libs.media3.hls)
+    implementation(libs.media3.dash)
 }

@@ -172,6 +172,7 @@
     <string name="player_play_pause">Player play pause</string>
     <string name="player_previous">Player previous</string>
     <string name="screen_rotation">Screen Rotation</string>
+    <string name="picture_in_picture" translatable="false">PiP</string>
     <string name="video_zoom">Video zoom</string>
     <string name="lock_controls">Lock controls</string>
     <string name="player_progress_bar">Player progress bar</string>

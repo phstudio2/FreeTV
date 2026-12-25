@@ -11,10 +11,10 @@ import java.io.BufferedWriter
 import java.io.IOException
 import java.util.concurrent.Executors
 
-private val backupWorker = Executors.newSingleThreadExecutor()
+private val storageWorker = Executors.newSingleThreadExecutor()
 
-internal fun <T> Activity.runBackupAction(action: () -> T, onSuccess: (T) -> Unit) {
-    backupWorker.execute {
+internal fun <T> Activity.runStorageAction(action: () -> T, onSuccess: (T) -> Unit) {
+    storageWorker.execute {
         val result = try {
             action()
         } catch (_: Exception) {
@@ -37,7 +37,7 @@ internal fun ComponentActivity.registerBackupExport(
 ): () -> Unit {
     val picker = registerForActivityResult(CreateDocument("text/csv")) { uri ->
         if (uri == null) return@registerForActivityResult
-        runBackupAction({
+        runStorageAction({
             val stream = contentResolver.openOutputStream(uri, "wt") ?: throw IOException("Cannot open backup")
             stream.bufferedWriter(Charsets.UTF_8).use(export)
         }) {

@@ -1,9 +1,7 @@
 package com.phstudio.freetv.custom
 
-import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -17,26 +15,32 @@ import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.result.contract.ActivityResultContracts.GetContent
 import com.phstudio.freetv.R
 import com.phstudio.freetv.data.LogoRepository
 import com.phstudio.freetv.player.openChannel
 import com.phstudio.freetv.ui.ChannelImages
+import com.phstudio.freetv.ui.EdgeToEdgeActivity
 import com.phstudio.freetv.ui.registerBackupExport
-import com.phstudio.freetv.ui.runBackupAction
+import com.phstudio.freetv.ui.runStorageAction
 import java.io.IOException
 import java.io.InputStreamReader
 
-class CustomActivity : AppCompatActivity() {
+class CustomActivity : EdgeToEdgeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.layout_custom)
 
-        val db = DatabaseHelper(this, null)
-        val userList: ArrayList<HashMap<String, Any>> = db.getData(this)
+        loadChannels()
+    }
+
+    private fun loadChannels() {
+        runStorageAction({ DatabaseHelper(applicationContext, null).use { it.getData() } }, ::showChannels)
+    }
+
+    private fun showChannels(userList: List<Map<String, String>>) {
         val lv = findViewById<View>(R.id.lvCustom) as ListView
-        db.close()
         val logoCycle = LogoRepository.newCycle()
         val adapter: SimpleAdapter = object : SimpleAdapter(
             this,
@@ -60,12 +64,12 @@ class CustomActivity : AppCompatActivity() {
         lv.adapter = adapter
 
         lv.onItemClickListener = OnItemClickListener { _, _, pos, _ ->
-            userList.getOrNull(pos)?.let { getPos(it) }
+            userList.getOrNull(pos)?.let { playChannel(it) }
         }
 
         lv.onItemLongClickListener =
             OnItemLongClickListener { _, _, pos, _ ->
-                getPos3(pos)
+                showCustomDialog(userList[pos])
                 true
             }
 
@@ -106,53 +110,21 @@ class CustomActivity : AppCompatActivity() {
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
+    private val exportBackup = registerBackupExport(DatabaseHelper.TABLE_NAME) { writer ->
+        DatabaseHelper(applicationContext, null).use { it.exportDb(writer) }
+    }
 
-        if (requestCode != 1 || resultCode != RESULT_OK) return
-        val uri = data?.data
-        if (uri == null) {
-            Toast.makeText(this, R.string.error, Toast.LENGTH_LONG).show()
-            return
-        }
-        runBackupAction({
+    private val importBackup = registerForActivityResult(GetContent()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        runStorageAction({
             val stream = contentResolver.openInputStream(uri) ?: throw IOException("Missing backup")
             InputStreamReader(stream, Charsets.UTF_8.newDecoder()).use { reader ->
                 DatabaseHelper(applicationContext, null).use { it.importCsv(reader) }
             }
         }) {
             Toast.makeText(this, R.string.okay, Toast.LENGTH_SHORT).show()
-            restart()
+            loadChannels()
         }
-    }
-
-    private fun showCustomDialog() {
-        val dialog = Dialog(this)
-        dialog.setContentView(R.layout.dialog_custom)
-        val window = dialog.window
-        val layoutParams = window?.attributes
-        layoutParams?.width = WindowManager.LayoutParams.MATCH_PARENT
-        window?.attributes = layoutParams
-
-        val btOkay = dialog.findViewById<Button>(R.id.btOkay)
-
-        val etName = dialog.findViewById<EditText>(R.id.etName)
-        val etLogo = dialog.findViewById<EditText>(R.id.etLogo)
-        val etLink = dialog.findViewById<EditText>(R.id.etLink)
-
-        btOkay.setOnClickListener {
-            val name = etName.text.toString()
-            val logo = etLogo.text.toString()
-            val url = etLink.text.toString()
-            val db = DatabaseHelper(this, null)
-            db.writeToDb(name, logo, url)
-            db.close()
-            dialog.dismiss()
-            restart()
-        }
-
-        dialog.show()
     }
 
     private fun dialogImportDb() {
@@ -160,10 +132,8 @@ class CustomActivity : AppCompatActivity() {
         builder.setTitle(getString(R.string.importText))
         builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            val fileIntent = Intent(Intent.ACTION_GET_CONTENT)
-            fileIntent.type = "*/*"
             try {
-                startActivityForResult(fileIntent, 1)
+                importBackup.launch("*/*")
             } catch (e: ActivityNotFoundException) {
                 Toast.makeText(
                     this,
@@ -178,19 +148,14 @@ class CustomActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private val exportBackup = registerBackupExport(DatabaseHelper.TABLE_NAME) { writer ->
-        DatabaseHelper(applicationContext, null).use { it.exportDb(writer) }
-    }
-
     private fun dialogDeleteDb() {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.deleteText))
         builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            val db = DatabaseHelper(this, null)
-            db.deleteAllRec()
-            db.close()
-            restart()
+            runStorageAction({
+                DatabaseHelper(applicationContext, null).use { it.deleteAllRec() }
+            }) { loadChannels() }
         }
         builder.setNegativeButton(
             getString(R.string.no)
@@ -198,12 +163,17 @@ class CustomActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun dialogDeleteRec(pos: Int) {
+    private fun dialogDeleteRec(id: String) {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.deleteRec))
         builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            getPos2(pos)
+            runStorageAction({
+                DatabaseHelper(applicationContext, null).use { it.deleteRec(id) }
+            }) {
+                Toast.makeText(this, getString(R.string.record) + id + getString(R.string.wasDeleted), Toast.LENGTH_SHORT).show()
+                loadChannels()
+            }
         }
         builder.setNegativeButton(
             getString(R.string.no)
@@ -211,86 +181,45 @@ class CustomActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun getPos(item: Map<String, Any>) {
+    private fun playChannel(item: Map<String, String>) {
         val url = item["url"].toString()
         val name = item["name"].toString()
 
         openChannel(name, url)
     }
 
-    @SuppressLint("Range")
-    private fun getPos2(pos: Int) {
-        val db = DatabaseHelper(this, null)
-        val cursor = db.readFromDb()
-        cursor!!.moveToPosition(pos)
-        val id: String = cursor.getString(cursor.getColumnIndex(DatabaseHelper.ID_COL))
-        cursor.close()
-        db.deleteRec(id)
-        Toast.makeText(
-            this,
-            getString(R.string.record) + id + getString(R.string.wasDeleted),
-            Toast.LENGTH_SHORT
-        ).show()
-        db.close()
-        restart()
-    }
-
-    @SuppressLint("Range")
-    private fun getPos3(pos: Int) {
-        val db = DatabaseHelper(this, null)
-        val cursor = db.readFromDb()
-        cursor!!.moveToPosition(pos)
-        val id: Int = cursor.getInt(cursor.getColumnIndex(DatabaseHelper.ID_COL))
-        var name: String = cursor.getString(cursor.getColumnIndex(DatabaseHelper.COL1))
-        var logo: String = cursor.getString(cursor.getColumnIndex(DatabaseHelper.COL2))
-        var url: String = cursor.getString(cursor.getColumnIndex(DatabaseHelper.COL3))
-        cursor.close()
-        db.close()
-
+    private fun showCustomDialog(item: Map<String, String>? = null) {
         val dialog = Dialog(this)
         dialog.setContentView(R.layout.dialog_custom)
-        val window = dialog.window
-        val layoutParams = window?.attributes
-        layoutParams?.width = WindowManager.LayoutParams.MATCH_PARENT
-        window?.attributes = layoutParams
-
-        val btDelete = dialog.findViewById<Button>(R.id.btDelete)
-        btDelete.visibility = View.VISIBLE
-
-        val btOkay = dialog.findViewById<Button>(R.id.btOkay)
-
-        val etName = dialog.findViewById<EditText>(R.id.etName)
-        val etLogo = dialog.findViewById<EditText>(R.id.etLogo)
-        val etLink = dialog.findViewById<EditText>(R.id.etLink)
-
-        etName.setText(name)
-        etLogo.setText(logo)
-        etLink.setText(url)
-
-        btOkay.setOnClickListener {
-            name = etName.text.toString()
-            logo = etLogo.text.toString()
-            url = etLink.text.toString()
-
-            db.editToDb(name, logo, url, id)
-
-            db.close()
-            dialog.dismiss()
-            restart()
+        dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
+        val name = dialog.findViewById<EditText>(R.id.etName)
+        val logo = dialog.findViewById<EditText>(R.id.etLogo)
+        val link = dialog.findViewById<EditText>(R.id.etLink)
+        val id = item?.getValue("id")
+        if (item != null && id != null) {
+            name.setText(item["name"])
+            logo.setText(item["logo"])
+            link.setText(item["url"])
+            dialog.findViewById<Button>(R.id.btDelete).apply {
+                visibility = View.VISIBLE
+                setOnClickListener {
+                    dialog.dismiss()
+                    dialogDeleteRec(id)
+                }
+            }
         }
-
-        btDelete.setOnClickListener {
-            db.close()
+        dialog.findViewById<Button>(R.id.btOkay).setOnClickListener {
+            val title = name.text.toString()
+            val logoUrl = logo.text.toString()
+            val url = link.text.toString()
             dialog.dismiss()
-            dialogDeleteRec(pos)
+            runStorageAction({
+                DatabaseHelper(applicationContext, null).use { db ->
+                    if (id == null) db.writeToDb(title, logoUrl, url)
+                    else db.editToDb(title, logoUrl, url, id.toInt())
+                }
+            }) { loadChannels() }
         }
-
         dialog.show()
-    }
-
-    private fun restart() {
-        val intent = intent
-        finish()
-        startActivity(intent)
     }
 }

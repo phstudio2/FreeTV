@@ -1,9 +1,7 @@
 package com.phstudio.freetv.custom
 
-import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
-import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.database.sqlite.transaction
@@ -38,22 +36,17 @@ class DatabaseHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         DatabaseSchema.ensure(db)
     }
 
-    @SuppressLint("Recycle", "Range", "DiscouragedApi")
-    fun getData(context: Context): ArrayList<HashMap<String, Any>> {
-        val db = this.writableDatabase
-        val userList: ArrayList<HashMap<String, Any>> = ArrayList()
-        val cursor = db.rawQuery("SELECT name, logo, url FROM $TABLE_NAME", null)
-
-        while (cursor.moveToNext()) {
-            val user: HashMap<String, Any> = HashMap()
-            user["name"] = cursor.getString(cursor.getColumnIndex(COL1))
-            user["logo"] = cursor.getString(cursor.getColumnIndex(COL2))
-            user["url"] = cursor.getString(cursor.getColumnIndex(COL3))
-            userList.add(user)
+    fun getData(): List<Map<String, String>> {
+        val columns = arrayOf("id", "name", "logo", "url")
+        return readableDatabase.query(TABLE_NAME, columns, null, null, null, null, ID_COL).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    add(buildMap {
+                        columns.forEachIndexed { index, key -> put(key, cursor.getString(index).orEmpty()) }
+                    })
+                }
+            }
         }
-        cursor.close()
-        db.close()
-        return userList
     }
 
     fun writeToDb(
@@ -67,8 +60,7 @@ class DatabaseHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         values.put(COL3, url)
 
         val db = this.writableDatabase
-        db.insert(TABLE_NAME, null, values)
-        db.close()
+        db.insertOrThrow(TABLE_NAME, null, values)
     }
 
     fun editToDb(
@@ -89,22 +81,6 @@ class DatabaseHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         val selectionArgs = arrayOf(id.toString())
 
         db.update(TABLE_NAME, values, selection, selectionArgs)
-        db.close()
-    }
-
-    fun readFromDb(): Cursor? {
-        val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-    }
-
-    fun getSum(): Int {
-        val countQuery = "SELECT  * FROM $TABLE_NAME"
-        val db = this.readableDatabase
-        val cursor = db.rawQuery(countQuery, null)
-        val count = cursor.count
-        cursor.close()
-        db.close()
-        return count
     }
 
     fun deleteRec(id: String): Int {
@@ -115,7 +91,6 @@ class DatabaseHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     fun deleteAllRec() {
         val db = this.writableDatabase
         db.delete(TABLE_NAME, null, null)
-        db.close()
     }
 
     fun importCsv(reader: Reader) {

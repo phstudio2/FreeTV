@@ -1,13 +1,12 @@
 package com.phstudio.freetv.player
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.PictureInPictureParams
 import android.content.Context
-import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Rect
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
@@ -17,35 +16,32 @@ import android.util.Rational
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.annotation.OptIn
-import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import com.phstudio.freetv.playlist.M3uParser
-import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.phstudio.freetv.R
 import com.phstudio.freetv.R.id
-import com.phstudio.freetv.R.layout
 import com.phstudio.freetv.databinding.ActivityPlayerBinding
+import com.phstudio.freetv.playlist.M3uParser
+import com.phstudio.freetv.ui.EdgeToEdgeActivity
 
-class PlayerActivity : AppCompatActivity() {
+@OptIn(UnstableApi::class)
+class PlayerActivity : EdgeToEdgeActivity() {
+    override val videoScreen = true
 
     private lateinit var zoomButton: ImageButton
     private lateinit var pipButton: ImageButton
@@ -75,9 +71,7 @@ class PlayerActivity : AppCompatActivity() {
         private set
     private var currentZoom: VideoZoom = VideoZoom.BEST_FIT
 
-    @SuppressLint("UnsafeOptInUsageError")
-    private lateinit var trackSelector: DefaultTrackSelector
-    private var link: String? = ""
+    private var resumePlayback = true
 
     private val isPipSupported: Boolean by lazy {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && packageManager.hasSystemFeature(
@@ -85,10 +79,8 @@ class PlayerActivity : AppCompatActivity() {
         )
     }
 
-    @OptIn(UnstableApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(layout.activity_player)
 
         binding = ActivityPlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -98,6 +90,7 @@ class PlayerActivity : AppCompatActivity() {
             .setAllowCrossProtocolRedirects(true)
             .setDefaultRequestProperties(headers)
         player = ExoPlayer.Builder(this)
+            .setAudioAttributes(AudioAttributes.DEFAULT, true)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(httpFactory))
             .build()
         savedInstanceState?.let { player.setPlaybackSpeed(it.getFloat("playbackSpeed", 1f)) }
@@ -124,16 +117,10 @@ class PlayerActivity : AppCompatActivity() {
         audioTrackButton = binding.playerView.findViewById(id.btn_audio_track)
         subtitleTrackButton = binding.playerView.findViewById(id.btn_subtitle_track)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val decorView = window.decorView
-            val insetsController = decorView.windowInsetsController
-            insetsController?.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-            insetsController?.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        } else {
-            @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN
-                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+        setFullscreen(true)
+        if (Build.VERSION.SDK_INT >= 37 && resources.configuration.smallestScreenWidthDp >= 600) {
+            // Android 17 ignores orientation requests on large displays.
+            screenRotateButton.visibility = View.GONE
         }
 
         if (!isPipSupported) {
@@ -143,9 +130,11 @@ class PlayerActivity : AppCompatActivity() {
         val name = intent.getStringExtra("Name")
         videoName.text = name
 
-        link = intent.getStringExtra("Url")
-
         player.addListener(object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                binding.playerView.keepScreenOn = isPlaying
+            }
+
             override fun onPlayerError(error: PlaybackException) {
                 android.util.Log.w("Playback", "Playback failed: ${error.errorCodeName}")
                 Toast.makeText(
@@ -153,10 +142,10 @@ class PlayerActivity : AppCompatActivity() {
                     getString(R.string.NotStream),
                     Toast.LENGTH_LONG
                 ).show()
-                (this@PlayerActivity as? Activity)?.finish()
+                finish()
             }
         })
-        val streamUrl = link
+        val streamUrl = intent.getStringExtra("Url")
         if (streamUrl.isNullOrBlank()) {
             finish()
             return
@@ -165,8 +154,13 @@ class PlayerActivity : AppCompatActivity() {
             .setMimeType(M3uParser.mimeType(intent.getStringExtra(PlaybackMetadata.MIME_TYPE)))
             .build()
         player.setMediaItem(mediaItem)
-        player.prepare()
-        player.play()
+        if (savedInstanceState != null) {
+            resumePlayback = savedInstanceState.getBoolean("playing", true)
+            val position = savedInstanceState.getLong("position", C.TIME_UNSET)
+            if (position != C.TIME_UNSET) player.seekTo(position)
+            currentZoom = VideoZoom.entries.getOrElse(savedInstanceState.getInt("zoom")) { VideoZoom.BEST_FIT }
+            applyVideoZoom(currentZoom)
+        }
 
         lockButton.setOnClickListener {
             playerUnlockControls.visibility = View.INVISIBLE
@@ -188,7 +182,7 @@ class PlayerActivity : AppCompatActivity() {
         }
 
         playPrev.setOnClickListener {
-            player.seekTo(player.currentPosition - 5000)
+            player.seekTo((player.currentPosition - 5000).coerceAtLeast(0))
         }
 
         zoomButton.setOnClickListener {
@@ -197,7 +191,13 @@ class PlayerActivity : AppCompatActivity() {
 
         pipButton.setOnClickListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && isPipSupported) {
-                this.enterPictureInPictureMode(updatePictureInPictureParams())
+                val params = PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9))
+                val bounds = Rect()
+                val video = binding.playerView.videoSurfaceView ?: binding.playerView
+                if (video.getGlobalVisibleRect(bounds)) params.setSourceRectHint(bounds)
+                // PiP is an explicit user choice. Home should pause playback.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) params.setAutoEnterEnabled(false)
+                enterPictureInPictureMode(params.build())
             }
         }
 
@@ -212,8 +212,6 @@ class PlayerActivity : AppCompatActivity() {
             PlaybackSpeedControlsDialogFragment().show(supportFragmentManager, "PlaybackSpeedSelectionDialog")
         }
 
-        initializeTrackSelector()
-
         audioTrackButton.setOnClickListener {
             TrackSelectionDialogFragment.newInstance(C.TRACK_TYPE_AUDIO)
                 .show(supportFragmentManager, "TrackSelectionDialog")
@@ -225,22 +223,28 @@ class PlayerActivity : AppCompatActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (isFinishing) return
+        player.prepare()
+        player.playWhenReady = resumePlayback
+    }
+
+    override fun onStop() {
+        // PiP remains started while visible. Release codecs and audio focus when hidden.
+        resumePlayback = player.playWhenReady
+        player.pause()
+        if (player.isCurrentMediaItemLive) player.seekToDefaultPosition()
+        player.stop()
+        super.onStop()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putFloat("playbackSpeed", player.playbackParameters.speed)
+        outState.putBoolean("playing", if (player.playbackState == Player.STATE_IDLE) resumePlayback else player.playWhenReady)
+        if (!player.isCurrentMediaItemLive) outState.putLong("position", player.currentPosition)
+        outState.putInt("zoom", currentZoom.ordinal)
         super.onSaveInstanceState(outState)
-    }
-
-    private val subtitleFileLauncher = registerForActivityResult(OpenDocument()) { uri ->
-        if (uri != null) {
-            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-    }
-
-    @OptIn(UnstableApi::class)
-    private fun initializeTrackSelector() {
-        trackSelector = DefaultTrackSelector(this).apply {
-            setParameters(buildUponParameters().setPreferredAudioLanguage("en"))
-        }
     }
 
     private fun toggleVideoZoom() {
@@ -253,7 +257,6 @@ class PlayerActivity : AppCompatActivity() {
         applyVideoZoom(currentZoom)
     }
 
-    @OptIn(UnstableApi::class)
     private fun applyVideoZoom(zoom: VideoZoom) {
         when (zoom) {
             VideoZoom.BEST_FIT -> {
@@ -311,7 +314,7 @@ class PlayerActivity : AppCompatActivity() {
             ): Boolean {
                 e1?.let {
                     if (playerLockControls.visibility != View.VISIBLE) {
-                        val screenWidth = resources.displayMetrics.widthPixels
+                        val screenWidth = binding.playerView.width
                         if (e1.x < screenWidth / 2) {
                             adjustBrightness(-distanceY)
                         } else {
@@ -331,8 +334,8 @@ class PlayerActivity : AppCompatActivity() {
                 return true
             }
 
-            @UnstableApi
             override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+                if (isDestroyed || isFinishing) return false
                 if (binding.playerView.isControllerFullyVisible) {
                     binding.playerView.hideController()
                 } else {
@@ -366,7 +369,7 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun adjustBrightness(distanceY: Float) {
         val layoutParams = window.attributes
-        val currentBrightness = layoutParams.screenBrightness
+        val currentBrightness = layoutParams.screenBrightness.takeIf { it >= 0f } ?: 0.5f
 
         val brightnessChange = (distanceY * 0.002f)
         val newBrightness = (currentBrightness - brightnessChange).coerceIn(0.0f, 1.0f)
@@ -405,16 +408,6 @@ class PlayerActivity : AppCompatActivity() {
         }, 2000)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
-    private fun updatePictureInPictureParams(): PictureInPictureParams {
-        val params: PictureInPictureParams = PictureInPictureParams.Builder()
-            .setAspectRatio(Rational(16, 9))
-            .build()
-
-        setPictureInPictureParams(params)
-        return params
-    }
-
     override fun onPictureInPictureModeChanged(
         isInPictureInPictureMode: Boolean,
         newConfig: Configuration
@@ -424,7 +417,11 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        super.onDestroy()
+        volumeHideHandler.removeCallbacksAndMessages(null)
+        brightnessHideHandler.removeCallbacksAndMessages(null)
+        binding.playerView.setOnTouchListener(null)
+        binding.playerView.player = null
         player.release()
+        super.onDestroy()
     }
 }
