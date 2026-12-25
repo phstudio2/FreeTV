@@ -1,13 +1,9 @@
 package com.phstudio.freetv.custom
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -21,19 +17,16 @@ import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.TextView
 import android.widget.Toast
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.ActivityCompat
 import com.phstudio.freetv.R
+import com.phstudio.freetv.data.LogoRepository
 import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlayerActivity
 import com.phstudio.freetv.ui.ChannelImages
-import com.phstudio.freetv.data.LogoRepository
-import java.io.BufferedReader
-import java.io.FileNotFoundException
+import com.phstudio.freetv.ui.registerBackupExport
+import com.phstudio.freetv.ui.runBackupAction
 import java.io.IOException
 import java.io.InputStreamReader
-import java.nio.charset.Charset
 
 class CustomActivity : AppCompatActivity() {
 
@@ -83,14 +76,7 @@ class CustomActivity : AppCompatActivity() {
             showCustomDialog()
         }
 
-        val btExport = findViewById<Button>(R.id.btExport)
-        btExport.setOnClickListener {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                dialogExportDb()
-            } else {
-                Toast.makeText(this, getString(R.string.notSupported), Toast.LENGTH_SHORT).show()
-            }
-        }
+        findViewById<Button>(R.id.btExport).setOnClickListener { exportBackup() }
 
         val btImport = findViewById<Button>(R.id.btImport)
         btImport.setOnClickListener {
@@ -125,33 +111,19 @@ class CustomActivity : AppCompatActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-        if (requestCode == 1 && resultCode == RESULT_OK) {
-            val hereUrl: Uri = data!!.data!!
-            val inputStream = this@CustomActivity.contentResolver.openInputStream(hereUrl)
-            val reader = BufferedReader(InputStreamReader(inputStream, Charset.forName("UTF-8")))
-            try {
-                reader.readLines().forEach {
-                    val item = it.split(",")
-                    if (item[1] != "name" && item[2] != "logo" && item[3] != "url") {
-                        val db = DatabaseHelper(this, null)
-                        db.writeToDb(item[1], item[2], item[3])
-                    }
-                }
-            } catch (e: FileNotFoundException) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.error) + " " + e.toString(),
-                    Toast.LENGTH_SHORT
-                ).show()
-            } catch (e: IOException) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.error) + " " + e.toString(),
-                    Toast.LENGTH_SHORT
-                ).show()
+        if (requestCode != 1 || resultCode != RESULT_OK) return
+        val uri = data?.data
+        if (uri == null) {
+            Toast.makeText(this, R.string.error, Toast.LENGTH_LONG).show()
+            return
+        }
+        runBackupAction({
+            val stream = contentResolver.openInputStream(uri) ?: throw IOException("Missing backup")
+            InputStreamReader(stream, Charsets.UTF_8.newDecoder()).use { reader ->
+                DatabaseHelper(applicationContext, null).use { it.importCsv(reader) }
             }
-
-            Toast.makeText(this, getString(R.string.okay), Toast.LENGTH_SHORT).show()
+        }) {
+            Toast.makeText(this, R.string.okay, Toast.LENGTH_SHORT).show()
             restart()
         }
     }
@@ -207,23 +179,8 @@ class CustomActivity : AppCompatActivity() {
         builder.show()
     }
 
-    private fun dialogExportDb() {
-        val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
-        builder.setTitle(getString(R.string.exportText))
-        builder.setMessage(getString(R.string.really))
-        builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
-            if (Build.VERSION.SDK_INT >= 33) {
-                saveDb14()
-            } else {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    saveDb()
-                }
-            }
-        }
-        builder.setNegativeButton(
-            getString(R.string.no)
-        ) { dialog, _ -> dialog.cancel() }
-        builder.show()
+    private val exportBackup = registerBackupExport(DatabaseHelper.TABLE_NAME) { writer ->
+        DatabaseHelper(applicationContext, null).use { it.exportDb(writer) }
     }
 
     private fun dialogDeleteDb() {
@@ -346,61 +303,5 @@ class CustomActivity : AppCompatActivity() {
         val intent = intent
         finish()
         startActivity(intent)
-    }
-
-    private fun saveDb14() {
-        val export = DatabaseHelper(this@CustomActivity, null).exportDb14(this@CustomActivity)
-
-        if (export) {
-            Toast.makeText(this, getString(R.string.saveOkay), Toast.LENGTH_SHORT).show()
-            restart()
-        } else {
-            Toast.makeText(this, getString(R.string.error), Toast.LENGTH_SHORT).show()
-            restart()
-        }
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this, getString(R.string.permission_granted), Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun isStoragePermissionGranted(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                == PackageManager.PERMISSION_GRANTED
-            ) {
-                true
-            } else {
-                ActivityCompat.requestPermissions(
-                    this,
-                    arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                    1
-                )
-                false
-            }
-        } else {
-            true
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.M)
-    private fun saveDb() {
-        if (isStoragePermissionGranted()) {
-            val export = DatabaseHelper(this@CustomActivity, null).exportDb(this@CustomActivity)
-
-            if (export) {
-                restart()
-            } else {
-                Toast.makeText(this, getString(R.string.error), Toast.LENGTH_SHORT).show()
-                restart()
-            }
-        }
     }
 }

@@ -55,55 +55,31 @@
 
             <Button
                 android:id="@+id/btAdd"
-                style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                style="@style/ChannelActionButton"
                 android:layout_weight="1"
-                android:layout_marginEnd="@dimen/_1sdp"
-                android:background="@android:color/transparent"
                 android:drawableTop="@drawable/ic_custom_add"
-                android:text="@string/add"
-                android:textAllCaps="false"
-                android:textColor="@color/primary_text" />
+                android:text="@string/add" />
 
             <Button
                 android:id="@+id/btExport"
-                style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:background="@android:color/transparent"
+                style="@style/ChannelActionButton"
+                android:layout_weight="1.3"
                 android:drawableTop="@drawable/ic_export"
-                android:text="@string/btExport"
-                android:textAllCaps="false"
-                android:textColor="@color/primary_text" />
+                android:text="@string/btExport" />
 
             <Button
                 android:id="@+id/btImport"
-                style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:background="@android:color/transparent"
+                style="@style/ChannelActionButton"
+                android:layout_weight="1.3"
                 android:drawableTop="@drawable/ic_import"
-                android:text="@string/btImport"
-                android:textAllCaps="false"
-                android:textColor="@color/primary_text" />
+                android:text="@string/btImport" />
 
             <Button
                 android:id="@+id/btDelete"
-                style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                style="@style/ChannelActionButton"
                 android:layout_weight="1"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:background="@android:color/transparent"
                 android:drawableTop="@drawable/ic_delete_db"
-                android:text="@string/btDelete"
-                android:textAllCaps="false"
-                android:textColor="@color/primary_text" />
+                android:text="@string/btDelete" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

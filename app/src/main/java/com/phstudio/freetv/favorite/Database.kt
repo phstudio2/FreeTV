@@ -6,18 +6,10 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import android.os.Environment
-import android.os.Environment.getExternalStoragePublicDirectory
-import android.widget.Toast
-import com.phstudio.freetv.data.Csv
-import com.phstudio.freetv.player.PlaybackMetadata
-import com.phstudio.freetv.R
+import com.phstudio.freetv.data.CsvBackup
 import com.phstudio.freetv.data.DatabaseSchema
-import java.io.File
-import java.io.FileWriter
-import java.io.IOException
-import java.io.PrintWriter
-
+import com.phstudio.freetv.player.PlaybackMetadata
+import java.io.BufferedWriter
 
 class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     SQLiteOpenHelper(context, DATABASE_NAME, factory, DATABASE_VERSION) {
@@ -119,104 +111,9 @@ class Database(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         db.close()
     }
 
-    @SuppressLint("Range")
-    fun exportDb14(context: Context): Boolean {
-        val exportDir =
-            getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
-        if (!exportDir.exists()) {
-            exportDir.mkdirs()
-        }
-        val file: File
-        var printWriter: PrintWriter? = null
-        try {
-            file = File(exportDir, "Database_FREETV_Favorite.csv")
-            file.createNewFile()
-            printWriter = PrintWriter(FileWriter(file))
-
-            val db = this.readableDatabase
-            var id: Int
-            var name: String
-            var logo: String
-            var url: String
-
-            val curCSV: Cursor = db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-            printWriter.println("id,name,logo,url,headers,mime_type,provider,playlist,channel_identity,replacement_logo")
-            while (curCSV.moveToNext()) {
-                id = curCSV.getInt(curCSV.getColumnIndex(ID_COL))
-                name = curCSV.getString(curCSV.getColumnIndex("name"))
-                logo = curCSV.getString(curCSV.getColumnIndex("logo"))
-                url = curCSV.getString(curCSV.getColumnIndex("url"))
-
-                val record = Csv.row(listOf(id.toString(), name, logo, url,
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("headers")),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("mime_type")),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("provider")).orEmpty(),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("playlist")).orEmpty(),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("channel_identity")).orEmpty(),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("replacement_logo")).orEmpty()))
-
-                printWriter.println(record)
-            }
-            curCSV.close()
-            db.close()
-        } catch (e: IOException) {
-            return false
-        } finally {
-            printWriter?.close()
-        }
-        return true
-    }
-
-    @SuppressLint("Range")
-    fun exportDb(context: Context): Boolean {
-        val state = Environment.getExternalStorageState()
-        if (Environment.MEDIA_MOUNTED != state) {
-            return false
-        } else {
-            val fileDir = context.getExternalFilesDir(null)
-
-            val file: File
-            var printWriter: PrintWriter? = null
-            try {
-                file = File(fileDir, "Database_FREETV.csv")
-                file.createNewFile()
-                printWriter = PrintWriter(FileWriter(file))
-
-                val db = this.readableDatabase
-                var id: Int
-                var name: String
-                var logo: String
-                var url: String
-
-                val curCSV: Cursor = db.rawQuery("SELECT * FROM $TABLE_NAME", null)
-                printWriter.println("id,name,logo,url,headers,mime_type,provider,playlist,channel_identity,replacement_logo")
-                while (curCSV.moveToNext()) {
-                    id = curCSV.getInt(curCSV.getColumnIndex(ID_COL))
-                    name = curCSV.getString(curCSV.getColumnIndex("name"))
-                    logo = curCSV.getString(curCSV.getColumnIndex("logo"))
-                    url = curCSV.getString(curCSV.getColumnIndex("url"))
-
-                    val record = Csv.row(listOf(id.toString(), name, logo, url,
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("headers")),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("mime_type")),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("provider")).orEmpty(),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("playlist")).orEmpty(),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("channel_identity")).orEmpty(),
-                    curCSV.getString(curCSV.getColumnIndexOrThrow("replacement_logo")).orEmpty()))
-
-                    printWriter.println(record)
-                }
-                curCSV.close()
-                db.close()
-                Toast.makeText(context, context.getString(R.string.saveFolder), Toast.LENGTH_SHORT).show()
-                Toast.makeText(context, file.absolutePath, Toast.LENGTH_LONG).show()
-
-            } catch (e: IOException) {
-                return false
-            } finally {
-                printWriter?.close()
-            }
-            return true
-        }
-    }
+    fun exportDb(writer: BufferedWriter) = CsvBackup.export(
+        writer, readableDatabase, TABLE_NAME,
+        arrayOf(ID_COL, COL1, COL2, COL3, "headers", "mime_type", "provider", "playlist",
+            "channel_identity", "replacement_logo")
+    )
 }

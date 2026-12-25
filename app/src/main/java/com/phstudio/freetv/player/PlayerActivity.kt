@@ -33,7 +33,6 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
-import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.datasource.DefaultHttpDataSource
@@ -72,7 +71,8 @@ class PlayerActivity : AppCompatActivity() {
     private val brightnessHideHandler = Handler(Looper.getMainLooper())
 
     private lateinit var binding: ActivityPlayerBinding
-    private lateinit var player: ExoPlayer
+    internal lateinit var player: ExoPlayer
+        private set
     private var currentZoom: VideoZoom = VideoZoom.BEST_FIT
 
     @SuppressLint("UnsafeOptInUsageError")
@@ -100,6 +100,7 @@ class PlayerActivity : AppCompatActivity() {
         player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(httpFactory))
             .build()
+        savedInstanceState?.let { player.setPlaybackSpeed(it.getFloat("playbackSpeed", 1f)) }
         binding.playerView.player = player
 
         volumeProgressBar = findViewById(id.volume_progress_bar)
@@ -208,31 +209,25 @@ class PlayerActivity : AppCompatActivity() {
         }
 
         playbackSpeedButton.setOnClickListener {
-            PlaybackSpeedControlsDialogFragment(
-                currentSpeed = player.playbackParameters.speed,
-                onChange = {
-                    player.setPlaybackSpeed(it)
-                },
-            ).show(supportFragmentManager, "PlaybackSpeedSelectionDialog")
+            PlaybackSpeedControlsDialogFragment().show(supportFragmentManager, "PlaybackSpeedSelectionDialog")
         }
 
         initializeTrackSelector()
 
         audioTrackButton.setOnClickListener {
-            TrackSelectionDialogFragment(
-                type = C.TRACK_TYPE_AUDIO,
-                tracks = player.currentTracks,
-                onTrackSelected = { player.switchTrack(C.TRACK_TYPE_AUDIO, it) },
-            ).show(supportFragmentManager, "TrackSelectionDialog")
+            TrackSelectionDialogFragment.newInstance(C.TRACK_TYPE_AUDIO)
+                .show(supportFragmentManager, "TrackSelectionDialog")
         }
 
         subtitleTrackButton.setOnClickListener {
-            TrackSelectionDialogFragment(
-                type = C.TRACK_TYPE_TEXT,
-                tracks = player.currentTracks,
-                onTrackSelected = { player.switchTrack(C.TRACK_TYPE_TEXT, it) },
-            ).show(supportFragmentManager, "TrackSelectionDialog")
+            TrackSelectionDialogFragment.newInstance(C.TRACK_TYPE_TEXT)
+                .show(supportFragmentManager, "TrackSelectionDialog")
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putFloat("playbackSpeed", player.playbackParameters.speed)
+        super.onSaveInstanceState(outState)
     }
 
     private val subtitleFileLauncher = registerForActivityResult(OpenDocument()) { uri ->
@@ -245,37 +240,6 @@ class PlayerActivity : AppCompatActivity() {
     private fun initializeTrackSelector() {
         trackSelector = DefaultTrackSelector(this).apply {
             setParameters(buildUponParameters().setPreferredAudioLanguage("en"))
-        }
-    }
-
-    private fun Player.switchTrack(trackType: @C.TrackType Int, trackIndex: Int?) {
-        if (trackIndex == null) return
-        when (trackType) {
-            C.TRACK_TYPE_AUDIO -> "audio"
-            C.TRACK_TYPE_TEXT -> "subtitle"
-            else -> throw IllegalArgumentException("Invalid track type: $trackType")
-        }
-
-        if (trackIndex < 0) {
-            trackSelectionParameters = trackSelectionParameters
-                .buildUpon()
-                .setTrackTypeDisabled(trackType, true)
-                .build()
-        } else {
-            val tracks = currentTracks.groups.filter { it.type == trackType }
-
-            if (tracks.isEmpty() || trackIndex >= tracks.size) {
-                return
-            }
-
-            val trackSelectionOverride =
-                TrackSelectionOverride(tracks[trackIndex].mediaTrackGroup, 0)
-
-            trackSelectionParameters = trackSelectionParameters
-                .buildUpon()
-                .setTrackTypeDisabled(trackType, false)
-                .setOverrideForType(trackSelectionOverride)
-                .build()
         }
     }
 
