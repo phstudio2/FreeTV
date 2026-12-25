@@ -19,9 +19,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.phstudio.freetv.R
 import com.phstudio.freetv.data.Csv
 import com.phstudio.freetv.data.LogoRepository
-import com.phstudio.freetv.player.HTMLActivity
 import com.phstudio.freetv.player.PlaybackMetadata
-import com.phstudio.freetv.player.PlayerActivity
+import com.phstudio.freetv.player.openChannel
 import com.phstudio.freetv.ui.ChannelImages
 import com.phstudio.freetv.ui.registerBackupExport
 import java.io.BufferedReader
@@ -191,17 +190,7 @@ class FavoriteActivity : AppCompatActivity() {
         val mimeType = item["mime_type"] as? String
         val provider = item["provider"] as? String
 
-        if (url.contains("youtube") || url.contains("televizeseznam")) {
-            val intent = Intent(this@FavoriteActivity, HTMLActivity::class.java)
-            intent.putExtra("Url", url)
-            startActivity(intent)
-        }else{
-            val intent = Intent(this@FavoriteActivity, PlayerActivity::class.java)
-            intent.putExtra("Url", url)
-            intent.putExtra("Name", name)
-            PlaybackMetadata.put(intent, provider, headers, mimeType)
-            startActivity(intent)
-        }
+        openChannel(name, url, provider, headers, mimeType)
     }
 
     @SuppressLint("Range")

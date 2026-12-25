@@ -46,7 +46,8 @@ object M3uParser {
                 }
                 line.isEmpty() || line.startsWith('#') -> Unit
                 else -> {
-                    if (isHttpUrl(line)) {
+                    val streamUrl = if (isHttpUrl(line)) line else webPlaybackUrl(line)
+                    if (streamUrl != null) {
                         fun attribute(key: String) = attributes.entries
                             .firstOrNull { it.key.equals(key, true) }?.value.orEmpty()
                         val headers = linkedMapOf<String, String>()
@@ -71,7 +72,7 @@ object M3uParser {
                         entries.add(ChannelEntry(
                             name = name.ifBlank { attribute("tvg-name").ifBlank { line } },
                             logoUrl = attribute("tvg-logo"),
-                            streamUrl = line,
+                            streamUrl = streamUrl,
                             channelId = attribute("tvg-id"),
                             requestHeaders = headers,
                             mimeType = mime,

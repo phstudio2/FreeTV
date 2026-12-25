@@ -20,8 +20,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.phstudio.freetv.R
 import com.phstudio.freetv.data.LogoRepository
-import com.phstudio.freetv.player.HTMLActivity
-import com.phstudio.freetv.player.PlayerActivity
+import com.phstudio.freetv.player.openChannel
 import com.phstudio.freetv.ui.ChannelImages
 import com.phstudio.freetv.ui.registerBackupExport
 import com.phstudio.freetv.ui.runBackupAction
@@ -216,17 +215,7 @@ class CustomActivity : AppCompatActivity() {
         val url = item["url"].toString()
         val name = item["name"].toString()
 
-        if (url.contains("youtube") || url.contains("televizeseznam")) {
-            val intent = Intent(this@CustomActivity, HTMLActivity::class.java)
-            intent.putExtra("Url", url)
-            startActivity(intent)
-        } else {
-            val intent = Intent(this@CustomActivity, PlayerActivity::class.java)
-            intent.putExtra("Url", url)
-            intent.putExtra("Name", name)
-
-            startActivity(intent)
-        }
+        openChannel(name, url)
     }
 
     @SuppressLint("Range")

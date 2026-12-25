@@ -1,6 +1,5 @@
 package com.phstudio.freetv.ui
 
-import android.content.Intent
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -15,9 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.phstudio.freetv.R
 import com.phstudio.freetv.favorite.Database
-import com.phstudio.freetv.player.HTMLActivity
-import com.phstudio.freetv.player.PlayerActivity
-import com.phstudio.freetv.player.PlaybackMetadata
+import com.phstudio.freetv.player.openChannel
 import java.net.URL
 import java.util.concurrent.Executors
 import java.net.HttpURLConnection
@@ -55,20 +52,7 @@ class LinkActivity : ListScreenActivity() {
                 object : ItemAdapter2.OnItemClickListener {
                     override fun onItemClick(position: Int) {
                         val entry = filteredLinkList[position].entry
-                        val name = entry.name
-                        val url = entry.streamUrl
-                        if (url.contains("https://www.youtube.com")) {
-                            val intent = Intent(this@LinkActivity, HTMLActivity::class.java)
-                            intent.putExtra("Url", url)
-                            startActivity(intent)
-                        } else {
-                            val intent = Intent(this@LinkActivity, PlayerActivity::class.java)
-                            PlaybackMetadata.put(intent, entry.provider, entry.requestHeaders, entry.mimeType)
-                            intent.putExtra("Name", name)
-                            intent.putExtra("Url", url)
-                            startActivity(intent)
-                        }
-
+                        openChannel(entry.name, entry.streamUrl, entry.provider, entry.requestHeaders, entry.mimeType)
                     }
                 }, object : ItemAdapter2.OnItemLongClickListener {
                     override fun onItemLongClick(position: Int): Boolean {
