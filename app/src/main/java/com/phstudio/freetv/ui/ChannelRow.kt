@@ -18,7 +18,6 @@ internal data class ChannelRow(
     val categoryIds get() = categoryTags.map { it.id }
 
     companion object {
-        val knownCategoryIds = "animation auto business classic comedy cooking culture documentary education entertainment family general interactive kids legislative lifestyle movies music news outdoor public relax religious science series shop sports travel weather".split(" ")
         private val quality = Regex("\\((\\d{3,4}[pi]|[248]K)\\)", RegexOption.IGNORE_CASE)
         private val geo = Regex("\\[Geo-blocked]", RegexOption.IGNORE_CASE)
         private val hours = Regex("\\[Not 24/7]", RegexOption.IGNORE_CASE)
@@ -26,8 +25,8 @@ internal data class ChannelRow(
             val categoryTags = entry.groupTitles.distinctBy { it.lowercase(Locale.ROOT) }.map {
                 ChannelCategory(it.lowercase(Locale.ROOT), it)
             }.ifEmpty {
-                listOfNotNull(fallback?.takeIf { it in knownCategoryIds }
-                    ?.let { ChannelCategory(it, label(it)) })
+                listOfNotNull(fallback?.takeIf { it in CategoryLabels.knownIds }
+                    ?.let { ChannelCategory(it, it) })
             }
             val resolution = quality.find(entry.name)?.groupValues?.get(1)
             val title = hours.replace(geo.replace(quality.replace(entry.name, ""), ""), "")
@@ -36,6 +35,5 @@ internal data class ChannelRow(
             return ChannelRow(entry, title, categoryTags, resolution, unverified,
                 geo.containsMatchIn(entry.name), hours.containsMatchIn(entry.name))
         }
-        fun label(id: String) = id.replaceFirstChar { it.titlecase(Locale.ENGLISH) }
     }
 }

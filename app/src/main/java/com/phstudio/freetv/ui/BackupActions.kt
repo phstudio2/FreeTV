@@ -41,7 +41,7 @@ internal fun ComponentActivity.registerBackupExport(
             val stream = contentResolver.openOutputStream(uri, "wt") ?: throw IOException("Cannot open backup")
             stream.bufferedWriter(Charsets.UTF_8).use(export)
         }) {
-            Toast.makeText(this, R.string.okay, Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.export_complete, Toast.LENGTH_SHORT).show()
         }
     }
     return {

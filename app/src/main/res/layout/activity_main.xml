@@ -29,6 +29,7 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivAbout"
+        android:contentDescription="@string/text_about"
         android:layout_width="@dimen/_26sdp"
         android:layout_height="@dimen/_26sdp"
         android:layout_marginEnd="@dimen/_16sdp"

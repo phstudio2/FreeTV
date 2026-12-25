@@ -122,24 +122,19 @@ class CustomActivity : EdgeToEdgeActivity() {
                 DatabaseHelper(applicationContext, null).use { it.importCsv(reader) }
             }
         }) {
-            Toast.makeText(this, R.string.okay, Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.import_complete, Toast.LENGTH_SHORT).show()
             loadChannels()
         }
     }
 
     private fun dialogImportDb() {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
-        builder.setTitle(getString(R.string.importText))
-        builder.setMessage(getString(R.string.really))
+        builder.setTitle(getString(R.string.import_custom_links))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
             try {
                 importBackup.launch("*/*")
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.error) + " " + e.toString(),
-                    Toast.LENGTH_SHORT
-                ).show()
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.notSupported, Toast.LENGTH_SHORT).show()
             }
         }
         builder.setNegativeButton(
@@ -151,7 +146,6 @@ class CustomActivity : EdgeToEdgeActivity() {
     private fun dialogDeleteDb() {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.deleteText))
-        builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
             runStorageAction({
                 DatabaseHelper(applicationContext, null).use { it.deleteAllRec() }
@@ -166,12 +160,11 @@ class CustomActivity : EdgeToEdgeActivity() {
     private fun dialogDeleteRec(id: String) {
         val builder: android.app.AlertDialog.Builder = android.app.AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.deleteRec))
-        builder.setMessage(getString(R.string.really))
         builder.setPositiveButton(getString(R.string.yes)) { _, _ ->
             runStorageAction({
                 DatabaseHelper(applicationContext, null).use { it.deleteRec(id) }
             }) {
-                Toast.makeText(this, getString(R.string.record) + id + getString(R.string.wasDeleted), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.record_deleted, id), Toast.LENGTH_SHORT).show()
                 loadChannels()
             }
         }

@@ -13,6 +13,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/dec_speed"
+            android:contentDescription="@string/decrease_speed"
             style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -32,6 +33,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/inc_speed"
+            android:contentDescription="@string/increase_speed"
             style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -50,6 +52,7 @@
 
         <com.google.android.material.slider.Slider
             android:id="@+id/speed"
+            android:contentDescription="@string/select_playback_speed"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -63,6 +66,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/reset_speed"
+            android:contentDescription="@string/reset_speed"
             style="@style/Widget.Material3.Button.IconButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

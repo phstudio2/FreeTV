@@ -6,13 +6,14 @@ import androidx.fragment.app.DialogFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.phstudio.freetv.R
 import com.phstudio.freetv.databinding.PlaybackSpeedBinding
+import com.phstudio.freetv.ui.displayLocale
 import java.text.NumberFormat
 
 class PlaybackSpeedControlsDialogFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val player = (requireActivity() as PlayerActivity).player
         val binding = PlaybackSpeedBinding.inflate(layoutInflater)
-        val formatter = NumberFormat.getNumberInstance().apply { minimumFractionDigits = 1 }
+        val formatter = NumberFormat.getNumberInstance(resources.displayLocale).apply { minimumFractionDigits = 1 }
         binding.apply {
             speed.value = player.playbackParameters.speed.round(1)
             speedText.text = formatter.format(speed.value)

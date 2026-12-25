@@ -38,6 +38,8 @@ import com.phstudio.freetv.R.id
 import com.phstudio.freetv.databinding.ActivityPlayerBinding
 import com.phstudio.freetv.playlist.M3uParser
 import com.phstudio.freetv.ui.EdgeToEdgeActivity
+import com.phstudio.freetv.ui.displayLocale
+import java.text.NumberFormat
 
 @OptIn(UnstableApi::class)
 class PlayerActivity : EdgeToEdgeActivity() {
@@ -379,7 +381,8 @@ class PlayerActivity : EdgeToEdgeActivity() {
         updateBrightnessUI()
     }
 
-    @SuppressLint("SetTextI18n")
+    private val percentFormat by lazy { NumberFormat.getPercentInstance(resources.displayLocale) }
+
     private fun updateVolumeUI() {
         val audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
@@ -387,7 +390,7 @@ class PlayerActivity : EdgeToEdgeActivity() {
         val volumePercentage = (currentVolume.toFloat() / maxVolume * 100).toInt()
 
         binding.volumeGestureLayout.visibility = View.VISIBLE
-        volumeProgressText.text = "$volumePercentage%"
+        volumeProgressText.text = percentFormat.format(volumePercentage / 100.0)
         volumeProgressBar.progress = volumePercentage
         volumeHideHandler.removeCallbacksAndMessages(null)
         volumeHideHandler.postDelayed({
@@ -395,12 +398,11 @@ class PlayerActivity : EdgeToEdgeActivity() {
         }, 2000)
     }
 
-    @SuppressLint("SetTextI18n")
     private fun updateBrightnessUI() {
         val brightnessLevel = (window.attributes.screenBrightness * 100).toInt()
 
         binding.brightnessGestureLayout.visibility = View.VISIBLE
-        brightnessProgressText.text = "$brightnessLevel%"
+        brightnessProgressText.text = percentFormat.format(brightnessLevel / 100.0)
         brightnessProgressBar.progress = brightnessLevel
         brightnessHideHandler.removeCallbacksAndMessages(null)
         brightnessHideHandler.postDelayed({

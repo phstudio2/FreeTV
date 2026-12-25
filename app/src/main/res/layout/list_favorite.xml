@@ -12,7 +12,7 @@
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:scaleType="centerInside"
-        android:contentDescription="@string/channel1"
+        android:importantForAccessibility="no"
         android:src="@drawable/image" />
 
     <TextView

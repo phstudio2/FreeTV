@@ -69,7 +69,7 @@ internal class ItemAdapter2(
             val tint = ChannelCategoryStyle.color(context, category.id)
             // Plain labels avoid Chip's reserved icon space and minimum touch-target insets.
             holder.categories.addView(TextView(context).apply {
-                text = category.name
+                text = CategoryLabels.resolve(context, category)
                 textSize = 11f
                 gravity = Gravity.CENTER
                 includeFontPadding = false
@@ -106,8 +106,8 @@ internal class ItemAdapter2(
         }
         if (row.unverified) badge(context.getString(R.string.channel_unverified), R.color.channel_purple)
         row.resolution?.let { badge(it, R.color.channel_blue) }
-        if (row.geoBlocked) badge("Geo-blocked", R.color.channel_red, R.drawable.ic_list_location)
-        if (row.notAlwaysOn) badge("Not 24/7", R.color.channel_amber, R.drawable.ic_list_clock)
+        if (row.geoBlocked) badge(context.getString(R.string.channel_geo_blocked), R.color.channel_red, R.drawable.ic_list_location)
+        if (row.notAlwaysOn) badge(context.getString(R.string.channel_not_always_on), R.color.channel_amber, R.drawable.ic_list_clock)
         holder.badges.visibility = if (holder.badges.isEmpty()) View.GONE else View.VISIBLE
         val rowKey = listOf(entry.provider, entry.playlist, entry.catalogIdentity, entry.name,
             entry.streamUrl, entry.requestHeaders, entry.mimeType)

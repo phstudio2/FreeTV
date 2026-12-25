@@ -18,6 +18,7 @@ import com.phstudio.freetv.ui.CountriesActivity
 import com.phstudio.freetv.ui.EdgeToEdgeActivity
 import com.phstudio.freetv.ui.LanguagesActivity
 import com.phstudio.freetv.ui.RegionsActivity
+import com.phstudio.freetv.ui.displayLocale
 import com.phstudio.freetv.ui.runStorageAction
 
 
@@ -95,7 +96,7 @@ class MainActivity : EdgeToEdgeActivity() {
         super.onResume()
         val tvFavoriteSum = findViewById<TextView>(id.tvFavoriteSum)
         runStorageAction({ Database(applicationContext, null).use { it.getSum() } }) { count ->
-            tvFavoriteSum.text = String.format(java.util.Locale.getDefault(), "%d", count)
+            tvFavoriteSum.text = String.format(resources.displayLocale, "%d", count)
         }
     }
 }

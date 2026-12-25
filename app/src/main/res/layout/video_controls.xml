@@ -199,7 +199,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/transparent_circle_background"
-                        android:contentDescription="@string/picture_in_picture"
+                        android:contentDescription="@string/pip_description"
                         android:padding="12dp"
                         android:src="@drawable/ic_pip"
                         app:tint="@android:color/white" />

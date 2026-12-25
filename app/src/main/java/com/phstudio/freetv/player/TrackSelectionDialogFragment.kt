@@ -1,6 +1,7 @@
 package com.phstudio.freetv.player
 
 import android.app.Dialog
+import android.content.res.Resources
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AlertDialog
@@ -13,7 +14,9 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.phstudio.freetv.FreeTvApplication
 import com.phstudio.freetv.R
+import com.phstudio.freetv.ui.displayLocale
 import java.util.Locale
 
 @UnstableApi
@@ -33,7 +36,7 @@ class TrackSelectionDialogFragment : DialogFragment(), Player.Listener {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val builder = MaterialAlertDialogBuilder(requireContext())
-        labels = ArrayAdapter(builder.context, android.R.layout.simple_list_item_single_choice)
+        labels = ArrayAdapter(builder.context, R.layout.item_track)
         return builder
             .setTitle(if (type == C.TRACK_TYPE_AUDIO) R.string.select_audio_track else R.string.select_subtitle_track)
             .setSingleChoiceItems(labels, -1) { dialog, index ->
@@ -67,42 +70,38 @@ class TrackSelectionDialogFragment : DialogFragment(), Player.Listener {
         groups = tracks.groups.filter { it.type == type && it.isSupported }
         val list = (requireDialog() as AlertDialog).listView
         list.clearChoices()
+        list.isEnabled = groups.isNotEmpty()
+        if (groups.isEmpty()) {
+            val message = if (type == C.TRACK_TYPE_AUDIO) R.string.no_audio_tracks_found
+                else R.string.no_subtitle_tracks_found
+            list.adapter = ArrayAdapter(list.context, android.R.layout.simple_list_item_1, listOf(getString(message)))
+            return
+        }
+
         labels.setNotifyOnChange(false)
         labels.clear()
-        if (groups.isEmpty()) {
-            labels.add(getString(if (type == C.TRACK_TYPE_AUDIO) R.string.no_audio_tracks_found else R.string.no_subtitle_tracks_found))
-        } else {
-            groups.forEachIndexed { index, group -> labels.add(group.mediaTrackGroup.getName(type, index)) }
-            labels.add(getString(R.string.disable))
+        groups.forEachIndexed { index, group ->
+            labels.add(group.mediaTrackGroup.getName(type, index, resources))
         }
+        labels.add(getString(R.string.disable))
         labels.notifyDataSetChanged()
-        list.isEnabled = groups.isNotEmpty()
-        if (groups.isNotEmpty()) {
-            val selected = groups.indexOfFirst { it.isSelected }
-            list.setItemChecked(if (selected < 0) groups.size else selected, true)
-        }
+        if (list.adapter !== labels) list.adapter = labels
+        val selected = groups.indexOfFirst { it.isSelected }
+        list.setItemChecked(if (selected < 0) groups.size else selected, true)
     }
 }
 
 @UnstableApi
-fun TrackGroup.getName(trackType: @C.TrackType Int, index: Int): String {
-    val format = this.getFormat(0)
-    val language = format.language
-    val label = format.label
-    return buildString {
-        if (label != null) {
-            append(label)
-        }
-        if (isEmpty()) {
-            if (trackType == C.TRACK_TYPE_TEXT) {
-                append("Subtitle Track #${index + 1}")
-            } else {
-                append("Audio Track #${index + 1}")
-            }
-        }
-        if (language != null && language != "und") {
-            append(" - ")
-            append(Locale.forLanguageTag(language).displayLanguage)
-        }
-    }
+fun TrackGroup.getName(trackType: @C.TrackType Int, index: Int): String =
+    getName(trackType, index, FreeTvApplication.appResources)
+
+@UnstableApi
+private fun TrackGroup.getName(trackType: @C.TrackType Int, index: Int, resources: Resources): String {
+    val format = getFormat(0)
+    val label = format.label?.takeIf { it.isNotBlank() } ?: resources.getString(
+        if (trackType == C.TRACK_TYPE_TEXT) R.string.subtitle_track_number else R.string.audio_track_number,
+        index + 1
+    )
+    val language = format.language?.takeUnless { it.isBlank() || it == "und" } ?: return label
+    return "$label - ${Locale.forLanguageTag(language).getDisplayLanguage(resources.displayLocale)}"
 }

@@ -132,7 +132,7 @@
         android:id="@+id/ivCustom"
         android:layout_width="0dp"
         android:layout_height="@dimen/_120sdp"
-        android:contentDescription="@string/emptyCustom"
+        android:contentDescription="@string/add"
         app:layout_constraintDimensionRatio="w,1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

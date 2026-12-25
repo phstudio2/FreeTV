@@ -33,7 +33,8 @@ class LinkActivity : ListScreenActivity() {
         val country = intent.getStringExtra("country")
 
         val tvPrimary: TextView = findViewById(R.id.tvPrimary)
-        tvPrimary.text = intent.getStringExtra("tvPrimary")
+        val title = intent.getIntExtra("titleRes", 0)
+        tvPrimary.text = if (title != 0) getString(title) else intent.getStringExtra("tvPrimary")
 
         val ivDrawable: AppCompatImageView = findViewById(R.id.ivDrawable)
         val image = intent.getIntExtra("ivDrawable", 0)

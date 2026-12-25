@@ -1,5 +1,8 @@
 package com.phstudio.freetv.ui
 
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -11,6 +14,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.phstudio.freetv.R
@@ -38,13 +43,60 @@ open class ListScreenActivity : EdgeToEdgeActivity() {
         selectedCategories.addAll(savedInstanceState?.getStringArrayList("list.categories").orEmpty())
     }
 
-    protected fun matchesSearch(value: String, query: String?): Boolean {
-        if (query.isNullOrBlank()) return true
-        fun normalized(text: String) = DIACRITICS.replace(
-            Normalizer.normalize(text, Normalizer.Form.NFD),
-            "",
-        ).lowercase(Locale.ROOT)
-        return normalized(value).contains(normalized(query))
+    private fun normalized(text: String) = DIACRITICS.replace(
+        Normalizer.normalize(text, Normalizer.Form.NFD), ""
+    ).lowercase(Locale.ROOT)
+
+    // These letters have no combining marks to strip with NFD.
+    private fun selectionAlias(text: String) = normalized(text)
+        .replace('ł', 'l').replace("œ", "oe").replace("ß", "ss")
+
+    protected fun matchesSearch(value: String, query: String?) =
+        query.isNullOrBlank() || normalized(value).contains(normalized(query))
+
+    @SuppressLint("NotifyDataSetChanged")
+    internal fun setupSelection(type: String, title: Int, icon: Int, hint: Int, items: List<SelectionItem>) {
+        setContentView(R.layout.layout_country)
+        findViewById<TextView>(R.id.tvPrimary).setText(title)
+        findViewById<ImageView>(R.id.ivDrawable).setImageResource(icon)
+
+        // English comes from the base values/ resources. This lookup never switches the
+        // app locale or requires a language split.
+        @SuppressLint("AppBundleLocaleChanges")
+        val english = createConfigurationContext(Configuration().apply { setLocale(Locale.ENGLISH) })
+        val aliases = items.associateWith {
+            selectionAlias(getString(it.title)) to selectionAlias(english.getString(it.title))
+        }
+        val visible = ArrayList<SelectionItem>()
+        val adapter = ItemAdapter(visible, type) { item ->
+            val key = item.playlist.substringBefore(';')
+            val code = item.playlist.substringAfter(';')
+            startActivity(Intent(this, LinkActivity::class.java).apply {
+                putExtra("type", type)
+                if (type == "countries") {
+                    putExtra("country", key)
+                    putExtra("code", code)
+                    putExtra("iptvOnly", AddedCountries.contains(key))
+                } else {
+                    putExtra("country", code)
+                }
+                putExtra("titleRes", item.title)
+                putExtra("ivDrawable", item.icon)
+            })
+        }
+        findViewById<RecyclerView>(R.id.rvCountry).apply {
+            layoutManager = LinearLayoutManager(context)
+            this.adapter = adapter
+        }
+        setupListControls(hint) { query ->
+            val term = selectionAlias(query.orEmpty().trim())
+            visible.clear()
+            items.filterTo(visible) {
+                val (localName, englishName) = aliases.getValue(it)
+                term in localName || term in englishName
+            }
+            adapter.notifyDataSetChanged()
+        }
     }
 
     protected fun setupListControls(hint: Int, hasFilters: Boolean = false, onChange: (String?) -> Unit) {
@@ -88,8 +140,8 @@ open class ListScreenActivity : EdgeToEdgeActivity() {
     internal fun updateCategories(categories: List<ChannelCategory>) {
         val distinct = categories.distinctBy { it.id }
         val byId = distinct.associateBy { it.id }
-        val next = ChannelRow.knownCategoryIds.mapNotNull(byId::get) +
-            distinct.filter { it.id !in ChannelRow.knownCategoryIds }
+        val next = CategoryLabels.knownIds.mapNotNull(byId::get) +
+            distinct.filter { it.id !in CategoryLabels.knownIds }
         if (next != available) { available = next; rebuildChips() }
     }
 
@@ -122,10 +174,10 @@ open class ListScreenActivity : EdgeToEdgeActivity() {
         val group = findViewById<ChipGroup>(R.id.categoryFilters)
         group.removeAllViews()
         findViewById<View>(R.id.noCategories).visibility = if (available.isEmpty()) View.VISIBLE else View.GONE
-        (listOf(ChannelCategory("", "All")) + available).forEach { category ->
+        (listOf(ChannelCategory("", "")) + available).forEach { category ->
             val id = category.id
             group.addView(Chip(this).apply {
-                text = category.name
+                text = CategoryLabels.resolve(context, category)
                 isCheckable = true
                 ChannelCategoryStyle.applyToFilter(this, id)
                 isChecked = if (id.isEmpty()) selectedCategories.isEmpty() else id in selectedCategories
@@ -166,7 +218,9 @@ open class ListScreenActivity : EdgeToEdgeActivity() {
         listOf(Triple(R.id.searchAction, "search", query.isNotBlank()), Triple(R.id.filterAction, "filters", selectedCategories.isNotEmpty())).forEach { (id, name, active) ->
             findViewById<ImageButton>(id).apply {
                 isSelected = active
-                ViewCompat.setStateDescription(this, getString(if (active) R.string.list_active else R.string.list_inactive) + ", " + getString(if (panel == name) R.string.list_expanded else R.string.list_collapsed))
+                val state = getString(if (active) R.string.list_active else R.string.list_inactive)
+                val visibility = getString(if (panel == name) R.string.list_expanded else R.string.list_collapsed)
+                ViewCompat.setStateDescription(this, "$state, $visibility")
             }
         }
     }
