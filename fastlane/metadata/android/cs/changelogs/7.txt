@@ -1,0 +1,6 @@
+-Přidány nové země, regiony a jazyky
+-Rychlejší načítání kanálů a jejich log
+-Upraveno vyhledávání a přidány filtry kategorií
+-Vylepšeno přehrávání kanálů
+-Opravy chyb
+-Podpora Androidu 17

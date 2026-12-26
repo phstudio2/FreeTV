@@ -1,0 +1,6 @@
+-Added new countries, regions and languages
+-Faster loading of channels and logos
+-Updated search and added category filters
+-Improved channel playback
+-Bug fixes
+-Android 17 support

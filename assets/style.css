@@ -196,54 +196,6 @@ html[dir=rtl] .app__logo-wrapper {
 .app__screenshots-wrapper {
   overflow-y: auto;
 }
-.app__buttons {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-left: -9.8px;
-}
-.app__buttons--mobile {
-  display: none;
-}
-@media (max-width: 768px) {
-  .app__buttons {
-    margin-left: 0;
-    margin-bottom: 64px;
-  }
-  .app__buttons--mobile {
-    display: flex;
-    justify-content: center;
-  }
-  .app__buttons--desktop {
-    display: none;
-  }
-}
-.app__button-play img {
-  width: 176.4px;
-}
-.app__button-ios img {
-  width: 196.4px;
-}
-.app__button-web {
-  margin-left: 12px;
-}
-.app__button-web img {
-  width: 157px;
-}
-@media (max-width: 768px) {
-  .app__button-play img {
-    width: 126px;
-  }
-  .app__button-ios img {
-    width: 136px;
-  }
-  .app__button-web {
-    margin-left: 8px;
-  }
-  .app__button-web img {
-    width: 112px;
-  }
-}
 .app__section-title {
   font-size: var(--font-lg);
 }
